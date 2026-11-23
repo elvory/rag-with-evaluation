@@ -1,49 +1,39 @@
-"""跑 A/B 评估：默认 3 个实验配置（小/中/大 chunk）。
+"""Run one isolated evaluation. Retrieval-only is the offline default."""
 
-每个实验会重建索引，跑完金标集，输出 reports/<name>.json，
-最后打印对比表（也写到 reports/compare.md）。
-"""
+import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.config import settings
-from src.eval.runner import (
-    ExperimentConfig,
-    compare_reports,
-    print_summary,
-    run_experiment,
-    save_report,
-)
+from src.eval.runner import ExperimentConfig, print_summary, run_experiment, save_report
 
 
-EXPERIMENTS = [
-    ExperimentConfig(name="small_chunk",  chunk_size=200, chunk_overlap=30, top_k=4),
-    ExperimentConfig(name="medium_chunk", chunk_size=400, chunk_overlap=50, top_k=4),
-    ExperimentConfig(name="large_chunk",  chunk_size=800, chunk_overlap=80, top_k=4),
-    # 想加更多对比可继续加，比如固定 chunk_size 变 top_k：
-    # ExperimentConfig(name="topk_2", chunk_size=400, chunk_overlap=50, top_k=2),
-    # ExperimentConfig(name="topk_8", chunk_size=400, chunk_overlap=50, top_k=8),
-]
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="运行独立的 RAG 评估并保存逐题证据。")
+    parser.add_argument("--mode", choices=("retrieval", "generation"), default="retrieval",
+                        help="retrieval 默认仅检索；generation 明确启用在线生成")
+    parser.add_argument("--no-judge", action="store_true", help="生成模式只生成答案，跳过模型评审")
+    parser.add_argument("--name", default="baseline", help="结果中显示的实验名")
+    parser.add_argument("--chunk-size", type=int, default=300)
+    parser.add_argument("--overlap", type=int, default=50)
+    parser.add_argument("--top-k", type=int, default=4)
+    args = parser.parse_args(argv)
 
+    try:
+        config = ExperimentConfig(args.name, args.chunk_size, args.overlap, args.top_k)
+        report = run_experiment(
+            config, use_judge=args.mode == "generation" and not args.no_judge, mode=args.mode,
+        )
+        path = save_report(report)
+    except (OSError, RuntimeError, ValueError) as exc:
+        print(f"评估未完成。{exc}", file=sys.stderr)
+        return 1
 
-def main():
-    reports = []
-    for cfg in EXPERIMENTS:
-        rep = run_experiment(cfg, use_judge=True)
-        save_report(rep, cfg.name)
-        print_summary(rep)
-        reports.append(rep)
-
-    table = compare_reports(reports)
-    print("\n=== A/B 对比 ===\n")
-    print(table)
-
-    settings.reports_dir.mkdir(parents=True, exist_ok=True)
-    (settings.reports_dir / "compare.md").write_text(table, encoding="utf-8")
-    print(f"\n对比表已写入 {settings.reports_dir / 'compare.md'}")
+    print_summary(report)
+    print(f"评估产物已写入 {path.parent}")
+    return int(report.has_errors)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

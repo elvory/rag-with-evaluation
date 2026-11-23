@@ -5,8 +5,7 @@
 - faithfulness: 答案是否完全基于检索到的资料（无幻觉）（1~5）
 - completeness: 是否回答了问题的全部要点（1~5）
 
-返回结构化 JSON，便于后续聚合。判分提示词刻意要求模型先给出 reason 再给 score，
-利用"先解释再下结论"的提示工程技巧降低随意打分。
+只接受符合约定的评分。解析失败与模型调用失败由编排层单独记录。
 """
 from __future__ import annotations
 
@@ -44,11 +43,29 @@ class JudgeScore:
         return (self.accuracy + self.faithfulness + self.completeness) / 3.0
 
 
-def _parse_json(raw: str) -> dict:
+class JudgeResponseError(ValueError):
+    """The provider response does not conform to the score schema."""
+
+
+def _parse_score(raw: str) -> JudgeScore:
     raw = raw.strip()
-    # 防御性：去掉可能出现的代码围栏
-    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
-    return json.loads(raw)
+    if quoted := re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", raw, flags=re.IGNORECASE | re.DOTALL):
+        raw = quoted.group(1)
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise JudgeResponseError("评审响应不是合法 JSON") from exc
+
+    dimensions = ("accuracy", "faithfulness", "completeness")
+    if not isinstance(data, dict) or set(data) != {*dimensions, "reason"}:
+        raise JudgeResponseError("评审响应字段不符合约定")
+    for name in dimensions:
+        value = data[name]
+        if type(value) is not int or not 1 <= value <= 5:
+            raise JudgeResponseError(f"评审 {name} 必须是 1 到 5 的整数")
+    if not isinstance(data["reason"], str) or not data["reason"].strip():
+        raise JudgeResponseError("评审 reason 必须是非空字符串")
+    return JudgeScore(**data)
 
 
 def judge(question: str, gold_answer: str, candidate_answer: str, context: str) -> JudgeScore:
@@ -62,14 +79,4 @@ def judge(question: str, gold_answer: str, candidate_answer: str, context: str) 
         [{"role": "system", "content": JUDGE_SYSTEM}, {"role": "user", "content": user}],
         temperature=0.0,
     )
-    try:
-        data = _parse_json(raw)
-        return JudgeScore(
-            accuracy=int(data["accuracy"]),
-            faithfulness=int(data["faithfulness"]),
-            completeness=int(data["completeness"]),
-            reason=str(data.get("reason", "")),
-        )
-    except Exception as e:
-        # 评审失败不应阻塞整个评估流程，记 0 分并把原文写进 reason
-        return JudgeScore(accuracy=0, faithfulness=0, completeness=0, reason=f"[JUDGE_PARSE_ERROR] {e}: {raw[:200]}")
+    return _parse_score(raw)

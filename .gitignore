@@ -11,3 +11,6 @@ reports/*.html
 .idea/
 .vscode/
 *.egg-info/
+
+.eval_indexes/
+work/

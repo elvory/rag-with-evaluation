@@ -1,6 +1,6 @@
 # 路径参数
 
-你可以使用 Python 的 f-string 语法声明路径"参数"或"变量"：
+在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：
 
 ```python
 from fastapi import FastAPI

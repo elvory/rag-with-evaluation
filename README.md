@@ -1,209 +1,108 @@
-# RAG-Eval Demo · 带评估闭环的中文 RAG 问答系统
+# FastAPI 中文文档问答与 RAG 评估
 
-> 一个以 FastAPI 中文文档为知识库的检索增强问答系统。**核心亮点不在 RAG 本身，而在评估闭环**：可量化的检索指标 + LLM-as-Judge 答案打分 + A/B 配置对比 + Bad case 自动收集。
+项目使用本地 Embedding 和向量索引检索 FastAPI 中文文档。评估默认只运行检索，可逐题查看候选排序、文档命中和证据覆盖。CLI 和 Streamlit 提供可选的生成式问答。
 
----
-
-## 1. 这个项目想证明什么
-
-绝大多数学生 RAG 项目止步于"问答能跑通"，但工业界 LLM 应用真正的难点是**怎么知道它跑得好不好、怎么科学地改它**。本项目用一个完整的评估闭环演示了这一工程能力：
-
-- 用 25 题人工标注的金标集，量化每次改动的影响。
-- 分别评估**检索质量**（Recall@k / MRR）和**生成质量**（准确性、忠实度、完整性）。
-- 把 chunk 大小、top_k 当作可控变量做 A/B 实验，给出对比表。
-- 自动产出 Bad case 报告，定位"模型为什么答错"。
-
-> 学会了 RAG 不难；学会用数据驱动地迭代 RAG，才是稀缺能力。
-
----
-
-## 2. 架构
-
-```
-┌──────────────┐    ┌──────────────┐    ┌───────────────┐
-│ data/docs/*  │──▶ │   ingest.py  │──▶ │   ChromaDB    │
-│ (md 文档)    │    │ 切片+embed   │    │  (本地向量库) │
-└──────────────┘    └──────────────┘    └───────┬───────┘
-                                                │ top-k 检索
-                          ┌─────────────────────┘
-                          ▼
-                  ┌──────────────┐    ┌──────────────┐
-                  │  retriever   │──▶ │   rag.py     │──▶ 答案
-                  └──────────────┘    │ DeepSeek API │
-                                      └──────────────┘
-                          ▲
-                          │ 同一接口
-┌──────────────┐          │           ┌──────────────────────┐
-│ golden_qa    │──────────┴─────────▶ │  eval/runner.py      │
-│ (25 题金标集) │                      │  ┌──────────────────┐│
-└──────────────┘                      │  │ metrics: Recall  ││
-                                      │  │          MRR     ││
-                                      │  └──────────────────┘│
-                                      │  ┌──────────────────┐│
-                                      │  │ judge:  LLM 打分 ││
-                                      │  └──────────────────┘│
-                                      └──────────┬───────────┘
-                                                 ▼
-                                          reports/*.json
-                                          reports/compare.md
+```text
+data/docs/*.md → 段落切片 + overlap → BGE Embedding → ChromaDB
+问题 → BGE Embedding → Top K 片段 ┬→ 匹配金标文档和证据 → 评估报告
+                                   └→ 构建 Prompt → DeepSeek → 答案（可选）
 ```
 
----
+## 跑检索基线
 
-## 3. 技术选型与权衡
+在仓库根目录执行。检索评估使用本地模型和本地索引，无需配置 DeepSeek API Key。已配置项目 `.venv` 时，直接使用其中的 Python。
 
-| 模块 | 选型 | 为什么 |
-|---|---|---|
-| LLM | **DeepSeek (OpenAI 兼容)** | 国内可直连、价格便宜（百万 token ¥几毛）、推理质量足够做 RAG 和 judge |
-| Embedding | **bge-small-zh-v1.5** | 中文小模型、本地跑无 API 成本、512 维平衡了精度和速度 |
-| 向量库 | **ChromaDB (PersistentClient)** | 零配置、本地文件存储，避免演示需要起服务；接口标准化，后期可切 Milvus/Qdrant |
-| 切片 | **段落优先 + 字符 overlap** | 段落是天然语义边界，比纯字符切更稳；overlap 是工业界标配，防止边界截断 |
-| 评估框架 | **自建（不用 ragas）** | 评估逻辑代码透明、可读，比起黑盒框架更利于讲解每个指标的含义；20 行就能扩一个维度 |
-| UI | **Streamlit** | 学生项目演示足够；评估报告天然适合用 DataFrame 展示 |
+```powershell
+.\.venv\Scripts\python.exe scripts/3_eval.py --mode retrieval
+```
 
----
+在新环境中使用 Python 3.10 安装本次验证使用的关键依赖版本，再运行评估。
 
-## 4. 快速开始
+```powershell
+python -m pip install -r requirements-phase1.lock.txt
+python scripts/3_eval.py --mode retrieval
+```
 
-```bash
-# 0. Python 3.10+
-python -m venv .venv
-.venv\Scripts\activate     # Windows
-# source .venv/bin/activate # macOS/Linux
+首次运行需要从 Hugging Face 获取 BGE 模型。已验证环境为 Windows、Python 3.10.20、PyTorch 2.6.0+cu124，Embedding 在 CPU 上运行。依赖清单记录关键版本，PyTorch 的平台构建和部分传递依赖由安装环境决定。若要获取本次使用的 PyTorch 构建，见 [PyTorch 2.6.0 安装说明](https://pytorch.org/get-started/previous-versions/#v260)。
 
-# 1. 装依赖
-pip install -r requirements.txt
+默认在 CPU 上运行 `BAAI/bge-small-zh-v1.5`，模型修订为 `7999e1d3359715c523056ef9478215996d62a620`，ChromaDB 使用余弦距离。初始配置为 `chunk_size=300`、`overlap=50`、`top_k=4`。切片按空行分段并尽量打包到目标字符数，相邻片段追加前一片段的尾部字符。长段落或重叠可能使片段超过目标字符数。缓存就绪后可设置 `EMBED_LOCAL_FILES_ONLY=true`，仅从本地读取模型。
 
-# 2. 配置 API key
-cp .env.example .env       # Windows: copy .env.example .env
-# 编辑 .env，填入从 https://platform.deepseek.com 申请的 key
+每次运行使用独立的 `.eval_indexes/<run_id>/`，问答演示索引默认使用 `chroma_db/`。结果写入 `outputs/baseline/<run_id>/`。
 
-# 3. 入库（第一次会下载 embedding 模型，约 100MB）
+- `report.json` 记录配置、环境和版本信息、指标分母、逐题检索信息、匹配的证据及失败样本。
+- `summary.md` 提供适合直接阅读的摘要。
+
+可用 `--chunk-size`、`--overlap`、`--top-k` 和 `--name` 调整评估。对比时保留原始报告并使用同一语料、题集、Embedding 和 K。若只比较切片大小，在同样的 overlap 下改一个变量。直接报告实测结果及样本范围。
+
+## 第一期基线实测
+
+在 `300/50/4` 配置下，8 篇语料生成 33 个片段。24 道可答题参与检索汇总，另有 1 道语料外题。
+
+| 粒度 | Recall@4 | MRR@4 | Hit Rate@4 |
+| --- | ---: | ---: | ---: |
+| 文档 | 0.958 | 0.938 | 0.958 |
+| 证据 | 0.854 | 0.753 | 0.875 |
+
+同一配置的两次运行得到相同的逐题片段排序、相似分数和汇总指标。证据级指标仍基于待复核标注。两次均只运行检索。逐题证据和完整分母见[基线报告](outputs/PHASE1_BASELINE_REPORT.md)。
+
+## 金标与指标
+
+[`data/eval/golden_qa.jsonl`](data/eval/golden_qa.jsonl) 包含 25 道 FastAPI 文档题，其中 24 道可答题和 1 道语料外题。可答题共标有 39 个必要证据单元。语料与参考答案同步修正了 q13 的阻塞 I/O 表述和 q15 的中间件执行顺序。[FastAPI 异步文档](https://fastapi.tiangolo.com/async/) · [FastAPI 中间件文档](https://fastapi.tiangolo.com/tutorial/middleware/#multiple-middleware-execution-order)
+
+- `relevant_docs` 使用 Markdown 文件名。
+- `relevant_evidence` 中的每个单元包含稳定的 `id` 和至少一条 `alternatives`。每条备选证据含 `doc_id` 和原文 `quote`。经空白归一化后，指定文档的任一返回片段完整包含一段备选引文，即记该证据单元命中。重复片段不会重复计入已覆盖单元。跨片段的引文不拼接匹配。
+- 可答题的定位标注为 `pending_review`，当前证据级分数用于诊断。语料外题标为 `not_applicable`，检索指标记为 `null` 并报告单独计数。
+
+| 指标 | 文档级 | 证据级 |
+| --- | --- | --- |
+| Recall@K | 命中的相关文件数 ÷ 金标相关文件数 | 命中的必要证据单元数 ÷ 金标必要证据单元数 |
+| Hit Rate@K | Top K 片段来自至少一个金标文件的题目占比 | Top K 片段覆盖至少一个必要证据单元的题目占比 |
+| MRR@K | 在原始 Top K 片段列表中，首个来自金标文件的片段的倒数排名取均值 | 在原始 Top K 片段列表中，首个命中证据的片段的倒数排名取均值 |
+
+两层指标都从同一份 Top K 片段出发，未命中计 0。同源片段仍占各自的排名位置。报告还给出文档 Precision，其分母为返回片段对应的唯一文件数。汇总在有相应标注且检索成功的可答题上按题取均值。各阶段错误单独计数，排除在受影响指标的分母之外。运行中出现逐题错误时，CLI 写出报告后以非零退出。
+
+文档命中表示找到了相应来源。证据命中进一步检查当前上下文是否包含标注引文，依赖引文长度与切片边界，也可能漏掉给出同等信息的未标注片段。
+
+## 可选生成与评审
+
+生成和 LLM 评审会请求模型 API。需要运行时，从仓库根目录复制配置示例，在本地 `.env` 填入 `DEEPSEEK_API_KEY`。
+
+```powershell
+Copy-Item .env.example .env
+```
+
+确认配置及费用后手动运行生成评估。默认生成评估调用自建 LLM-as-Judge，对准确性、忠实度和完整性各给 1–5 分。添加 `--no-judge` 仍会生成答案，只跳过评审调用。生成评估另统计语料外题是否按提示词指定短语拒答。
+
+```powershell
+python scripts/3_eval.py --mode generation
+python scripts/3_eval.py --mode generation --no-judge
+```
+
+默认模型为 `deepseek-flash`，配置项 `LLM_THINKING` 默认为 `disabled`。模型服务端可能更新别名的实际版本。查配置与调用方式可参考 [DeepSeek 模型说明](https://api-docs.deepseek.com/en/) 和 [Thinking 模式](https://api-docs.deepseek.com/guides/thinking_mode/)。
+
+首次使用交互式问答时先构建演示索引，再选择终端或 Streamlit 入口。已有索引可直接查询。另建演示索引时，可设置 `CHROMA_DIR` 指向空目录，并让终端问答与 Streamlit 使用同一设置。
+
+```powershell
 python scripts/1_ingest.py
-
-# 4a. 命令行问答
 python scripts/2_query.py
-
-# 4b. 或启动 Web UI
-streamlit run app.py
-
-# 5. 跑评估（≈ 2~3 分钟，会调用 DeepSeek 数十次）
-python scripts/3_eval.py
+python -m streamlit run app.py
 ```
 
----
+## 代码与测试
 
-## 5. 评估输出示意
+| 路径 | 职责 |
+| --- | --- |
+| `data/docs/`、`data/eval/` | 8 篇 Markdown 语料与评估题集 |
+| `src/ingest.py`、`src/retriever.py` | 文档读取、切片、Embedding、索引和检索 |
+| `src/rag.py`、`src/llm.py` | Prompt 构建与可选生成 |
+| `src/eval/`、`scripts/3_eval.py` | 指标、运行编排、报告与可选评审 |
+| `app.py`、`scripts/1_ingest.py`、`scripts/2_query.py` | Streamlit 演示、演示入库与终端问答 |
+| `tests/` | 评估相关测试 |
 
-```
-=== 实验: medium_chunk (chunk=400, overlap=50, top_k=4) ===
-[1/25] q01: FastAPI 中如何声明一个路径参数？...
-...
---- medium_chunk 汇总 ---
-题数:          25
-Recall@k:      0.917
-Precision@k:   0.354
-MRR:           0.812
-准确性 (1~5):  4.36
-忠实度 (1~5):  4.52
-完整性 (1~5):  4.20
-综合 (1~5):    4.36
-Bad cases:     3 / 25
-耗时:          138.4s
+```powershell
+python -m pytest -q
 ```
 
-A/B 对比表（自动写到 `reports/compare.md`）：
-
-| 配置 | chunk_size | top_k | Recall | MRR | 准确性 | 忠实度 | 完整性 | 综合 | bad |
-|---|---|---|---|---|---|---|---|---|---|
-| small_chunk  | 200 | 4 | 0.875 | 0.738 | 4.16 | 4.40 | 4.04 | 4.20 | 4 |
-| medium_chunk | 400 | 4 | 0.917 | 0.812 | 4.36 | 4.52 | 4.20 | 4.36 | 3 |
-| large_chunk  | 800 | 4 | 0.833 | 0.708 | 4.04 | 4.28 | 4.12 | 4.15 | 5 |
-
-> 上表为示意；实际数字以你机器上跑出的为准。**这才是面试时该拿出来的图**——能看到 chunk_size=400 是该数据集上的最优配置，因为太小切断了语义、太大引入噪声稀释了 embedding 的区分度。
-
----
-
-## 6. 项目结构
-
-```
-rag-eval-demo/
-├── README.md
-├── requirements.txt
-├── .env.example
-├── data/
-│   ├── docs/                # 知识库原始文档（8 篇 FastAPI 中文文档片段）
-│   └── eval/
-│       └── golden_qa.jsonl  # 25 题金标集（含 1 题 out_of_scope 测拒答）
-├── src/
-│   ├── config.py            # pydantic-settings 统一配置
-│   ├── llm.py               # DeepSeek 客户端
-│   ├── ingest.py            # 文档加载 → 切片 → 嵌入 → ChromaDB
-│   ├── retriever.py         # 向量检索
-│   ├── rag.py               # 完整 pipeline（含 system prompt）
-│   └── eval/
-│       ├── metrics.py       # Recall@k / Precision@k / MRR（纯函数，可单测）
-│       ├── judge.py         # LLM-as-judge（结构化 JSON 评分）
-│       └── runner.py        # 实验编排 + Bad case 收集
-├── scripts/
-│   ├── 1_ingest.py
-│   ├── 2_query.py
-│   └── 3_eval.py
-├── tests/
-│   └── test_metrics.py      # 检索指标的单测
-├── reports/                 # 评估结果（gitignore，运行后产出）
-└── app.py                   # Streamlit UI
-```
-
----
-
-## 7. 简历上怎么写
-
-> **基于 RAG 的 FastAPI 文档问答系统 · 含完整评估闭环**　个人项目
-> - 使用 DeepSeek + ChromaDB + bge-small-zh 实现中文 RAG 问答系统，端到端覆盖文档切片、向量化、检索、生成。
-> - **自建评估框架**：人工标注 25 题金标集，分别用 Recall@k / MRR 量化检索质量，用 LLM-as-Judge 在准确性、忠实度、完整性三个维度量化生成质量。
-> - 通过 A/B 实验对比不同 chunk_size、top_k 配置，定位到 chunk_size=400 为该数据集最优配置（Recall@4 提升 X%、综合得分提升 Y%）。
-> - 实现 Bad case 自动收集与归因，对低分回答输出可复现的诊断报告。
-> - 工程层面：pydantic-settings 配置管理、向量索引可重建、评估指标纯函数化并配单测、Streamlit 演示界面。
-
-> ⚠️ 数字一定要换成你**实际跑出来**的，不要照抄。
-
----
-
-## 8. 面试常见问题预演
-
-**Q: 为什么 chunk_size 不是越大越好？**
-A: chunk 越大意味着单个向量"承载"的信息越多、语义越被稀释，embedding 区分度下降，召回时容易把相似度评分均摊到不相关的部分；同时 LLM 上下文里夹杂的噪声更多，影响忠实度。从我的对比表看，800 比 400 在 Recall 和综合得分上都下降了。
-
-**Q: LLM-as-Judge 不会不准吗？怎么知道判分本身可靠？**
-A: 三个做法：①让 judge 先给 reason 再给 score，减少随意性；②结构化输出 + temperature=0；③judge 和被评 candidate 用同一个模型时是有偏的，更严谨的方式是抽样做人工复核计算判分一致性（Cohen's kappa）。我项目里目前只做了前两点，后者是清晰的扩展方向。
-
-**Q: 召回率 = 1 但答案还是错，是什么原因？**
-A: 这是 RAG 里最典型的"忠实度差"问题——上下文给对了，但模型没好好读，靠先验编了。我的 judge 把 faithfulness 单独拆出来就是为了识别这种情况；解决思路是收紧 system prompt（强制拒答、引用句号编号）或在 prompt 里加 few-shot。
-
-**Q: 为什么不用 LangChain / LlamaIndex？**
-A: 学习目的下，框架会把流水线藏起来。这个项目所有关键步骤（切片、检索、prompt 拼接、评估）都是裸写的，方便每个决策都讲得清楚。生产里可以再换框架——接口已经隔离好了。
-
-**Q: 25 题的金标集太小了吧？**
-A: 是的，作为 demo 够用，但工业界 LLM 应用通常需要数百到上千题，分类要细（功能点、难度、是否 out_of_scope），还得定期由产品/标注同学增量补充。我的 golden_qa.jsonl 里已经预留了 category / difficulty 字段，扩到 200 题代码完全不用改。
-
----
-
-## 9. 还可以怎么扩
-
-按由易到难、对简历的加分由弱到强排序：
-
-- [ ] 加 **重排（rerank）**：在 top-k 召回后用 cross-encoder 重排，比较 Recall 不变时 MRR 是否上升。
-- [ ] 加 **混合检索**：BM25 + 向量加权，验证关键词类问题的提升。
-- [ ] 加 **查询改写**：用 LLM 把口语化问题改写成关键词，对比改写前后召回。
-- [ ] 把评估接入 **CI**：每次 commit 自动跑评估，对比和基线的差异，质量回退就报警（真正接近工业实践）。
-- [ ] **多 judge 模型投票**：让 DeepSeek + 另一个模型各自打分取均值，降低单模型偏差。
-- [ ] 实现一个 **小型 LLM Gateway**：统一封装 DeepSeek / Ollama / OpenAI，加缓存、限速、日志。
-
-每加一项，都能在简历上多一行"通过 XX 把 YY 指标从 A 提到 B"。
-
----
-
-## 10. License
+## 许可证
 
 MIT

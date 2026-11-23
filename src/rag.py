@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from src.llm import chat
 from src.retriever import RetrievedChunk, retrieve
@@ -44,8 +45,12 @@ def build_prompt(question: str, chunks: list[RetrievedChunk]) -> list[dict]:
     ]
 
 
-def answer(question: str, top_k: int | None = None) -> RAGResult:
-    chunks = retrieve(question, top_k=top_k)
+def answer_from_chunks(question: str, chunks: list[RetrievedChunk]) -> RAGResult:
     messages = build_prompt(question, chunks)
     reply = chat(messages, temperature=0.2)
     return RAGResult(question=question, answer=reply, retrieved=chunks)
+
+
+def answer(question: str, top_k: int | None = None, chroma_dir: Path | None = None) -> RAGResult:
+    chunks = retrieve(question, top_k=top_k, chroma_dir=chroma_dir)
+    return answer_from_chunks(question, chunks)

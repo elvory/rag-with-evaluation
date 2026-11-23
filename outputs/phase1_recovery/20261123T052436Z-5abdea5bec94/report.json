@@ -1,0 +1,2847 @@
+{
+  "run_id": "20261123T052436Z-5abdea5bec94",
+  "config": {
+    "name": "phase1_reconstruction",
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "top_k": 4
+  },
+  "mode": "retrieval",
+  "timestamp": "2026-11-23T05:24:36+00:00",
+  "duration_sec": 1.691,
+  "metadata": {
+    "git": {
+      "head": "ca39aebfa5a91a044e9bff2b7c240bb9eded1db0",
+      "dirty": true,
+      "source_sha256": "081730fba2139cff2676f7bfc85b28122c4caf03cd3a7deee74d88ce5f6026a5",
+      "source_files": {
+        "requirements-phase1.lock.txt": "c3a63c909fc7ec0817d649743c3c457be70ea0940d6e5b54ad5563835c132ffa",
+        "requirements.txt": "458306845133f43492dd9b3c525585030bab47e9fc208456e8adeef1958842dd",
+        "scripts/1_ingest.py": "8e501e18eaa897e77558638e99ad385eff5cb9f21cd0fb17cfd0e6d3c7dd0b0a",
+        "scripts/2_query.py": "51fe2b37d9f197bcca65ed5974eb8070699394de185bc55f6d92912c00a0bf5a",
+        "scripts/3_eval.py": "2398479d0204dec9f466bd6e6f9af525c7a134065bc78e7e49635d7034ebcf3c",
+        "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/config.py": "20140530c7696dd3955a3484a9d7e9cbf3ef5774bd311fee1a96cbb3e26add1d",
+        "src/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/eval/judge.py": "129c8b4bd6780d66b79b4a88454f1db515b8e011a9841fe65a992811d5c422c5",
+        "src/eval/metrics.py": "b5bb6ef2802dd070c9ef6893377f058faed78fb978905c7d4ffdd463e5f7d5c3",
+        "src/eval/runner.py": "15fede5452c5f6a7f0529999b87b7ebc766d873daa556f5b8648acd9a8290575",
+        "src/ingest.py": "b0e1eabf2d850da39fa6efc031cb8ff1e484188f9e288c00b2033e615fbcf34e",
+        "src/llm.py": "787cc888a6c6cc07499c90dbc47b83c3a4e0ad5703af2c8e536e09b14e3e33fb",
+        "src/rag.py": "949395e20270b15981c622969d9583bf4bcff89b9f6a6dbe26aacf7d3420abeb",
+        "src/retriever.py": "5b884843a71e053e82112d8aa86039b0f48ca1fb15d904c8b9fe7535da7f451c"
+      }
+    },
+    "inputs": {
+      "dataset": {
+        "name": "golden_qa.jsonl",
+        "sha256": "10b68b1730fb9f59331acd5b83b6e8608045c06fe30273fdf1d2294b717fb8b8"
+      },
+      "corpus": {
+        "01-path-params.md": "ae719f4856f7caad6cc4e1873c44497dcce04dfb254267472bd8c73d3641242a",
+        "02-query-params.md": "7a5861e4afd17d54caa0a5236f18e5ca5e4fad4820c99bd76348888898bd022d",
+        "03-request-body.md": "97964a7c1d7deff7325912c71063ab8eaf3232cf8e18ce855b070a3f39585dac",
+        "04-dependencies.md": "abd77454ea47c1afe31598275887392ea03d2304c37b07fbcbaf593c67e92ba7",
+        "05-async-await.md": "d6867840b855b7fec828437c95dd4f8615594c6f38727ce737f4b7bd3e15471d",
+        "06-middleware.md": "20b7ae8dea88bd190ea9a441b278a0a47c448cefb20295e7c7f83c202d87ec2d",
+        "07-security-oauth2.md": "0e90c48f2bca7e3c1d470240d3bb5f305feae0b15d3130d694cd32c4bd34fcf1",
+        "08-deployment.md": "8cbcd74828eb11f1a992362f01125d76077b05429b3d3db0f2339cdcf33b9ac4"
+      },
+      "corpus_sha256": "74c5a88f3d2504d6968dac50a3f05783afb3447d12d54f09f4508788df51d281"
+    },
+    "runtime": {
+      "python": "3.10.20",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "packages": {
+        "chromadb": "1.5.9",
+        "sentence-transformers": "3.4.1",
+        "transformers": "4.57.6",
+        "huggingface-hub": "0.36.2",
+        "torch": "2.6.0+cu124",
+        "numpy": "2.2.6",
+        "openai": "1.109.1",
+        "pydantic-settings": "2.14.2"
+      }
+    },
+    "index_dir": "D:\\Projects\\Python\\rag-eval-demo\\.eval_indexes\\20261123T052436Z-5abdea5bec94",
+    "metric_definitions": {
+      "doc_rank": "Use top-k raw chunks for rank and unique document IDs for set-based metrics.",
+      "doc_precision": "Relevant unique retrieved documents divided by unique retrieved documents.",
+      "doc_recall": "Relevant unique retrieved documents divided by labeled relevant documents.",
+      "doc_rr": "Reciprocal raw chunk rank of the first chunk from a relevant document.",
+      "evidence_recall": "Covered required units divided by labeled required units; a unit is covered if a full alternative quote matches a ranked chunk from its labeled document, after normalization.",
+      "evidence_rr": "Reciprocal raw chunk rank of the first matched evidence unit.",
+      "hit": "1 if at least one relevant document or evidence unit is found in its respective ranking, else 0.",
+      "aggregation": "Macro average over eligible successfully evaluated in-scope questions. Missing values are null."
+    },
+    "embedding": {
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "device": "cpu",
+      "max_seq_length": 512,
+      "embedding_dimension": 512,
+      "query_instruction": "none",
+      "normalized": true
+    },
+    "llm": null
+  },
+  "n_chunks": 33,
+  "n_questions": 25,
+  "n_in_scope": 24,
+  "n_out_of_scope": 1,
+  "status_counts": {
+    "retrieval": {
+      "ok": 25,
+      "error": 0,
+      "skipped": 0
+    },
+    "generation": {
+      "ok": 0,
+      "error": 0,
+      "skipped": 25
+    },
+    "judge": {
+      "ok": 0,
+      "error": 0,
+      "skipped": 25
+    }
+  },
+  "metric_sample_counts": {
+    "document": 24,
+    "evidence": 24,
+    "judge": 0
+  },
+  "recall_mean": 0.9583333333333334,
+  "precision_mean": 0.6006944444444444,
+  "mrr": 0.9375,
+  "hit_rate": 0.9583333333333334,
+  "evidence_recall_mean": 0.8541666666666666,
+  "evidence_mrr": 0.7534722222222223,
+  "evidence_hit_rate": 0.875,
+  "accuracy_mean": null,
+  "faithfulness_mean": null,
+  "completeness_mean": null,
+  "judge_avg_mean": null,
+  "out_of_scope": {
+    "n_questions": 1,
+    "n_generation_ok": 0,
+    "explicit_refusals": 0,
+    "explicit_refusal_rate": null
+  },
+  "per_question": [
+    {
+      "qid": "q01",
+      "question": "FastAPI 中如何声明一个路径参数？",
+      "gold_answer": "在路径中用大括号包裹参数名，例如 /items/{item_id}，并在函数签名中以同名参数接收，配合类型注解 FastAPI 会自动做类型转换和校验。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "01-path-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q01.e1",
+          "alternatives": [
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数："
+            },
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "01-path-params.md",
+        "02-query-params.md",
+        "03-request-body.md",
+        "05-async-await.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "c1ab1a74c27d9e1dbadf6bfd",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。\n\n## 类型转换与校验",
+          "score": 0.7838925123214722
+        },
+        {
+          "rank": 2,
+          "chunk_id": "f69930928f7f937a24e937e6",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n声明非路径参数的其他函数参数时，它们会被自动解释为\"查询\"参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.7561764121055603
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2f4b8bc850b6828b9ed2a287",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\nFastAPI 会识别每个参数的来源：路径、查询参数还是请求体。",
+          "score": 0.7159442901611328
+        },
+        {
+          "rank": 4,
+          "chunk_id": "10698afc9f1098b031d03f3a",
+          "doc_id": "05-async-await.md",
+          "text": "  results = some_sync_lib()\n    return results\n```\n\nFastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，避免阻塞事件循环。\n\n## 不要混淆\n\n- 在 `async def` 路径操作中直接调用阻塞函数（比如 `time.sleep`、同步 `requests.get`）会阻塞当前 worker 的事件循环，影响其他请求。\n- 阻塞 CPU 密集计算应该放在线程池或进程池，不应直接出现在路径操作函数中。\n\n## 简单规则\n\n- 你**必须** `await`：用 `async def`。\n- 你**不能** `await`，但用了三方阻塞库：用 `def`。\n- 都不确定：用 `def`，FastAPI 会自动调度到线程池。",
+          "score": 0.6738413572311401
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.25,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q01.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 27.127
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q02",
+      "question": "如果路径参数类型不匹配会怎么样？",
+      "gold_answer": "FastAPI 会返回 HTTP 422 错误，并附带详细的 JSON 错误信息，指明错误位置和类型。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "01-path-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q02.e1",
+          "alternatives": [
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "通过类型注解，FastAPI 会在运行时自动校验数据。如果传入的 `item_id` 不是 `int`，例如 `/items/foo`，客户端会收到 HTTP 422 错误，并返回详细的 JSON 错误信息："
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "01-path-params.md",
+        "02-query-params.md",
+        "03-request-body.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "c1ab1a74c27d9e1dbadf6bfd",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。\n\n## 类型转换与校验",
+          "score": 0.6237423419952393
+        },
+        {
+          "rank": 2,
+          "chunk_id": "f69930928f7f937a24e937e6",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n声明非路径参数的其他函数参数时，它们会被自动解释为\"查询\"参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.6031616926193237
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2f4b8bc850b6828b9ed2a287",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\nFastAPI 会识别每个参数的来源：路径、查询参数还是请求体。",
+          "score": 0.597865104675293
+        },
+        {
+          "rank": 4,
+          "chunk_id": "50df60336022be4e936b6963",
+          "doc_id": "01-path-params.md",
+          "text": "ould be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要\n\n创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。\n\n## 预定义值（Enum）\n\n如果你想限制路径参数只能取某些值，可以使用 Python 的 `Enum`：\n\n```python\nfrom enum import Enum\n\nclass ModelName(str, Enum):\n    alexnet = \"alexnet\"\n    resnet = \"resnet\"\n    lenet = \"lenet\"",
+          "score": 0.5977309942245483
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.554
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "evidence_miss"
+      ]
+    },
+    {
+      "qid": "q03",
+      "question": "/users/me 和 /users/{user_id} 的顺序有讲究吗？",
+      "gold_answer": "有。固定路径必须放在带参数路径之前，否则 /users/me 会被匹配到 user_id=\"me\" 的动态路由上。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "01-path-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q03.e1",
+          "alternatives": [
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "01-path-params.md",
+        "02-query-params.md",
+        "06-middleware.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "50df60336022be4e936b6963",
+          "doc_id": "01-path-params.md",
+          "text": "ould be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要\n\n创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。\n\n## 预定义值（Enum）\n\n如果你想限制路径参数只能取某些值，可以使用 Python 的 `Enum`：\n\n```python\nfrom enum import Enum\n\nclass ModelName(str, Enum):\n    alexnet = \"alexnet\"\n    resnet = \"resnet\"\n    lenet = \"lenet\"",
+          "score": 0.6325161457061768
+        },
+        {
+          "rank": 2,
+          "chunk_id": "a3686ece709cbba71ec9dead",
+          "doc_id": "02-query-params.md",
+          "text": "e`，可以声明可选查询参数：\n\n```python\nfrom typing import Union\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, q: Union[str, None] = None):\n    if q:\n        return {\"item_id\": item_id, \"q\": q}\n    return {\"item_id\": item_id}\n```\n\n## 布尔类型自动转换\n\n```python\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, short: bool = False):\n    ...\n```",
+          "score": 0.5884833335876465
+        },
+        {
+          "rank": 3,
+          "chunk_id": "53e84c5b213e116c56a9e88f",
+          "doc_id": "01-path-params.md",
+          "text": "数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。\n\n## 类型转换与校验\n\n通过类型注解，FastAPI 会在运行时自动校验数据。如果传入的 `item_id` 不是 `int`，例如 `/items/foo`，客户端会收到 HTTP 422 错误，并返回详细的 JSON 错误信息：\n\n```json\n{\n  \"detail\": [\n    {\n      \"type\": \"int_parsing\",\n      \"loc\": [\"path\", \"item_id\"],\n      \"msg\": \"Input should be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要",
+          "score": 0.5681057572364807
+        },
+        {
+          "rank": 4,
+          "chunk_id": "1013927be57fafa5ef68eab4",
+          "doc_id": "06-middleware.md",
+          "text": "from fastapi.middleware.cors import CORSMiddleware\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://example.com\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n## 注意执行顺序\n\n每次添加中间件都会包裹已有的中间件栈，最后添加的中间件在最外层。请求最先经过最外层的中间件，响应最后经过它。",
+          "score": 0.5495712757110596
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q03.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.519
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q04",
+      "question": "如何限制路径参数只能取某几个固定值？",
+      "gold_answer": "使用继承自 str 的 Enum 类作为类型注解，FastAPI 会拒绝枚举外的值。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "01-path-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q04.e1",
+          "alternatives": [
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "class ModelName(str, Enum):"
+            }
+          ]
+        },
+        {
+          "id": "q04.e2",
+          "alternatives": [
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "@app.get(\"/models/{model_name}\")\nasync def get_model(model_name: ModelName):"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "01-path-params.md",
+        "04-dependencies.md",
+        "02-query-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "50df60336022be4e936b6963",
+          "doc_id": "01-path-params.md",
+          "text": "ould be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要\n\n创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。\n\n## 预定义值（Enum）\n\n如果你想限制路径参数只能取某些值，可以使用 Python 的 `Enum`：\n\n```python\nfrom enum import Enum\n\nclass ModelName(str, Enum):\n    alexnet = \"alexnet\"\n    resnet = \"resnet\"\n    lenet = \"lenet\"",
+          "score": 0.6803874969482422
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e9960c3637a44e70849cec2b",
+          "doc_id": "04-dependencies.md",
+          "text": "把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：\n\n```python\nclass CommonQueryParams:\n    def __init__(self, q: str | None = None, skip: int = 0, limit: int = 100):\n        self.q = q\n        self.skip = skip\n        self.limit = limit\n\n@app.get(\"/items/\")\nasync def read_items(commons: CommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖",
+          "score": 0.6174368858337402
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c1ab1a74c27d9e1dbadf6bfd",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。\n\n## 类型转换与校验",
+          "score": 0.6138414144515991
+        },
+        {
+          "rank": 4,
+          "chunk_id": "f69930928f7f937a24e937e6",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n声明非路径参数的其他函数参数时，它们会被自动解释为\"查询\"参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.6062737703323364
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.5,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q04.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.51
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "evidence_miss"
+      ]
+    },
+    {
+      "qid": "q05",
+      "question": "查询参数和路径参数有什么区别？",
+      "gold_answer": "路径参数是 URL 路径中的固定占位符，必填；查询参数是 ? 之后的键值对，可以有默认值、可以是可选的。函数签名中不在路径里的参数被默认当作查询参数。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "01-path-params.md",
+        "02-query-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q05.e1",
+          "alternatives": [
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数："
+            },
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):"
+            }
+          ]
+        },
+        {
+          "id": "q05.e2",
+          "alternatives": [
+            {
+              "doc_id": "02-query-params.md",
+              "quote": "查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如："
+            }
+          ]
+        },
+        {
+          "id": "q05.e3",
+          "alternatives": [
+            {
+              "doc_id": "02-query-params.md",
+              "quote": "由于查询参数不是路径中的固定部分，它们可以是可选的，也可以有默认值。上面例子中 `skip` 默认 0、`limit` 默认 10。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "02-query-params.md",
+        "03-request-body.md",
+        "01-path-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "f69930928f7f937a24e937e6",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n声明非路径参数的其他函数参数时，它们会被自动解释为\"查询\"参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.671673059463501
+        },
+        {
+          "rank": 2,
+          "chunk_id": "2f4b8bc850b6828b9ed2a287",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\nFastAPI 会识别每个参数的来源：路径、查询参数还是请求体。",
+          "score": 0.6322577595710754
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c1ab1a74c27d9e1dbadf6bfd",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。\n\n## 类型转换与校验",
+          "score": 0.6303112506866455
+        },
+        {
+          "rank": 4,
+          "chunk_id": "858a058228af2c63d54b522f",
+          "doc_id": "02-query-params.md",
+          "text": "limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：\n\n```\nhttp://localhost:8000/items/?skip=0&limit=10\n```\n\n`skip=0` 和 `limit=10` 就是查询参数。\n\n## 默认值\n\n由于查询参数不是路径中的固定部分，它们可以是可选的，也可以有默认值。上面例子中 `skip` 默认 0、`limit` 默认 10。\n\n## 可选参数\n\n将默认值设为 `None`，可以声明可选查询参数：\n\n```python\nfrom typing import Union",
+          "score": 0.593897819519043
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q05.e1",
+          "q05.e2",
+          "q05.e3"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.635
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q06",
+      "question": "怎么让一个查询参数变成可选的？",
+      "gold_answer": "把默认值设为 None，类型注解写成 Union[str, None] 或 str | None 即可。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "02-query-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q06.e1",
+          "alternatives": [
+            {
+              "doc_id": "02-query-params.md",
+              "quote": "将默认值设为 `None`，可以声明可选查询参数："
+            },
+            {
+              "doc_id": "02-query-params.md",
+              "quote": "async def read_item(item_id: str, q: Union[str, None] = None):"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "02-query-params.md",
+        "03-request-body.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "f69930928f7f937a24e937e6",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n声明非路径参数的其他函数参数时，它们会被自动解释为\"查询\"参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.629135251045227
+        },
+        {
+          "rank": 2,
+          "chunk_id": "858a058228af2c63d54b522f",
+          "doc_id": "02-query-params.md",
+          "text": "limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：\n\n```\nhttp://localhost:8000/items/?skip=0&limit=10\n```\n\n`skip=0` 和 `limit=10` 就是查询参数。\n\n## 默认值\n\n由于查询参数不是路径中的固定部分，它们可以是可选的，也可以有默认值。上面例子中 `skip` 默认 0、`limit` 默认 10。\n\n## 可选参数\n\n将默认值设为 `None`，可以声明可选查询参数：\n\n```python\nfrom typing import Union",
+          "score": 0.6189095377922058
+        },
+        {
+          "rank": 3,
+          "chunk_id": "a3686ece709cbba71ec9dead",
+          "doc_id": "02-query-params.md",
+          "text": "e`，可以声明可选查询参数：\n\n```python\nfrom typing import Union\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, q: Union[str, None] = None):\n    if q:\n        return {\"item_id\": item_id, \"q\": q}\n    return {\"item_id\": item_id}\n```\n\n## 布尔类型自动转换\n\n```python\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, short: bool = False):\n    ...\n```",
+          "score": 0.5941717028617859
+        },
+        {
+          "rank": 4,
+          "chunk_id": "2f4b8bc850b6828b9ed2a287",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\nFastAPI 会识别每个参数的来源：路径、查询参数还是请求体。",
+          "score": 0.5714632868766785
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 0.5,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q06.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.169
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q07",
+      "question": "查询参数 short=1 会被解析成什么？",
+      "gold_answer": "如果声明类型为 bool，FastAPI 会自动把 1/true/on/yes 等转换为 Python 的 True。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "02-query-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q07.e1",
+          "alternatives": [
+            {
+              "doc_id": "02-query-params.md",
+              "quote": "`short` 可以接收 `1`、`true`、`on`、`yes` 等多种表示真值的写法，FastAPI 会自动转换为 Python 的 `bool`。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "02-query-params.md",
+        "03-request-body.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "be81dfcf98d65115ff5d7ea4",
+          "doc_id": "02-query-params.md",
+          "text": "em(item_id: str, short: bool = False):\n    ...\n```\n\n`short` 可以接收 `1`、`true`、`on`、`yes` 等多种表示真值的写法，FastAPI 会自动转换为 Python 的 `bool`。\n\n## 必需查询参数\n\n不设置默认值的查询参数即为必需参数，缺失时会返回 422 错误。",
+          "score": 0.6352181434631348
+        },
+        {
+          "rank": 2,
+          "chunk_id": "f69930928f7f937a24e937e6",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n声明非路径参数的其他函数参数时，它们会被自动解释为\"查询\"参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.6283991932868958
+        },
+        {
+          "rank": 3,
+          "chunk_id": "858a058228af2c63d54b522f",
+          "doc_id": "02-query-params.md",
+          "text": "limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：\n\n```\nhttp://localhost:8000/items/?skip=0&limit=10\n```\n\n`skip=0` 和 `limit=10` 就是查询参数。\n\n## 默认值\n\n由于查询参数不是路径中的固定部分，它们可以是可选的，也可以有默认值。上面例子中 `skip` 默认 0、`limit` 默认 10。\n\n## 可选参数\n\n将默认值设为 `None`，可以声明可选查询参数：\n\n```python\nfrom typing import Union",
+          "score": 0.6104246377944946
+        },
+        {
+          "rank": 4,
+          "chunk_id": "2f4b8bc850b6828b9ed2a287",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\nFastAPI 会识别每个参数的来源：路径、查询参数还是请求体。",
+          "score": 0.5854924917221069
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q07.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.376
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q08",
+      "question": "Pydantic 模型在 FastAPI 中有什么作用？",
+      "gold_answer": "用于声明请求体的结构和类型，FastAPI 会基于它自动完成 JSON 解析、类型转换、数据校验、错误响应生成、以及 OpenAPI/JSON Schema 文档。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "03-request-body.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q08.e1",
+          "alternatives": [
+            {
+              "doc_id": "03-request-body.md",
+              "quote": "当客户端（例如浏览器）需要将数据发送给 API 时，会将数据放在\"请求体\"中。使用 Pydantic 模型声明请求体："
+            }
+          ]
+        },
+        {
+          "id": "q08.e2",
+          "alternatives": [
+            {
+              "doc_id": "03-request-body.md",
+              "quote": "1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。\n4. 在函数中以 `item` 参数提供 Pydantic 模型实例。\n5. 生成 JSON Schema 定义，用于自动文档（Swagger UI、ReDoc）。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "04-dependencies.md",
+        "03-request-body.md",
+        "08-deployment.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "8bd360f91c505b1ee7000fd1",
+          "doc_id": "04-dependencies.md",
+          "text": "# 依赖注入\n\nFastAPI 有一个强大且直观的\"依赖注入\"系统。它的设计极其简单——你只需要写普通的函数，FastAPI 会自动调用它们。\n\n## 创建依赖\n\n依赖就是一个函数，可以接收和\"路径操作函数\"一样的参数：\n\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()",
+          "score": 0.6055910587310791
+        },
+        {
+          "rank": 2,
+          "chunk_id": "af16aa4449d685326aaed903",
+          "doc_id": "03-request-body.md",
+          "text": "# 请求体与 Pydantic 模型\n\n当客户端（例如浏览器）需要将数据发送给 API 时，会将数据放在\"请求体\"中。使用 Pydantic 模型声明请求体：\n\n```python\nfrom pydantic import BaseModel\nfrom fastapi import FastAPI\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n    price: float\n    tax: float | None = None\n\napp = FastAPI()",
+          "score": 0.5872138738632202
+        },
+        {
+          "rank": 3,
+          "chunk_id": "a90bf6d9c88c74b02a1b8c23",
+          "doc_id": "03-request-body.md",
+          "text": "loat\n    tax: float | None = None\n\napp = FastAPI()\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    return item\n```\n\n## FastAPI 会自动完成\n\n声明请求体后，FastAPI 会：\n\n1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。\n4. 在函数中以 `item` 参数提供 Pydantic 模型实例。\n5. 生成 JSON Schema 定义，用于自动文档（Swagger UI、ReDoc）。\n\n## 嵌套模型",
+          "score": 0.5686818361282349
+        },
+        {
+          "rank": 4,
+          "chunk_id": "b3016f3b80135bcc4bdc9d5f",
+          "doc_id": "08-deployment.md",
+          "text": "# 部署\n\nFastAPI 应用本身是一个 ASGI 应用，需要一个 ASGI 服务器来运行。生产环境最常用的是 **Uvicorn**（基于 uvloop + httptools）。\n\n## 直接运行 Uvicorn\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000\n```\n\n- `main` 是文件名 `main.py`。\n- `app` 是文件中创建的 FastAPI 实例。\n- 开发环境可以加 `--reload`，文件改动时自动重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker",
+          "score": 0.5596639513969421
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "rr": 0.5,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 0.5,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q08.e1",
+          "q08.e2"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.234
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q09",
+      "question": "FastAPI 怎么区分一个参数是来自路径、查询还是请求体？",
+      "gold_answer": "看参数定义：如果参数名在路径中出现，是路径参数；如果是 Pydantic 模型类型，是请求体；其它原生类型参数默认是查询参数。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "hard",
+      "relevant_docs": [
+        "03-request-body.md",
+        "02-query-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q09.e1",
+          "alternatives": [
+            {
+              "doc_id": "03-request-body.md",
+              "quote": "@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "03-request-body.md",
+        "02-query-params.md",
+        "01-path-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "2f4b8bc850b6828b9ed2a287",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\nFastAPI 会识别每个参数的来源：路径、查询参数还是请求体。",
+          "score": 0.7794228792190552
+        },
+        {
+          "rank": 2,
+          "chunk_id": "f69930928f7f937a24e937e6",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n声明非路径参数的其他函数参数时，它们会被自动解释为\"查询\"参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.7336031198501587
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c1ab1a74c27d9e1dbadf6bfd",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。\n\n## 类型转换与校验",
+          "score": 0.6959556937217712
+        },
+        {
+          "rank": 4,
+          "chunk_id": "af16aa4449d685326aaed903",
+          "doc_id": "03-request-body.md",
+          "text": "# 请求体与 Pydantic 模型\n\n当客户端（例如浏览器）需要将数据发送给 API 时，会将数据放在\"请求体\"中。使用 Pydantic 模型声明请求体：\n\n```python\nfrom pydantic import BaseModel\nfrom fastapi import FastAPI\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n    price: float\n    tax: float | None = None\n\napp = FastAPI()",
+          "score": 0.6504155397415161
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q09.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.001
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q10",
+      "question": "依赖注入用什么装饰器或函数实现？",
+      "gold_answer": "通过 fastapi.Depends，把依赖函数作为参数传给路径操作函数的参数默认值，例如 commons: dict = Depends(common_parameters)。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "04-dependencies.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q10.e1",
+          "alternatives": [
+            {
+              "doc_id": "04-dependencies.md",
+              "quote": "commons: dict = Depends(common_parameters)"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "04-dependencies.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "8bd360f91c505b1ee7000fd1",
+          "doc_id": "04-dependencies.md",
+          "text": "# 依赖注入\n\nFastAPI 有一个强大且直观的\"依赖注入\"系统。它的设计极其简单——你只需要写普通的函数，FastAPI 会自动调用它们。\n\n## 创建依赖\n\n依赖就是一个函数，可以接收和\"路径操作函数\"一样的参数：\n\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()",
+          "score": 0.6317873597145081
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e9960c3637a44e70849cec2b",
+          "doc_id": "04-dependencies.md",
+          "text": "把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：\n\n```python\nclass CommonQueryParams:\n    def __init__(self, q: str | None = None, skip: int = 0, limit: int = 100):\n        self.q = q\n        self.skip = skip\n        self.limit = limit\n\n@app.get(\"/items/\")\nasync def read_items(commons: CommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖",
+          "score": 0.5917969942092896
+        },
+        {
+          "rank": 3,
+          "chunk_id": "0ad775519cf5cbf65c9ee253",
+          "doc_id": "04-dependencies.md",
+          "text": "ommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖\n\n依赖可以依赖其它依赖，FastAPI 会自动按顺序解析整个依赖图，并对同一请求中的相同依赖做缓存（默认开启）。",
+          "score": 0.5686877965927124
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c9eb6be2869fcdbf5ecf9675",
+          "doc_id": "04-dependencies.md",
+          "text": " = Depends(common_parameters)):\n    return commons\n\n@app.get(\"/users/\")\nasync def read_users(commons: dict = Depends(common_parameters)):\n    return commons\n```\n\n## 使用 `Depends`\n\n`Depends` 只接收一个参数：依赖项（应该是一个可调用对象）。FastAPI 会在调用路径操作时：\n\n1. 用正确的参数调用依赖函数。\n2. 获取函数返回的结果。\n3. 把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：",
+          "score": 0.5516238212585449
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 0.25,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q10.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 16.864
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q11",
+      "question": "类可以作为依赖项吗？",
+      "gold_answer": "可以，因为依赖只需是可调用对象。把类作为依赖时，FastAPI 会用查询/路径参数自动填充其 __init__，得到实例。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "04-dependencies.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q11.e1",
+          "alternatives": [
+            {
+              "doc_id": "04-dependencies.md",
+              "quote": "可调用对象不限于函数，类同样可以做依赖："
+            }
+          ]
+        },
+        {
+          "id": "q11.e2",
+          "alternatives": [
+            {
+              "doc_id": "04-dependencies.md",
+              "quote": "class CommonQueryParams:\n    def __init__(self, q: str | None = None, skip: int = 0, limit: int = 100):"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "04-dependencies.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "e9960c3637a44e70849cec2b",
+          "doc_id": "04-dependencies.md",
+          "text": "把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：\n\n```python\nclass CommonQueryParams:\n    def __init__(self, q: str | None = None, skip: int = 0, limit: int = 100):\n        self.q = q\n        self.skip = skip\n        self.limit = limit\n\n@app.get(\"/items/\")\nasync def read_items(commons: CommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖",
+          "score": 0.6616820693016052
+        },
+        {
+          "rank": 2,
+          "chunk_id": "0ad775519cf5cbf65c9ee253",
+          "doc_id": "04-dependencies.md",
+          "text": "ommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖\n\n依赖可以依赖其它依赖，FastAPI 会自动按顺序解析整个依赖图，并对同一请求中的相同依赖做缓存（默认开启）。",
+          "score": 0.6033362150192261
+        },
+        {
+          "rank": 3,
+          "chunk_id": "8bd360f91c505b1ee7000fd1",
+          "doc_id": "04-dependencies.md",
+          "text": "# 依赖注入\n\nFastAPI 有一个强大且直观的\"依赖注入\"系统。它的设计极其简单——你只需要写普通的函数，FastAPI 会自动调用它们。\n\n## 创建依赖\n\n依赖就是一个函数，可以接收和\"路径操作函数\"一样的参数：\n\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()",
+          "score": 0.5675285458564758
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c9eb6be2869fcdbf5ecf9675",
+          "doc_id": "04-dependencies.md",
+          "text": " = Depends(common_parameters)):\n    return commons\n\n@app.get(\"/users/\")\nasync def read_users(commons: dict = Depends(common_parameters)):\n    return commons\n```\n\n## 使用 `Depends`\n\n`Depends` 只接收一个参数：依赖项（应该是一个可调用对象）。FastAPI 会在调用路径操作时：\n\n1. 用正确的参数调用依赖函数。\n2. 获取函数返回的结果。\n3. 把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：",
+          "score": 0.5273119211196899
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q11.e1",
+          "q11.e2"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.017
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q12",
+      "question": "同一个请求里同一个依赖会被重复调用吗？",
+      "gold_answer": "默认不会。FastAPI 在同一次请求中会对相同依赖做缓存，只调用一次。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "04-dependencies.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q12.e1",
+          "alternatives": [
+            {
+              "doc_id": "04-dependencies.md",
+              "quote": "并对同一请求中的相同依赖做缓存（默认开启）。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "04-dependencies.md",
+        "05-async-await.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "0ad775519cf5cbf65c9ee253",
+          "doc_id": "04-dependencies.md",
+          "text": "ommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖\n\n依赖可以依赖其它依赖，FastAPI 会自动按顺序解析整个依赖图，并对同一请求中的相同依赖做缓存（默认开启）。",
+          "score": 0.6035747528076172
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e9960c3637a44e70849cec2b",
+          "doc_id": "04-dependencies.md",
+          "text": "把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：\n\n```python\nclass CommonQueryParams:\n    def __init__(self, q: str | None = None, skip: int = 0, limit: int = 100):\n        self.q = q\n        self.skip = skip\n        self.limit = limit\n\n@app.get(\"/items/\")\nasync def read_items(commons: CommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖",
+          "score": 0.5699629783630371
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c9eb6be2869fcdbf5ecf9675",
+          "doc_id": "04-dependencies.md",
+          "text": " = Depends(common_parameters)):\n    return commons\n\n@app.get(\"/users/\")\nasync def read_users(commons: dict = Depends(common_parameters)):\n    return commons\n```\n\n## 使用 `Depends`\n\n`Depends` 只接收一个参数：依赖项（应该是一个可调用对象）。FastAPI 会在调用路径操作时：\n\n1. 用正确的参数调用依赖函数。\n2. 获取函数返回的结果。\n3. 把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：",
+          "score": 0.5451738834381104
+        },
+        {
+          "rank": 4,
+          "chunk_id": "f68db05cddbb62c1e4e75b28",
+          "doc_id": "05-async-await.md",
+          "text": "据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：\n\n```python\n@app.get(\"/items/\")\nasync def read_items():\n    results = await some_async_lib()\n    return results\n```\n\n## 什么时候用普通 `def`\n\n如果你使用的库只支持同步阻塞调用（例如大多数 ORM、`requests`），就写普通 `def`：\n\n```python\n@app.get(\"/items/\")\ndef read_items():\n    results = some_sync_lib()\n    return results\n```",
+          "score": 0.5400358438491821
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q12.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.774
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q13",
+      "question": "什么时候应该用 async def 而不是 def？",
+      "gold_answer": "路径操作需要等待支持 await 的异步库时用 async def。使用只有同步阻塞接口的库时，可用普通 def，FastAPI 会在线程池运行这种路径操作。同一应用可以混用两种路由写法。避免直接在 async def 中执行阻塞调用。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "hard",
+      "relevant_docs": [
+        "05-async-await.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q13.e1",
+          "alternatives": [
+            {
+              "doc_id": "05-async-await.md",
+              "quote": "如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`："
+            }
+          ]
+        },
+        {
+          "id": "q13.e2",
+          "alternatives": [
+            {
+              "doc_id": "05-async-await.md",
+              "quote": "如果你使用的库只支持同步阻塞调用（例如大多数 ORM、`requests`），就写普通 `def`："
+            }
+          ]
+        },
+        {
+          "id": "q13.e3",
+          "alternatives": [
+            {
+              "doc_id": "05-async-await.md",
+              "quote": "FastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，避免阻塞事件循环。"
+            }
+          ]
+        },
+        {
+          "id": "q13.e4",
+          "alternatives": [
+            {
+              "doc_id": "05-async-await.md",
+              "quote": "FastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "05-async-await.md",
+        "08-deployment.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "f68db05cddbb62c1e4e75b28",
+          "doc_id": "05-async-await.md",
+          "text": "据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：\n\n```python\n@app.get(\"/items/\")\nasync def read_items():\n    results = await some_async_lib()\n    return results\n```\n\n## 什么时候用普通 `def`\n\n如果你使用的库只支持同步阻塞调用（例如大多数 ORM、`requests`），就写普通 `def`：\n\n```python\n@app.get(\"/items/\")\ndef read_items():\n    results = some_sync_lib()\n    return results\n```",
+          "score": 0.6714134216308594
+        },
+        {
+          "rank": 2,
+          "chunk_id": "84afc4e9d848e91d2c465a20",
+          "doc_id": "05-async-await.md",
+          "text": "# 并发与 async / await\n\nFastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。\n\n## 什么时候用 `async def`\n\n如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：",
+          "score": 0.6460685133934021
+        },
+        {
+          "rank": 3,
+          "chunk_id": "137885a79360020decab025c",
+          "doc_id": "08-deployment.md",
+          "text": ", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\n## HTTPS 与反向代理\n\n不要让 Uvicorn 直接面向公网。前面应该放 Nginx / Traefik / Caddy 做：\n\n- HTTPS 终止（TLS 证书放在反代上）。\n- 静态文件托管。\n- 限速、防火墙。\n\n## 健康检查\n\n部署时建议提供 `/health` 端点，让 Kubernetes / 负载均衡器探活：\n\n```python\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n```",
+          "score": 0.5360649824142456
+        },
+        {
+          "rank": 4,
+          "chunk_id": "10698afc9f1098b031d03f3a",
+          "doc_id": "05-async-await.md",
+          "text": "  results = some_sync_lib()\n    return results\n```\n\nFastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，避免阻塞事件循环。\n\n## 不要混淆\n\n- 在 `async def` 路径操作中直接调用阻塞函数（比如 `time.sleep`、同步 `requests.get`）会阻塞当前 worker 的事件循环，影响其他请求。\n- 阻塞 CPU 密集计算应该放在线程池或进程池，不应直接出现在路径操作函数中。\n\n## 简单规则\n\n- 你**必须** `await`：用 `async def`。\n- 你**不能** `await`，但用了三方阻塞库：用 `def`。\n- 都不确定：用 `def`，FastAPI 会自动调度到线程池。",
+          "score": 0.5336164236068726
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q13.e1",
+          "q13.e2",
+          "q13.e3",
+          "q13.e4"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.076
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q14",
+      "question": "在 async def 路径函数里直接调用 requests.get 会有什么后果？",
+      "gold_answer": "同步的 requests.get 会阻塞当前 worker 的事件循环。在调用返回前，依赖该事件循环的其他请求也会受影响。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "hard",
+      "relevant_docs": [
+        "05-async-await.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q14.e1",
+          "alternatives": [
+            {
+              "doc_id": "05-async-await.md",
+              "quote": "- 在 `async def` 路径操作中直接调用阻塞函数（比如 `time.sleep`、同步 `requests.get`）会阻塞当前 worker 的事件循环，影响其他请求。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "05-async-await.md",
+        "04-dependencies.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "10698afc9f1098b031d03f3a",
+          "doc_id": "05-async-await.md",
+          "text": "  results = some_sync_lib()\n    return results\n```\n\nFastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，避免阻塞事件循环。\n\n## 不要混淆\n\n- 在 `async def` 路径操作中直接调用阻塞函数（比如 `time.sleep`、同步 `requests.get`）会阻塞当前 worker 的事件循环，影响其他请求。\n- 阻塞 CPU 密集计算应该放在线程池或进程池，不应直接出现在路径操作函数中。\n\n## 简单规则\n\n- 你**必须** `await`：用 `async def`。\n- 你**不能** `await`，但用了三方阻塞库：用 `def`。\n- 都不确定：用 `def`，FastAPI 会自动调度到线程池。",
+          "score": 0.7536157369613647
+        },
+        {
+          "rank": 2,
+          "chunk_id": "84afc4e9d848e91d2c465a20",
+          "doc_id": "05-async-await.md",
+          "text": "# 并发与 async / await\n\nFastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。\n\n## 什么时候用 `async def`\n\n如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：",
+          "score": 0.7267646789550781
+        },
+        {
+          "rank": 3,
+          "chunk_id": "f68db05cddbb62c1e4e75b28",
+          "doc_id": "05-async-await.md",
+          "text": "据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：\n\n```python\n@app.get(\"/items/\")\nasync def read_items():\n    results = await some_async_lib()\n    return results\n```\n\n## 什么时候用普通 `def`\n\n如果你使用的库只支持同步阻塞调用（例如大多数 ORM、`requests`），就写普通 `def`：\n\n```python\n@app.get(\"/items/\")\ndef read_items():\n    results = some_sync_lib()\n    return results\n```",
+          "score": 0.7261468172073364
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c9eb6be2869fcdbf5ecf9675",
+          "doc_id": "04-dependencies.md",
+          "text": " = Depends(common_parameters)):\n    return commons\n\n@app.get(\"/users/\")\nasync def read_users(commons: dict = Depends(common_parameters)):\n    return commons\n```\n\n## 使用 `Depends`\n\n`Depends` 只接收一个参数：依赖项（应该是一个可调用对象）。FastAPI 会在调用路径操作时：\n\n1. 用正确的参数调用依赖函数。\n2. 获取函数返回的结果。\n3. 把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：",
+          "score": 0.7116912007331848
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q14.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.264
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q15",
+      "question": "中间件的执行顺序是怎样的？",
+      "gold_answer": "最后添加的中间件在最外层。它在请求进入时最先执行，在响应返回时最后执行。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "06-middleware.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q15.e1",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "每次添加中间件都会包裹已有的中间件栈，最后添加的中间件在最外层。请求最先经过最外层的中间件，响应最后经过它。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "06-middleware.md",
+        "04-dependencies.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "07aae1995e356486a4daec10",
+          "doc_id": "06-middleware.md",
+          "text": "# 中间件\n\n中间件是一个函数，它在每个请求被路径操作处理**之前**运行，也在每个响应返回**之前**运行。\n\n## 创建中间件\n\n使用 `@app.middleware(\"http\")` 装饰器创建中间件：\n\n```python\nimport time\nfrom fastapi import FastAPI, Request\n\napp = FastAPI()",
+          "score": 0.7134127020835876
+        },
+        {
+          "rank": 2,
+          "chunk_id": "1013927be57fafa5ef68eab4",
+          "doc_id": "06-middleware.md",
+          "text": "from fastapi.middleware.cors import CORSMiddleware\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://example.com\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n## 注意执行顺序\n\n每次添加中间件都会包裹已有的中间件栈，最后添加的中间件在最外层。请求最先经过最外层的中间件，响应最后经过它。",
+          "score": 0.6471537351608276
+        },
+        {
+          "rank": 3,
+          "chunk_id": "a75216d2ff669d308b0c6bde",
+          "doc_id": "06-middleware.md",
+          "text": "tr(process_time)\n    return response\n```\n\n中间件函数接收：\n\n- `request`：一个 `Request` 对象。\n- `call_next`：一个函数，它会接收 `request` 作为参数，并返回为该请求生成的响应。\n\n## 常见用途\n\n- 记录请求耗时、写入日志。\n- 处理 CORS（跨域资源共享），但更推荐使用 `CORSMiddleware`。\n- 添加全局响应头。\n- 统一鉴权前置校验（更推荐使用依赖注入）。\n\n## CORS 中间件\n\n```python\nfrom fastapi.middleware.cors import CORSMiddleware",
+          "score": 0.5940253138542175
+        },
+        {
+          "rank": 4,
+          "chunk_id": "0ad775519cf5cbf65c9ee253",
+          "doc_id": "04-dependencies.md",
+          "text": "ommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖\n\n依赖可以依赖其它依赖，FastAPI 会自动按顺序解析整个依赖图，并对同一请求中的相同依赖做缓存（默认开启）。",
+          "score": 0.4860609769821167
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 0.5,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q15.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 38.43
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q16",
+      "question": "怎么给所有响应加一个 X-Process-Time 头？",
+      "gold_answer": "用 @app.middleware(\"http\") 写一个中间件函数，在 await call_next(request) 前后计时，把耗时写入 response.headers。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "06-middleware.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q16.e1",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "使用 `@app.middleware(\"http\")` 装饰器创建中间件："
+            },
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "@app.middleware(\"http\")"
+            }
+          ]
+        },
+        {
+          "id": "q16.e2",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "start_time = time.time()\n    response = await call_next(request)\n    process_time = time.time() - start_time\n    response.headers[\"X-Process-Time\"] = str(process_time)"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "06-middleware.md",
+        "08-deployment.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "a75216d2ff669d308b0c6bde",
+          "doc_id": "06-middleware.md",
+          "text": "tr(process_time)\n    return response\n```\n\n中间件函数接收：\n\n- `request`：一个 `Request` 对象。\n- `call_next`：一个函数，它会接收 `request` 作为参数，并返回为该请求生成的响应。\n\n## 常见用途\n\n- 记录请求耗时、写入日志。\n- 处理 CORS（跨域资源共享），但更推荐使用 `CORSMiddleware`。\n- 添加全局响应头。\n- 统一鉴权前置校验（更推荐使用依赖注入）。\n\n## CORS 中间件\n\n```python\nfrom fastapi.middleware.cors import CORSMiddleware",
+          "score": 0.6466822028160095
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d73d747ac19f5aaf8178cfd8",
+          "doc_id": "08-deployment.md",
+          "text": "重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker\n\n为了利用多核 CPU，使用多 worker：\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000 --workers 4\n```\n\n或者用 Gunicorn 启动 Uvicorn worker（推荐生产）：\n\n```bash\ngunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker\n```\n\nworker 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。\n\n## Docker 部署",
+          "score": 0.6177889108657837
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c984c9a0e600898ef4be5797",
+          "doc_id": "06-middleware.md",
+          "text": "m fastapi import FastAPI, Request\n\napp = FastAPI()\n\n@app.middleware(\"http\")\nasync def add_process_time_header(request: Request, call_next):\n    start_time = time.time()\n    response = await call_next(request)\n    process_time = time.time() - start_time\n    response.headers[\"X-Process-Time\"] = str(process_time)\n    return response\n```\n\n中间件函数接收：",
+          "score": 0.6114051938056946
+        },
+        {
+          "rank": 4,
+          "chunk_id": "1013927be57fafa5ef68eab4",
+          "doc_id": "06-middleware.md",
+          "text": "from fastapi.middleware.cors import CORSMiddleware\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://example.com\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n## 注意执行顺序\n\n每次添加中间件都会包裹已有的中间件栈，最后添加的中间件在最外层。请求最先经过最外层的中间件，响应最后经过它。",
+          "score": 0.5973085165023804
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 0.3333333333333333,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q16.e1",
+          "q16.e2"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.735
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q17",
+      "question": "处理跨域用什么？",
+      "gold_answer": "用 fastapi.middleware.cors.CORSMiddleware，通过 app.add_middleware 注册，并配置 allow_origins、allow_methods 等参数。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "06-middleware.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q17.e1",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "from fastapi.middleware.cors import CORSMiddleware"
+            }
+          ]
+        },
+        {
+          "id": "q17.e2",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "app.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://example.com\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "05-async-await.md",
+        "08-deployment.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "f68db05cddbb62c1e4e75b28",
+          "doc_id": "05-async-await.md",
+          "text": "据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：\n\n```python\n@app.get(\"/items/\")\nasync def read_items():\n    results = await some_async_lib()\n    return results\n```\n\n## 什么时候用普通 `def`\n\n如果你使用的库只支持同步阻塞调用（例如大多数 ORM、`requests`），就写普通 `def`：\n\n```python\n@app.get(\"/items/\")\ndef read_items():\n    results = some_sync_lib()\n    return results\n```",
+          "score": 0.45196807384490967
+        },
+        {
+          "rank": 2,
+          "chunk_id": "84afc4e9d848e91d2c465a20",
+          "doc_id": "05-async-await.md",
+          "text": "# 并发与 async / await\n\nFastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。\n\n## 什么时候用 `async def`\n\n如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：",
+          "score": 0.4400891661643982
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d73d747ac19f5aaf8178cfd8",
+          "doc_id": "08-deployment.md",
+          "text": "重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker\n\n为了利用多核 CPU，使用多 worker：\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000 --workers 4\n```\n\n或者用 Gunicorn 启动 Uvicorn worker（推荐生产）：\n\n```bash\ngunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker\n```\n\nworker 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。\n\n## Docker 部署",
+          "score": 0.4363616704940796
+        },
+        {
+          "rank": 4,
+          "chunk_id": "b3016f3b80135bcc4bdc9d5f",
+          "doc_id": "08-deployment.md",
+          "text": "# 部署\n\nFastAPI 应用本身是一个 ASGI 应用，需要一个 ASGI 服务器来运行。生产环境最常用的是 **Uvicorn**（基于 uvloop + httptools）。\n\n## 直接运行 Uvicorn\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000\n```\n\n- `main` 是文件名 `main.py`。\n- `app` 是文件中创建的 FastAPI 实例。\n- 开发环境可以加 `--reload`，文件改动时自动重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker",
+          "score": 0.4285203814506531
+        }
+      ],
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "hit": 0.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.091
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "document_miss"
+      ]
+    },
+    {
+      "qid": "q18",
+      "question": "OAuth2 password flow 的大致流程是什么？",
+      "gold_answer": "用户在前端输入用户名密码 -> 前端 POST 到 /token -> 后端校验后返回 JWT -> 前端保存令牌 -> 后续请求在 Authorization 头中带 Bearer <token>。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q18.e1",
+          "alternatives": [
+            {
+              "doc_id": "07-security-oauth2.md",
+              "quote": "1. 用户在前端输入用户名和密码。\n2. 前端将用户名密码 POST 到 `/token` 端点。\n3. 后端验证凭据，生成一个 JWT 访问令牌返回。"
+            }
+          ]
+        },
+        {
+          "id": "q18.e2",
+          "alternatives": [
+            {
+              "doc_id": "07-security-oauth2.md",
+              "quote": "4. 前端保存令牌（通常在内存或安全 Cookie 中）。\n5. 后续每次请求在 `Authorization` 头中带上 `Bearer <token>`。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "07-security-oauth2.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "a3207647a9636378f04de18d",
+          "doc_id": "07-security-oauth2.md",
+          "text": "# 安全：OAuth2 与 JWT\n\nFastAPI 提供了多种安全工具，最常用的是 OAuth2 password flow + JWT 令牌。\n\n## 基本流程\n\n1. 用户在前端输入用户名和密码。\n2. 前端将用户名密码 POST 到 `/token` 端点。\n3. 后端验证凭据，生成一个 JWT 访问令牌返回。\n4. 前端保存令牌（通常在内存或安全 Cookie 中）。\n5. 后续每次请求在 `Authorization` 头中带上 `Bearer <token>`。\n\n## OAuth2PasswordBearer",
+          "score": 0.6466169953346252
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ee425717dde1785efed56168",
+          "doc_id": "07-security-oauth2.md",
+          "text": "n` 头中带上 `Bearer <token>`。\n\n## OAuth2PasswordBearer\n\n```python\nfrom fastapi import Depends, FastAPI\nfrom fastapi.security import OAuth2PasswordBearer\n\napp = FastAPI()\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")\n\n@app.get(\"/users/me\")\nasync def read_users_me(token: str = Depends(oauth2_scheme)):\n    return {\"token\": token}\n```",
+          "score": 0.5711965560913086
+        },
+        {
+          "rank": 3,
+          "chunk_id": "7b20d74be38a43addc06bb14",
+          "doc_id": "07-security-oauth2.md",
+          "text": "s(oauth2_scheme)):\n    return {\"token\": token}\n```\n\n`OAuth2PasswordBearer(tokenUrl=\"token\")` 告诉 FastAPI 客户端应该向 `/token` 这个端点请求 token。\n\n## JWT 编码与解码\n\n使用 `python-jose` 或 `pyjwt` 来生成/验证 JWT：\n\n```python\nfrom jose import jwt\nSECRET_KEY = \"...\"  # 应从环境变量读取，不能硬编码\nALGORITHM = \"HS256\"",
+          "score": 0.5421308279037476
+        },
+        {
+          "rank": 4,
+          "chunk_id": "f2b346896019b1259c738709",
+          "doc_id": "07-security-oauth2.md",
+          "text": "``\n\n## 密码哈希\n\n**永远不要**明文存储密码。使用 `passlib` 加 bcrypt：\n\n```python\nfrom passlib.context import CryptContext\npwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\nhashed = pwd_context.hash(\"plain-password\")\npwd_context.verify(\"plain-password\", hashed)\n```\n\n## 过期时间\n\nJWT 应该设置 `exp` 字段，通常 15~60 分钟。需要长期登录时，配合刷新令牌（refresh token）。",
+          "score": 0.5219993591308594
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q18.e1",
+          "q18.e2"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.34
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q19",
+      "question": "JWT 的 SECRET_KEY 应该放哪里？",
+      "gold_answer": "应该从环境变量读取，不能硬编码在代码里。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q19.e1",
+          "alternatives": [
+            {
+              "doc_id": "07-security-oauth2.md",
+              "quote": "应从环境变量读取，不能硬编码"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "07-security-oauth2.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "3a6b2f99280e6d5c5f3a3d7a",
+          "doc_id": "07-security-oauth2.md",
+          "text": "_KEY = \"...\"  # 应从环境变量读取，不能硬编码\nALGORITHM = \"HS256\"\n\nencoded = jwt.encode({\"sub\": \"alice\"}, SECRET_KEY, algorithm=ALGORITHM)\ndecoded = jwt.decode(encoded, SECRET_KEY, algorithms=[ALGORITHM])\n```\n\n## 密码哈希\n\n**永远不要**明文存储密码。使用 `passlib` 加 bcrypt：",
+          "score": 0.6519264578819275
+        },
+        {
+          "rank": 2,
+          "chunk_id": "7b20d74be38a43addc06bb14",
+          "doc_id": "07-security-oauth2.md",
+          "text": "s(oauth2_scheme)):\n    return {\"token\": token}\n```\n\n`OAuth2PasswordBearer(tokenUrl=\"token\")` 告诉 FastAPI 客户端应该向 `/token` 这个端点请求 token。\n\n## JWT 编码与解码\n\n使用 `python-jose` 或 `pyjwt` 来生成/验证 JWT：\n\n```python\nfrom jose import jwt\nSECRET_KEY = \"...\"  # 应从环境变量读取，不能硬编码\nALGORITHM = \"HS256\"",
+          "score": 0.6382443904876709
+        },
+        {
+          "rank": 3,
+          "chunk_id": "a3207647a9636378f04de18d",
+          "doc_id": "07-security-oauth2.md",
+          "text": "# 安全：OAuth2 与 JWT\n\nFastAPI 提供了多种安全工具，最常用的是 OAuth2 password flow + JWT 令牌。\n\n## 基本流程\n\n1. 用户在前端输入用户名和密码。\n2. 前端将用户名密码 POST 到 `/token` 端点。\n3. 后端验证凭据，生成一个 JWT 访问令牌返回。\n4. 前端保存令牌（通常在内存或安全 Cookie 中）。\n5. 后续每次请求在 `Authorization` 头中带上 `Bearer <token>`。\n\n## OAuth2PasswordBearer",
+          "score": 0.6324101090431213
+        },
+        {
+          "rank": 4,
+          "chunk_id": "f2b346896019b1259c738709",
+          "doc_id": "07-security-oauth2.md",
+          "text": "``\n\n## 密码哈希\n\n**永远不要**明文存储密码。使用 `passlib` 加 bcrypt：\n\n```python\nfrom passlib.context import CryptContext\npwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\nhashed = pwd_context.hash(\"plain-password\")\npwd_context.verify(\"plain-password\", hashed)\n```\n\n## 过期时间\n\nJWT 应该设置 `exp` 字段，通常 15~60 分钟。需要长期登录时，配合刷新令牌（refresh token）。",
+          "score": 0.578794538974762
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q19.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.955
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q20",
+      "question": "密码应该怎么存？",
+      "gold_answer": "永远不要明文存储。用 passlib 加 bcrypt 之类的算法做哈希后存储，登录时用 verify 方法校验。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q20.e1",
+          "alternatives": [
+            {
+              "doc_id": "07-security-oauth2.md",
+              "quote": "**永远不要**明文存储密码。使用 `passlib` 加 bcrypt："
+            }
+          ]
+        },
+        {
+          "id": "q20.e2",
+          "alternatives": [
+            {
+              "doc_id": "07-security-oauth2.md",
+              "quote": "pwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\nhashed = pwd_context.hash(\"plain-password\")\npwd_context.verify(\"plain-password\", hashed)"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "07-security-oauth2.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "3a6b2f99280e6d5c5f3a3d7a",
+          "doc_id": "07-security-oauth2.md",
+          "text": "_KEY = \"...\"  # 应从环境变量读取，不能硬编码\nALGORITHM = \"HS256\"\n\nencoded = jwt.encode({\"sub\": \"alice\"}, SECRET_KEY, algorithm=ALGORITHM)\ndecoded = jwt.decode(encoded, SECRET_KEY, algorithms=[ALGORITHM])\n```\n\n## 密码哈希\n\n**永远不要**明文存储密码。使用 `passlib` 加 bcrypt：",
+          "score": 0.6118505597114563
+        },
+        {
+          "rank": 2,
+          "chunk_id": "f2b346896019b1259c738709",
+          "doc_id": "07-security-oauth2.md",
+          "text": "``\n\n## 密码哈希\n\n**永远不要**明文存储密码。使用 `passlib` 加 bcrypt：\n\n```python\nfrom passlib.context import CryptContext\npwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\nhashed = pwd_context.hash(\"plain-password\")\npwd_context.verify(\"plain-password\", hashed)\n```\n\n## 过期时间\n\nJWT 应该设置 `exp` 字段，通常 15~60 分钟。需要长期登录时，配合刷新令牌（refresh token）。",
+          "score": 0.5941722393035889
+        },
+        {
+          "rank": 3,
+          "chunk_id": "a3207647a9636378f04de18d",
+          "doc_id": "07-security-oauth2.md",
+          "text": "# 安全：OAuth2 与 JWT\n\nFastAPI 提供了多种安全工具，最常用的是 OAuth2 password flow + JWT 令牌。\n\n## 基本流程\n\n1. 用户在前端输入用户名和密码。\n2. 前端将用户名密码 POST 到 `/token` 端点。\n3. 后端验证凭据，生成一个 JWT 访问令牌返回。\n4. 前端保存令牌（通常在内存或安全 Cookie 中）。\n5. 后续每次请求在 `Authorization` 头中带上 `Bearer <token>`。\n\n## OAuth2PasswordBearer",
+          "score": 0.49415457248687744
+        },
+        {
+          "rank": 4,
+          "chunk_id": "ee425717dde1785efed56168",
+          "doc_id": "07-security-oauth2.md",
+          "text": "n` 头中带上 `Bearer <token>`。\n\n## OAuth2PasswordBearer\n\n```python\nfrom fastapi import Depends, FastAPI\nfrom fastapi.security import OAuth2PasswordBearer\n\napp = FastAPI()\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")\n\n@app.get(\"/users/me\")\nasync def read_users_me(token: str = Depends(oauth2_scheme)):\n    return {\"token\": token}\n```",
+          "score": 0.49247026443481445
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q20.e1",
+          "q20.e2"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.53
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q21",
+      "question": "生产环境部署 FastAPI 推荐用什么命令？",
+      "gold_answer": "用 gunicorn 启动 uvicorn worker，例如 gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker；不要加 --reload。",
+      "gold_note": "语料和参考答案保留旧版 Gunicorn 命令。Uvicorn 已弃用 uvicorn.workers。复核时应明确版本或更新题目、语料和参考答案。https://uvicorn.dev/deployment/#gunicorn",
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "08-deployment.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q21.e1",
+          "alternatives": [
+            {
+              "doc_id": "08-deployment.md",
+              "quote": "gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker"
+            }
+          ]
+        },
+        {
+          "id": "q21.e2",
+          "alternatives": [
+            {
+              "doc_id": "08-deployment.md",
+              "quote": "- 开发环境可以加 `--reload`，文件改动时自动重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "08-deployment.md",
+        "04-dependencies.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "b3016f3b80135bcc4bdc9d5f",
+          "doc_id": "08-deployment.md",
+          "text": "# 部署\n\nFastAPI 应用本身是一个 ASGI 应用，需要一个 ASGI 服务器来运行。生产环境最常用的是 **Uvicorn**（基于 uvloop + httptools）。\n\n## 直接运行 Uvicorn\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000\n```\n\n- `main` 是文件名 `main.py`。\n- `app` 是文件中创建的 FastAPI 实例。\n- 开发环境可以加 `--reload`，文件改动时自动重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker",
+          "score": 0.742804765701294
+        },
+        {
+          "rank": 2,
+          "chunk_id": "86bd4805c00f95cb95d33fa0",
+          "doc_id": "08-deployment.md",
+          "text": "r 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。\n\n## Docker 部署\n\n官方提供了基础镜像 `tiangolo/uvicorn-gunicorn-fastapi`，但更推荐自己写 Dockerfile，掌控更精细：\n\n```dockerfile\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\n## HTTPS 与反向代理",
+          "score": 0.6505065560340881
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d73d747ac19f5aaf8178cfd8",
+          "doc_id": "08-deployment.md",
+          "text": "重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker\n\n为了利用多核 CPU，使用多 worker：\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000 --workers 4\n```\n\n或者用 Gunicorn 启动 Uvicorn worker（推荐生产）：\n\n```bash\ngunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker\n```\n\nworker 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。\n\n## Docker 部署",
+          "score": 0.6154815554618835
+        },
+        {
+          "rank": 4,
+          "chunk_id": "b5718594ff152c7ecd6c5842",
+          "doc_id": "04-dependencies.md",
+          "text": "m fastapi import Depends, FastAPI\n\napp = FastAPI()\n\nasync def common_parameters(\n    q: str | None = None, skip: int = 0, limit: int = 100\n):\n    return {\"q\": q, \"skip\": skip, \"limit\": limit}\n\n@app.get(\"/items/\")\nasync def read_items(commons: dict = Depends(common_parameters)):\n    return commons",
+          "score": 0.611047089099884
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q21.e1",
+          "q21.e2"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.924
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q22",
+      "question": "worker 数量建议设多少？",
+      "gold_answer": "经验值是 (2 × CPU 核数) + 1，但需要根据实际负载测试调整。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "08-deployment.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q22.e1",
+          "alternatives": [
+            {
+              "doc_id": "08-deployment.md",
+              "quote": "worker 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "08-deployment.md",
+        "05-async-await.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "d73d747ac19f5aaf8178cfd8",
+          "doc_id": "08-deployment.md",
+          "text": "重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker\n\n为了利用多核 CPU，使用多 worker：\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000 --workers 4\n```\n\n或者用 Gunicorn 启动 Uvicorn worker（推荐生产）：\n\n```bash\ngunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker\n```\n\nworker 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。\n\n## Docker 部署",
+          "score": 0.5894792675971985
+        },
+        {
+          "rank": 2,
+          "chunk_id": "86bd4805c00f95cb95d33fa0",
+          "doc_id": "08-deployment.md",
+          "text": "r 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。\n\n## Docker 部署\n\n官方提供了基础镜像 `tiangolo/uvicorn-gunicorn-fastapi`，但更推荐自己写 Dockerfile，掌控更精细：\n\n```dockerfile\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\n## HTTPS 与反向代理",
+          "score": 0.574489951133728
+        },
+        {
+          "rank": 3,
+          "chunk_id": "137885a79360020decab025c",
+          "doc_id": "08-deployment.md",
+          "text": ", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\n## HTTPS 与反向代理\n\n不要让 Uvicorn 直接面向公网。前面应该放 Nginx / Traefik / Caddy 做：\n\n- HTTPS 终止（TLS 证书放在反代上）。\n- 静态文件托管。\n- 限速、防火墙。\n\n## 健康检查\n\n部署时建议提供 `/health` 端点，让 Kubernetes / 负载均衡器探活：\n\n```python\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n```",
+          "score": 0.49838942289352417
+        },
+        {
+          "rank": 4,
+          "chunk_id": "f68db05cddbb62c1e4e75b28",
+          "doc_id": "05-async-await.md",
+          "text": "据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：\n\n```python\n@app.get(\"/items/\")\nasync def read_items():\n    results = await some_async_lib()\n    return results\n```\n\n## 什么时候用普通 `def`\n\n如果你使用的库只支持同步阻塞调用（例如大多数 ORM、`requests`），就写普通 `def`：\n\n```python\n@app.get(\"/items/\")\ndef read_items():\n    results = some_sync_lib()\n    return results\n```",
+          "score": 0.48697882890701294
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q22.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 17.883
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q23",
+      "question": "为什么不让 Uvicorn 直接面向公网？",
+      "gold_answer": "应该在前面放 Nginx 等反向代理，负责 HTTPS 终止、静态文件、限速防火墙等，Uvicorn 只负责 ASGI 应用本身。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "08-deployment.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q23.e1",
+          "alternatives": [
+            {
+              "doc_id": "08-deployment.md",
+              "quote": "不要让 Uvicorn 直接面向公网。前面应该放 Nginx / Traefik / Caddy 做："
+            }
+          ]
+        },
+        {
+          "id": "q23.e2",
+          "alternatives": [
+            {
+              "doc_id": "08-deployment.md",
+              "quote": "- HTTPS 终止（TLS 证书放在反代上）。\n- 静态文件托管。\n- 限速、防火墙。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "08-deployment.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "137885a79360020decab025c",
+          "doc_id": "08-deployment.md",
+          "text": ", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\n## HTTPS 与反向代理\n\n不要让 Uvicorn 直接面向公网。前面应该放 Nginx / Traefik / Caddy 做：\n\n- HTTPS 终止（TLS 证书放在反代上）。\n- 静态文件托管。\n- 限速、防火墙。\n\n## 健康检查\n\n部署时建议提供 `/health` 端点，让 Kubernetes / 负载均衡器探活：\n\n```python\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n```",
+          "score": 0.6582392454147339
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d73d747ac19f5aaf8178cfd8",
+          "doc_id": "08-deployment.md",
+          "text": "重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker\n\n为了利用多核 CPU，使用多 worker：\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000 --workers 4\n```\n\n或者用 Gunicorn 启动 Uvicorn worker（推荐生产）：\n\n```bash\ngunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker\n```\n\nworker 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。\n\n## Docker 部署",
+          "score": 0.5265727043151855
+        },
+        {
+          "rank": 3,
+          "chunk_id": "b3016f3b80135bcc4bdc9d5f",
+          "doc_id": "08-deployment.md",
+          "text": "# 部署\n\nFastAPI 应用本身是一个 ASGI 应用，需要一个 ASGI 服务器来运行。生产环境最常用的是 **Uvicorn**（基于 uvloop + httptools）。\n\n## 直接运行 Uvicorn\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000\n```\n\n- `main` 是文件名 `main.py`。\n- `app` 是文件中创建的 FastAPI 实例。\n- 开发环境可以加 `--reload`，文件改动时自动重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker",
+          "score": 0.5217951536178589
+        },
+        {
+          "rank": 4,
+          "chunk_id": "86bd4805c00f95cb95d33fa0",
+          "doc_id": "08-deployment.md",
+          "text": "r 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。\n\n## Docker 部署\n\n官方提供了基础镜像 `tiangolo/uvicorn-gunicorn-fastapi`，但更推荐自己写 Dockerfile，掌控更精细：\n\n```dockerfile\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\n## HTTPS 与反向代理",
+          "score": 0.4571487307548523
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q23.e1",
+          "q23.e2"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.402
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q24",
+      "question": "FastAPI 支持 GraphQL 吗？怎么用？",
+      "gold_answer": "文档中未涉及，根据提供资料无法回答。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "out_of_scope",
+      "difficulty": "hard",
+      "relevant_docs": [],
+      "relevant_evidence": [],
+      "evidence_status": "not_applicable",
+      "retrieved_docs": [
+        "08-deployment.md",
+        "04-dependencies.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "b3016f3b80135bcc4bdc9d5f",
+          "doc_id": "08-deployment.md",
+          "text": "# 部署\n\nFastAPI 应用本身是一个 ASGI 应用，需要一个 ASGI 服务器来运行。生产环境最常用的是 **Uvicorn**（基于 uvloop + httptools）。\n\n## 直接运行 Uvicorn\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000\n```\n\n- `main` 是文件名 `main.py`。\n- `app` 是文件中创建的 FastAPI 实例。\n- 开发环境可以加 `--reload`，文件改动时自动重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker",
+          "score": 0.6659767627716064
+        },
+        {
+          "rank": 2,
+          "chunk_id": "86bd4805c00f95cb95d33fa0",
+          "doc_id": "08-deployment.md",
+          "text": "r 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。\n\n## Docker 部署\n\n官方提供了基础镜像 `tiangolo/uvicorn-gunicorn-fastapi`，但更推荐自己写 Dockerfile，掌控更精细：\n\n```dockerfile\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\n## HTTPS 与反向代理",
+          "score": 0.6489526033401489
+        },
+        {
+          "rank": 3,
+          "chunk_id": "b5718594ff152c7ecd6c5842",
+          "doc_id": "04-dependencies.md",
+          "text": "m fastapi import Depends, FastAPI\n\napp = FastAPI()\n\nasync def common_parameters(\n    q: str | None = None, skip: int = 0, limit: int = 100\n):\n    return {\"q\": q, \"skip\": skip, \"limit\": limit}\n\n@app.get(\"/items/\")\nasync def read_items(commons: dict = Depends(common_parameters)):\n    return commons",
+          "score": 0.6395151615142822
+        },
+        {
+          "rank": 4,
+          "chunk_id": "8bd360f91c505b1ee7000fd1",
+          "doc_id": "04-dependencies.md",
+          "text": "# 依赖注入\n\nFastAPI 有一个强大且直观的\"依赖注入\"系统。它的设计极其简单——你只需要写普通的函数，FastAPI 会自动调用它们。\n\n## 创建依赖\n\n依赖就是一个函数，可以接收和\"路径操作函数\"一样的参数：\n\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()",
+          "score": 0.632928729057312
+        }
+      ],
+      "recall": null,
+      "precision": null,
+      "rr": null,
+      "hit": null,
+      "evidence": {
+        "recall": null,
+        "rr": null,
+        "hit": null,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.168
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": []
+    },
+    {
+      "qid": "q25",
+      "question": "依赖注入和中间件，哪个更适合做全局鉴权？",
+      "gold_answer": "按本语料的建议，统一鉴权优先用依赖注入。中间件也可做前置校验，常用于记录请求耗时、日志和处理 CORS。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "hard",
+      "relevant_docs": [
+        "04-dependencies.md",
+        "06-middleware.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q25.e1",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "- 统一鉴权前置校验（更推荐使用依赖注入）。"
+            }
+          ]
+        },
+        {
+          "id": "q25.e2",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "- 记录请求耗时、写入日志。\n- 处理 CORS（跨域资源共享），但更推荐使用 `CORSMiddleware`。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "04-dependencies.md",
+        "06-middleware.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "0ad775519cf5cbf65c9ee253",
+          "doc_id": "04-dependencies.md",
+          "text": "ommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖\n\n依赖可以依赖其它依赖，FastAPI 会自动按顺序解析整个依赖图，并对同一请求中的相同依赖做缓存（默认开启）。",
+          "score": 0.5146982073783875
+        },
+        {
+          "rank": 2,
+          "chunk_id": "1013927be57fafa5ef68eab4",
+          "doc_id": "06-middleware.md",
+          "text": "from fastapi.middleware.cors import CORSMiddleware\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://example.com\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n## 注意执行顺序\n\n每次添加中间件都会包裹已有的中间件栈，最后添加的中间件在最外层。请求最先经过最外层的中间件，响应最后经过它。",
+          "score": 0.5118993520736694
+        },
+        {
+          "rank": 3,
+          "chunk_id": "07aae1995e356486a4daec10",
+          "doc_id": "06-middleware.md",
+          "text": "# 中间件\n\n中间件是一个函数，它在每个请求被路径操作处理**之前**运行，也在每个响应返回**之前**运行。\n\n## 创建中间件\n\n使用 `@app.middleware(\"http\")` 装饰器创建中间件：\n\n```python\nimport time\nfrom fastapi import FastAPI, Request\n\napp = FastAPI()",
+          "score": 0.49449706077575684
+        },
+        {
+          "rank": 4,
+          "chunk_id": "8bd360f91c505b1ee7000fd1",
+          "doc_id": "04-dependencies.md",
+          "text": "# 依赖注入\n\nFastAPI 有一个强大且直观的\"依赖注入\"系统。它的设计极其简单——你只需要写普通的函数，FastAPI 会自动调用它们。\n\n## 创建依赖\n\n依赖就是一个函数，可以接收和\"路径操作函数\"一样的参数：\n\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()",
+          "score": 0.48499536514282227
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 20.075
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "evidence_miss"
+      ]
+    }
+  ],
+  "bad_cases": [
+    {
+      "qid": "q02",
+      "question": "如果路径参数类型不匹配会怎么样？",
+      "gold_answer": "FastAPI 会返回 HTTP 422 错误，并附带详细的 JSON 错误信息，指明错误位置和类型。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "01-path-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q02.e1",
+          "alternatives": [
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "通过类型注解，FastAPI 会在运行时自动校验数据。如果传入的 `item_id` 不是 `int`，例如 `/items/foo`，客户端会收到 HTTP 422 错误，并返回详细的 JSON 错误信息："
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "01-path-params.md",
+        "02-query-params.md",
+        "03-request-body.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "c1ab1a74c27d9e1dbadf6bfd",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。\n\n## 类型转换与校验",
+          "score": 0.6237423419952393
+        },
+        {
+          "rank": 2,
+          "chunk_id": "f69930928f7f937a24e937e6",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n声明非路径参数的其他函数参数时，它们会被自动解释为\"查询\"参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.6031616926193237
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2f4b8bc850b6828b9ed2a287",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\nFastAPI 会识别每个参数的来源：路径、查询参数还是请求体。",
+          "score": 0.597865104675293
+        },
+        {
+          "rank": 4,
+          "chunk_id": "50df60336022be4e936b6963",
+          "doc_id": "01-path-params.md",
+          "text": "ould be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要\n\n创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。\n\n## 预定义值（Enum）\n\n如果你想限制路径参数只能取某些值，可以使用 Python 的 `Enum`：\n\n```python\nfrom enum import Enum\n\nclass ModelName(str, Enum):\n    alexnet = \"alexnet\"\n    resnet = \"resnet\"\n    lenet = \"lenet\"",
+          "score": 0.5977309942245483
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.554
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "evidence_miss"
+      ]
+    },
+    {
+      "qid": "q04",
+      "question": "如何限制路径参数只能取某几个固定值？",
+      "gold_answer": "使用继承自 str 的 Enum 类作为类型注解，FastAPI 会拒绝枚举外的值。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "relevant_docs": [
+        "01-path-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q04.e1",
+          "alternatives": [
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "class ModelName(str, Enum):"
+            }
+          ]
+        },
+        {
+          "id": "q04.e2",
+          "alternatives": [
+            {
+              "doc_id": "01-path-params.md",
+              "quote": "@app.get(\"/models/{model_name}\")\nasync def get_model(model_name: ModelName):"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "01-path-params.md",
+        "04-dependencies.md",
+        "02-query-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "50df60336022be4e936b6963",
+          "doc_id": "01-path-params.md",
+          "text": "ould be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要\n\n创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。\n\n## 预定义值（Enum）\n\n如果你想限制路径参数只能取某些值，可以使用 Python 的 `Enum`：\n\n```python\nfrom enum import Enum\n\nclass ModelName(str, Enum):\n    alexnet = \"alexnet\"\n    resnet = \"resnet\"\n    lenet = \"lenet\"",
+          "score": 0.6803874969482422
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e9960c3637a44e70849cec2b",
+          "doc_id": "04-dependencies.md",
+          "text": "把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：\n\n```python\nclass CommonQueryParams:\n    def __init__(self, q: str | None = None, skip: int = 0, limit: int = 100):\n        self.q = q\n        self.skip = skip\n        self.limit = limit\n\n@app.get(\"/items/\")\nasync def read_items(commons: CommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖",
+          "score": 0.6174368858337402
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c1ab1a74c27d9e1dbadf6bfd",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。\n\n## 类型转换与校验",
+          "score": 0.6138414144515991
+        },
+        {
+          "rank": 4,
+          "chunk_id": "f69930928f7f937a24e937e6",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n声明非路径参数的其他函数参数时，它们会被自动解释为\"查询\"参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.6062737703323364
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.5,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "q04.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.51
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "evidence_miss"
+      ]
+    },
+    {
+      "qid": "q17",
+      "question": "处理跨域用什么？",
+      "gold_answer": "用 fastapi.middleware.cors.CORSMiddleware，通过 app.add_middleware 注册，并配置 allow_origins、allow_methods 等参数。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "relevant_docs": [
+        "06-middleware.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q17.e1",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "from fastapi.middleware.cors import CORSMiddleware"
+            }
+          ]
+        },
+        {
+          "id": "q17.e2",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "app.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://example.com\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "05-async-await.md",
+        "08-deployment.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "f68db05cddbb62c1e4e75b28",
+          "doc_id": "05-async-await.md",
+          "text": "据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：\n\n```python\n@app.get(\"/items/\")\nasync def read_items():\n    results = await some_async_lib()\n    return results\n```\n\n## 什么时候用普通 `def`\n\n如果你使用的库只支持同步阻塞调用（例如大多数 ORM、`requests`），就写普通 `def`：\n\n```python\n@app.get(\"/items/\")\ndef read_items():\n    results = some_sync_lib()\n    return results\n```",
+          "score": 0.45196807384490967
+        },
+        {
+          "rank": 2,
+          "chunk_id": "84afc4e9d848e91d2c465a20",
+          "doc_id": "05-async-await.md",
+          "text": "# 并发与 async / await\n\nFastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。\n\n## 什么时候用 `async def`\n\n如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：",
+          "score": 0.4400891661643982
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d73d747ac19f5aaf8178cfd8",
+          "doc_id": "08-deployment.md",
+          "text": "重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker\n\n为了利用多核 CPU，使用多 worker：\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000 --workers 4\n```\n\n或者用 Gunicorn 启动 Uvicorn worker（推荐生产）：\n\n```bash\ngunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker\n```\n\nworker 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。\n\n## Docker 部署",
+          "score": 0.4363616704940796
+        },
+        {
+          "rank": 4,
+          "chunk_id": "b3016f3b80135bcc4bdc9d5f",
+          "doc_id": "08-deployment.md",
+          "text": "# 部署\n\nFastAPI 应用本身是一个 ASGI 应用，需要一个 ASGI 服务器来运行。生产环境最常用的是 **Uvicorn**（基于 uvloop + httptools）。\n\n## 直接运行 Uvicorn\n\n```bash\nuvicorn main:app --host 0.0.0.0 --port 8000\n```\n\n- `main` 是文件名 `main.py`。\n- `app` 是文件中创建的 FastAPI 实例。\n- 开发环境可以加 `--reload`，文件改动时自动重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。\n\n## 多 worker",
+          "score": 0.4285203814506531
+        }
+      ],
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "hit": 0.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.091
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "document_miss"
+      ]
+    },
+    {
+      "qid": "q25",
+      "question": "依赖注入和中间件，哪个更适合做全局鉴权？",
+      "gold_answer": "按本语料的建议，统一鉴权优先用依赖注入。中间件也可做前置校验，常用于记录请求耗时、日志和处理 CORS。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "hard",
+      "relevant_docs": [
+        "04-dependencies.md",
+        "06-middleware.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "q25.e1",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "- 统一鉴权前置校验（更推荐使用依赖注入）。"
+            }
+          ]
+        },
+        {
+          "id": "q25.e2",
+          "alternatives": [
+            {
+              "doc_id": "06-middleware.md",
+              "quote": "- 记录请求耗时、写入日志。\n- 处理 CORS（跨域资源共享），但更推荐使用 `CORSMiddleware`。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "pending_review",
+      "retrieved_docs": [
+        "04-dependencies.md",
+        "06-middleware.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "0ad775519cf5cbf65c9ee253",
+          "doc_id": "04-dependencies.md",
+          "text": "ommonQueryParams = Depends()):\n    ...\n```\n\n## 子依赖\n\n依赖可以依赖其它依赖，FastAPI 会自动按顺序解析整个依赖图，并对同一请求中的相同依赖做缓存（默认开启）。",
+          "score": 0.5146982073783875
+        },
+        {
+          "rank": 2,
+          "chunk_id": "1013927be57fafa5ef68eab4",
+          "doc_id": "06-middleware.md",
+          "text": "from fastapi.middleware.cors import CORSMiddleware\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://example.com\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n## 注意执行顺序\n\n每次添加中间件都会包裹已有的中间件栈，最后添加的中间件在最外层。请求最先经过最外层的中间件，响应最后经过它。",
+          "score": 0.5118993520736694
+        },
+        {
+          "rank": 3,
+          "chunk_id": "07aae1995e356486a4daec10",
+          "doc_id": "06-middleware.md",
+          "text": "# 中间件\n\n中间件是一个函数，它在每个请求被路径操作处理**之前**运行，也在每个响应返回**之前**运行。\n\n## 创建中间件\n\n使用 `@app.middleware(\"http\")` 装饰器创建中间件：\n\n```python\nimport time\nfrom fastapi import FastAPI, Request\n\napp = FastAPI()",
+          "score": 0.49449706077575684
+        },
+        {
+          "rank": 4,
+          "chunk_id": "8bd360f91c505b1ee7000fd1",
+          "doc_id": "04-dependencies.md",
+          "text": "# 依赖注入\n\nFastAPI 有一个强大且直观的\"依赖注入\"系统。它的设计极其简单——你只需要写普通的函数，FastAPI 会自动调用它们。\n\n## 创建依赖\n\n依赖就是一个函数，可以接收和\"路径操作函数\"一样的参数：\n\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()",
+          "score": 0.48499536514282227
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 20.075
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "evidence_miss"
+      ]
+    }
+  ],
+  "schema_version": 1
+}
