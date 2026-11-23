@@ -1,0 +1,1872 @@
+{
+  "schema_version": 1,
+  "dataset_role": "development",
+  "source_checked_date": "2026-11-23",
+  "timezone": "Asia/Shanghai",
+  "human_confirmation_status": "pending_review",
+  "review_scope": "逐题核对官方资料和本地语料。新增或修改引文依据技术事实与必要证据边界，复核期间未查看新版检索得分。全部待独立人工确认。",
+  "prior_snapshot_commit": "b56f3ee329d567c42caca46d1b045be03e4d35a1",
+  "prior_dataset_sha256": "10b68b1730fb9f59331acd5b83b6e8608045c06fe30273fdf1d2294b717fb8b8",
+  "current_dataset_sha256": "4526811b750523932c0b9850375a71f4262ad216926fc26d537e5810a65df962",
+  "prior_evidence_count": 39,
+  "current_evidence_count": 41,
+  "corpus_changes": [
+    {
+      "path": "data/docs/01-path-params.md",
+      "question_ids": [
+        "q02",
+        "q05"
+      ],
+      "reason": "明确默认校验错误格式和路径参数必填性质。"
+    },
+    {
+      "path": "data/docs/02-query-params.md",
+      "question_ids": [
+        "q05",
+        "q09"
+      ],
+      "reason": "将缺省查询参数推断限定在没有显式来源的普通标量。"
+    },
+    {
+      "path": "data/docs/03-request-body.md",
+      "question_ids": [
+        "q09"
+      ],
+      "reason": "明示请求体、路径和查询参数的默认推断规则。"
+    },
+    {
+      "path": "data/docs/04-dependencies.md",
+      "question_ids": [
+        "q11",
+        "q25"
+      ],
+      "reason": "补充构造函数参数解析及应用级依赖的覆盖范围。"
+    },
+    {
+      "path": "data/docs/05-async-await.md",
+      "question_ids": [
+        "q13"
+      ],
+      "reason": "按接口是否阻塞选择路由声明，并明确 CPython 的进程池、线程池使用场景。"
+    },
+    {
+      "path": "data/docs/06-middleware.md",
+      "question_ids": [
+        "q16",
+        "q17",
+        "q25"
+      ],
+      "reason": "采用精确计时器，显式列出跨域允许方法和头，区分路由依赖和通用 HTTP 处理。"
+    },
+    {
+      "path": "data/docs/07-security-oauth2.md",
+      "question_ids": [
+        "q18",
+        "q19",
+        "q20"
+      ],
+      "reason": "限定历史密码授权，使用部署密钥和当前官方哈希示例。"
+    },
+    {
+      "path": "data/docs/08-deployment.md",
+      "question_ids": [
+        "q21",
+        "q22",
+        "q23"
+      ],
+      "reason": "更新部署命令和弃用说明，限定 worker 公式和反向代理职责。"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "q01",
+      "category": "factoid",
+      "expected_claim": "在路径模板使用花括号，在函数签名用同名参数接收，可借助类型注解解析和校验。",
+      "ambiguity_and_change_reasons": "路径声明的两条引文分别是文字规则和同一规则的实例。类型转换是参考答案的补充，保留现有证据口径。",
+      "original_question": "FastAPI 中如何声明一个路径参数？",
+      "current_question": "FastAPI 中如何声明一个路径参数？",
+      "original_reference_answer": "在路径中用大括号包裹参数名，例如 /items/{item_id}，并在函数签名中以同名参数接收，配合类型注解 FastAPI 会自动做类型转换和校验。",
+      "current_reference_answer": "在路径中用大括号包裹参数名，例如 /items/{item_id}，并在函数签名中以同名参数接收，配合类型注解 FastAPI 会自动做类型转换和校验。",
+      "original_relevant_docs": [
+        "01-path-params.md"
+      ],
+      "current_relevant_docs": [
+        "01-path-params.md"
+      ],
+      "evidence_ids": [
+        "q01.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params/#path-parameters-with-types"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q02",
+      "category": "factoid",
+      "expected_claim": "默认请求校验处理器对路径参数类型错误返回 422，JSON 详情包含错误位置和类型。",
+      "ambiguity_and_change_reasons": "旧引文包含整个示例前提，容易因无关前缀造成边界漏标。新引文仍明确保留失败条件、422 和错误结构。",
+      "original_question": "如果路径参数类型不匹配会怎么样？",
+      "current_question": "如果路径参数类型不匹配会怎么样？",
+      "original_reference_answer": "FastAPI 会返回 HTTP 422 错误，并附带详细的 JSON 错误信息，指明错误位置和类型。",
+      "current_reference_answer": "默认情况下，路径参数无法转换为声明的类型时，FastAPI 会返回 HTTP 422。在响应 JSON 的 detail 中能看到错误位置和类型。",
+      "original_relevant_docs": [
+        "01-path-params.md"
+      ],
+      "current_relevant_docs": [
+        "01-path-params.md"
+      ],
+      "evidence_ids": [
+        "q02.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params/#data-validation",
+        "https://github.com/fastapi/fastapi/blob/0.115.14/fastapi/exception_handlers.py#L17-L23"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q03",
+      "category": "factoid",
+      "expected_claim": "对会重叠匹配的 /users/me 和 /users/{user_id}，先注册具体路径。",
+      "ambiguity_and_change_reasons": "官方文档支持相同示例。现有引文直接给出顺序和错误匹配的后果。",
+      "original_question": "/users/me 和 /users/{user_id} 的顺序有讲究吗？",
+      "current_question": "/users/me 和 /users/{user_id} 的顺序有讲究吗？",
+      "original_reference_answer": "有。固定路径必须放在带参数路径之前，否则 /users/me 会被匹配到 user_id=\"me\" 的动态路由上。",
+      "current_reference_answer": "有。固定路径必须放在带参数路径之前，否则 /users/me 会被匹配到 user_id=\"me\" 的动态路由上。",
+      "original_relevant_docs": [
+        "01-path-params.md"
+      ],
+      "current_relevant_docs": [
+        "01-path-params.md"
+      ],
+      "evidence_ids": [
+        "q03.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params/#order-matters"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q04",
+      "category": "factoid",
+      "expected_claim": "定义字符串枚举并将其用作路径参数类型，枚举成员限定允许的值。",
+      "ambiguity_and_change_reasons": "保留独立的定义与应用两项。现代文档示例使用 StrEnum，现有 str 与 Enum 混入适用于项目的 Python 3.10。参考答案还明确枚举外值会被拒绝，补成一个必要单元。",
+      "original_question": "如何限制路径参数只能取某几个固定值？",
+      "current_question": "如何限制路径参数只能取某几个固定值？",
+      "original_reference_answer": "使用继承自 str 的 Enum 类作为类型注解，FastAPI 会拒绝枚举外的值。",
+      "current_reference_answer": "使用继承自 str 的 Enum 类作为类型注解，FastAPI 会拒绝枚举外的值。",
+      "original_relevant_docs": [
+        "01-path-params.md"
+      ],
+      "current_relevant_docs": [
+        "01-path-params.md"
+      ],
+      "evidence_ids": [
+        "q04.e1",
+        "q04.e2",
+        "q04.e3"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params/#predefined-values",
+        "https://github.com/fastapi/fastapi/blob/0.115.14/docs/en/docs/tutorial/path-params.md#L121-L145"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q05",
+      "category": "synthesis",
+      "expected_claim": "路径参数是 URL 路径的一部分。查询参数来自问号后的键值对，可以有默认值或设为可选。",
+      "ambiguity_and_change_reasons": "补上语料对路径必填的依据，并把不在路径里的参数默认算作 query 的表述限定在没有显式声明的普通标量。为路径必填这一明确结论补一个必要单元。",
+      "original_question": "查询参数和路径参数有什么区别？",
+      "current_question": "查询参数和路径参数有什么区别？",
+      "original_reference_answer": "路径参数是 URL 路径中的固定占位符，必填；查询参数是 ? 之后的键值对，可以有默认值、可以是可选的。函数签名中不在路径里的参数被默认当作查询参数。",
+      "current_reference_answer": "路径参数是 URL 路径模板中的必需部分。查询参数来自问号后的键值对，可设默认值或设为可选。未显式指定参数来源时，不在路径里的普通标量参数通常是查询参数。",
+      "original_relevant_docs": [
+        "01-path-params.md",
+        "02-query-params.md"
+      ],
+      "current_relevant_docs": [
+        "01-path-params.md",
+        "02-query-params.md"
+      ],
+      "evidence_ids": [
+        "q05.e1",
+        "q05.e2",
+        "q05.e3",
+        "q05.e4"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#declare-metadata",
+        "https://fastapi.tiangolo.com/tutorial/query-params/",
+        "https://fastapi.tiangolo.com/tutorial/body/#request-body-path-query-parameters"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q06",
+      "category": "factoid",
+      "expected_claim": "普通查询参数通过默认值 None 变为可选。",
+      "ambiguity_and_change_reasons": "文字规则与带 = None 的签名支持同一结论。是否必需取决于默认值，联合类型表达类型允许 None。",
+      "original_question": "怎么让一个查询参数变成可选的？",
+      "current_question": "怎么让一个查询参数变成可选的？",
+      "original_reference_answer": "把默认值设为 None，类型注解写成 Union[str, None] 或 str | None 即可。",
+      "current_reference_answer": "把查询参数的默认值设为 None。例如 q: str | None = None。决定是否可省略的是默认值。",
+      "original_relevant_docs": [
+        "02-query-params.md"
+      ],
+      "current_relevant_docs": [
+        "02-query-params.md"
+      ],
+      "evidence_ids": [
+        "q06.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/query-params/#optional-parameters"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q07",
+      "category": "factoid",
+      "expected_claim": "对声明为 bool 的 short，输入 short=1 解析为 True。",
+      "ambiguity_and_change_reasons": "原引文列出具体字符串并明确声明为真值，支持该条件下的答案。",
+      "original_question": "查询参数 short=1 会被解析成什么？",
+      "current_question": "查询参数 short=1 会被解析成什么？",
+      "original_reference_answer": "如果声明类型为 bool，FastAPI 会自动把 1/true/on/yes 等转换为 Python 的 True。",
+      "current_reference_answer": "如果声明类型为 bool，FastAPI 会自动把 1/true/on/yes 等转换为 Python 的 True。",
+      "original_relevant_docs": [
+        "02-query-params.md"
+      ],
+      "current_relevant_docs": [
+        "02-query-params.md"
+      ],
+      "evidence_ids": [
+        "q07.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/query-params/#query-parameter-type-conversion"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q08",
+      "category": "synthesis",
+      "expected_claim": "Pydantic 定义请求体；FastAPI 用它解析和校验请求，并生成 JSON Schema 和 OpenAPI 文档。",
+      "ambiguity_and_change_reasons": "第二项是有意保留的完整列表。真实召回可能被代码块边界影响，拆分会改变多个必要行为的权重，因此留待人工确认。",
+      "original_question": "Pydantic 模型在 FastAPI 中有什么作用？",
+      "current_question": "Pydantic 模型在 FastAPI 中有什么作用？",
+      "original_reference_answer": "用于声明请求体的结构和类型，FastAPI 会基于它自动完成 JSON 解析、类型转换、数据校验、错误响应生成、以及 OpenAPI/JSON Schema 文档。",
+      "current_reference_answer": "用于声明请求体的结构和类型，FastAPI 会基于它自动完成 JSON 解析、类型转换、数据校验、错误响应生成、以及 OpenAPI/JSON Schema 文档。",
+      "original_relevant_docs": [
+        "03-request-body.md"
+      ],
+      "current_relevant_docs": [
+        "03-request-body.md"
+      ],
+      "evidence_ids": [
+        "q08.e1",
+        "q08.e2"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/body/#results",
+        "https://fastapi.tiangolo.com/tutorial/body/#automatic-docs"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q09",
+      "category": "synthesis",
+      "expected_claim": "默认推断时，同名路径模板参数来自路径，Pydantic 模型来自 body，普通标量来自 query。",
+      "ambiguity_and_change_reasons": "旧证据仅是示例签名，没有直接陈述规则。新引文明确说明同一组规则，整条证据来自请求体文档；原查询文档提供辅助解释而非必要证据。",
+      "original_question": "FastAPI 怎么区分一个参数是来自路径、查询还是请求体？",
+      "current_question": "未显式声明参数来源时，FastAPI 怎么区分参数来自路径、查询还是请求体？",
+      "original_reference_answer": "看参数定义：如果参数名在路径中出现，是路径参数；如果是 Pydantic 模型类型，是请求体；其它原生类型参数默认是查询参数。",
+      "current_reference_answer": "参数名出现在路径模板中时取自路径。没有显式指定来源时，Pydantic 模型参数默认取自请求体，其余普通标量参数取自查询字符串。",
+      "original_relevant_docs": [
+        "03-request-body.md",
+        "02-query-params.md"
+      ],
+      "current_relevant_docs": [
+        "03-request-body.md"
+      ],
+      "evidence_ids": [
+        "q09.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/body/#request-body-path-query-parameters",
+        "https://fastapi.tiangolo.com/tutorial/query-param-models/",
+        "https://fastapi.tiangolo.com/tutorial/body-multiple-params/#singular-values-in-body"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q10",
+      "category": "factoid",
+      "expected_claim": "用 `Depends` 声明路径操作需要的依赖。",
+      "ambiguity_and_change_reasons": "证据是传统默认值声明，官方也支持 Annotated。题目未要求新版写法。",
+      "original_question": "依赖注入用什么装饰器或函数实现？",
+      "current_question": "依赖注入用什么装饰器或函数实现？",
+      "original_reference_answer": "通过 fastapi.Depends，把依赖函数作为参数传给路径操作函数的参数默认值，例如 commons: dict = Depends(common_parameters)。",
+      "current_reference_answer": "通过 fastapi.Depends，把依赖函数作为参数传给路径操作函数的参数默认值，例如 commons: dict = Depends(common_parameters)。",
+      "original_relevant_docs": [
+        "04-dependencies.md"
+      ],
+      "current_relevant_docs": [
+        "04-dependencies.md"
+      ],
+      "evidence_ids": [
+        "q10.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/dependencies/#declare-the-dependency-in-the-dependant"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q11",
+      "category": "factoid",
+      "expected_claim": "类是可调用依赖，FastAPI 解析构造参数后把实例注入。",
+      "ambiguity_and_change_reasons": "仅有构造函数签名不足以证明 FastAPI 解析参数和注入实例。补入官方规则的中文说明，选取直接陈述作为第二项。",
+      "original_question": "类可以作为依赖项吗？",
+      "current_question": "类可以作为依赖项吗？",
+      "original_reference_answer": "可以，因为依赖只需是可调用对象。把类作为依赖时，FastAPI 会用查询/路径参数自动填充其 __init__，得到实例。",
+      "current_reference_answer": "可以。类是可调用对象，FastAPI 按路径操作函数的参数规则解析构造参数，并将构造出的实例作为依赖结果。",
+      "original_relevant_docs": [
+        "04-dependencies.md"
+      ],
+      "current_relevant_docs": [
+        "04-dependencies.md"
+      ],
+      "evidence_ids": [
+        "q11.e1",
+        "q11.e2"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/#classes-as-dependencies"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q12",
+      "category": "factoid",
+      "expected_claim": "同一请求中重复使用相同依赖时，默认重用第一次执行的结果。",
+      "ambiguity_and_change_reasons": "use_cache=False 是例外。题干和答案问的是默认行为，故不增加这一例外的必要计分项。",
+      "original_question": "同一个请求里同一个依赖会被重复调用吗？",
+      "current_question": "同一个请求里同一个依赖会被重复调用吗？",
+      "original_reference_answer": "默认不会。FastAPI 在同一次请求中会对相同依赖做缓存，只调用一次。",
+      "current_reference_answer": "默认不会。FastAPI 在同一次请求中会对相同依赖做缓存，只调用一次。",
+      "original_relevant_docs": [
+        "04-dependencies.md"
+      ],
+      "current_relevant_docs": [
+        "04-dependencies.md"
+      ],
+      "evidence_ids": [
+        "q12.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/#using-the-same-dependency-multiple-times"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q13",
+      "category": "synthesis",
+      "expected_claim": "需要 await 的异步 I/O 用 async def；阻塞库可用普通 def，由框架外部线程池执行，两种路由可以并存。",
+      "ambiguity_and_change_reasons": "保持原有四个必要单元，去掉无须依赖且难证明的‘大多数 ORM’行业概括。另澄清有 GIL 的 CPython，异步路由中的长时间纯 Python 计算可放进程池，线程池主要适用于 I/O 或释放 GIL 的扩展。",
+      "original_question": "什么时候应该用 async def 而不是 def？",
+      "current_question": "什么时候应该用 async def 而不是 def？",
+      "original_reference_answer": "路径操作需要等待支持 await 的异步库时用 async def。使用只有同步阻塞接口的库时，可用普通 def，FastAPI 会在线程池运行这种路径操作。同一应用可以混用两种路由写法。避免直接在 async def 中执行阻塞调用。",
+      "current_reference_answer": "路径操作需要等待支持 await 的异步库时用 async def。使用只有同步阻塞接口的库时，可用普通 def，FastAPI 会在线程池运行这种路径操作。同一应用可以混用两种路由写法。避免直接在 async def 中执行阻塞调用。",
+      "original_relevant_docs": [
+        "05-async-await.md"
+      ],
+      "current_relevant_docs": [
+        "05-async-await.md"
+      ],
+      "evidence_ids": [
+        "q13.e1",
+        "q13.e2",
+        "q13.e3",
+        "q13.e4"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/async/#in-a-hurry",
+        "https://fastapi.tiangolo.com/async/#path-operation-functions",
+        "https://fastapi.tiangolo.com/async/#concurrency-parallelism-web-machine-learning",
+        "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.to_thread",
+        "https://docs.python.org/3.10/library/concurrent.futures.html#processpoolexecutor"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q14",
+      "category": "synthesis",
+      "expected_claim": "在 async 路由中直接运行同步阻塞 I/O 会占住当前事件循环，影响其他请求。",
+      "ambiguity_and_change_reasons": "没有把影响扩大到其他 worker 或宣称固定吞吐下降。",
+      "original_question": "在 async def 路径函数里直接调用 requests.get 会有什么后果？",
+      "current_question": "在 async def 路径函数里直接调用 requests.get 会有什么后果？",
+      "original_reference_answer": "同步的 requests.get 会阻塞当前 worker 的事件循环。在调用返回前，依赖该事件循环的其他请求也会受影响。",
+      "current_reference_answer": "同步的 requests.get 会阻塞当前 worker 的事件循环。在调用返回前，依赖该事件循环的其他请求也会受影响。",
+      "original_relevant_docs": [
+        "05-async-await.md"
+      ],
+      "current_relevant_docs": [
+        "05-async-await.md"
+      ],
+      "evidence_ids": [
+        "q14.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/async/#path-operation-functions",
+        "https://fastapi.tiangolo.com/async/#other-utility-functions"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q15",
+      "category": "factoid",
+      "expected_claim": "最后添加的中间件最外层，请求时先运行，响应时后运行。",
+      "ambiguity_and_change_reasons": "Phase 1 修复后的顺序、答法及引文与官方一致。",
+      "original_question": "中间件的执行顺序是怎样的？",
+      "current_question": "中间件的执行顺序是怎样的？",
+      "original_reference_answer": "最后添加的中间件在最外层。它在请求进入时最先执行，在响应返回时最后执行。",
+      "current_reference_answer": "最后添加的中间件在最外层。它在请求进入时最先执行，在响应返回时最后执行。",
+      "original_relevant_docs": [
+        "06-middleware.md"
+      ],
+      "current_relevant_docs": [
+        "06-middleware.md"
+      ],
+      "evidence_ids": [
+        "q15.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/middleware/#multiple-middleware-execution-order"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q16",
+      "category": "factoid",
+      "expected_claim": "用 HTTP 中间件对 call_next 前后计时，并在取得的响应中写入 X-Process-Time。",
+      "ambiguity_and_change_reasons": "‘所有响应’暗示中间件总能修改异常响应，证据只支持处理取得的响应。计时采用官方示例的单调性能计数器。",
+      "original_question": "怎么给所有响应加一个 X-Process-Time 头？",
+      "current_question": "如何用 FastAPI 中间件给响应添加 X-Process-Time 头？",
+      "original_reference_answer": "用 @app.middleware(\"http\") 写一个中间件函数，在 await call_next(request) 前后计时，把耗时写入 response.headers。",
+      "current_reference_answer": "注册 @app.middleware(\"http\")，用 time.perf_counter() 在 await call_next(request) 前后计时，将耗时写入 response.headers[\"X-Process-Time\"] 后返回响应。",
+      "original_relevant_docs": [
+        "06-middleware.md"
+      ],
+      "current_relevant_docs": [
+        "06-middleware.md"
+      ],
+      "evidence_ids": [
+        "q16.e1",
+        "q16.e2"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/middleware/#before-and-after-the-response"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q17",
+      "category": "factoid",
+      "expected_claim": "使用 CORSMiddleware，并通过 app.add_middleware 配置允许的来源、方法和请求头。",
+      "ambiguity_and_change_reasons": "根据官方参数说明，允许 credentials 时使用显式来源、方法和请求头，修正原例子的通配配置。",
+      "original_question": "处理跨域用什么？",
+      "current_question": "处理跨域用什么？",
+      "original_reference_answer": "用 fastapi.middleware.cors.CORSMiddleware，通过 app.add_middleware 注册，并配置 allow_origins、allow_methods 等参数。",
+      "current_reference_answer": "用 fastapi.middleware.cors.CORSMiddleware，调用 app.add_middleware 注册，并按需求配置 allow_origins、allow_methods 和 allow_headers。",
+      "original_relevant_docs": [
+        "06-middleware.md"
+      ],
+      "current_relevant_docs": [
+        "06-middleware.md"
+      ],
+      "evidence_ids": [
+        "q17.e1",
+        "q17.e2"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/cors/#use-corsmiddleware"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q18",
+      "category": "synthesis",
+      "expected_claim": "旧教学示例中，客户端提交用户名密码，验证后取回访问令牌，并在后续请求中以 Authorization: Bearer 携带。",
+      "ambiguity_and_change_reasons": "将 JWT 限定为本示例格式，去除‘最常用’的安全建议。RFC 9700 禁止新的 OAuth 部署使用密码授权方式。",
+      "original_question": "OAuth2 password flow 的大致流程是什么？",
+      "current_question": "FastAPI 教学示例里，历史 OAuth2 password flow 的大致流程是什么？",
+      "original_reference_answer": "用户在前端输入用户名密码 -> 前端 POST 到 /token -> 后端校验后返回 JWT -> 前端保存令牌 -> 后续请求在 Authorization 头中带 Bearer <token>。",
+      "current_reference_answer": "用户向客户端输入用户名和密码，客户端 POST 到示例的 /token。服务端验证凭据后返回 JWT 访问令牌，客户端保存并在后续请求的 Authorization 头中发送 Bearer <token>。这是历史流程。",
+      "original_relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "current_relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "evidence_ids": [
+        "q18.e1",
+        "q18.e2"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/security/first-steps/#how-it-looks",
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
+        "https://www.rfc-editor.org/rfc/rfc9700.html#section-2.4"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q19",
+      "category": "factoid",
+      "expected_claim": "签名密钥属于部署时注入的机密配置，应用可从环境变量读取，不能硬编码或提交到仓库。",
+      "ambiguity_and_change_reasons": "代码从环境读取示例密钥，旧注释真实表达的原则移入明确陈述。",
+      "original_question": "JWT 的 SECRET_KEY 应该放哪里？",
+      "current_question": "JWT 的 SECRET_KEY 应该放哪里？",
+      "original_reference_answer": "应该从环境变量读取，不能硬编码在代码里。",
+      "current_reference_answer": "应从环境变量或部署环境的机密配置读取。示例读取 JWT_SECRET_KEY，避免把密钥写进源码。",
+      "original_relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "current_relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "evidence_ids": [
+        "q19.e1"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#handle-jwt-tokens",
+        "https://fastapi.tiangolo.com/advanced/settings/"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q20",
+      "category": "factoid",
+      "expected_claim": "只持久化密码哈希，登录时验证提供的密码与存储哈希是否匹配，当前官方示例为 pwdlib 和 Argon2。",
+      "ambiguity_and_change_reasons": "旧的 passlib/bcrypt 示例仍可能用于兼容历史哈希。更新为官方现行推荐且保留原有存储原则和验证步骤。",
+      "original_question": "密码应该怎么存？",
+      "current_question": "密码应该怎么存？",
+      "original_reference_answer": "永远不要明文存储。用 passlib 加 bcrypt 之类的算法做哈希后存储，登录时用 verify 方法校验。",
+      "current_reference_answer": "只保存密码哈希。FastAPI 教程用 pwdlib 的 Argon2 配置生成哈希，登录时用 verify 对照提交的密码与已存哈希。",
+      "original_relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "current_relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "evidence_ids": [
+        "q20.e1",
+        "q20.e2"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#install-pwdlib",
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#hash-and-verify-the-passwords"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q21",
+      "category": "factoid",
+      "expected_claim": "在单机 Uvicorn 部署示例中直接用 --workers 启动多个进程，--reload 是开发参数并与 --workers 互斥。",
+      "ambiguity_and_change_reasons": "旧参考命令使用官方已弃用的 uvicorn.workers。生产环境没有通用唯一命令，题目限定单机与 Uvicorn。",
+      "original_question": "生产环境部署 FastAPI 推荐用什么命令？",
+      "current_question": "在一台主机上，如何用 Uvicorn 为 main.py 中的 FastAPI app 启动 4 个 worker？",
+      "original_reference_answer": "用 gunicorn 启动 uvicorn worker，例如 gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker；不要加 --reload。",
+      "current_reference_answer": "可运行 uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4。生产多 worker 使用时不加 --reload，它用于开发热重载，两个选项互斥。",
+      "original_relevant_docs": [
+        "08-deployment.md"
+      ],
+      "current_relevant_docs": [
+        "08-deployment.md"
+      ],
+      "original_gold_note": "语料和参考答案保留旧版 Gunicorn 命令。Uvicorn 已弃用 uvicorn.workers。复核时应明确版本或更新题目、语料和参考答案。https://uvicorn.dev/deployment/#gunicorn",
+      "current_gold_note": "依据 FastAPI 和 Uvicorn 官方文档更新。旧版证据中的 uvicorn.workers 模块已经弃用。https://uvicorn.dev/deployment/#gunicorn",
+      "evidence_ids": [
+        "q21.e1",
+        "q21.e2"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/deployment/server-workers/#multiple-workers",
+        "https://uvicorn.dev/deployment/#running-from-the-command-line",
+        "https://uvicorn.dev/deployment/#gunicorn",
+        "https://fastapi.tiangolo.com/deployment/docker/#base-docker-image"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q22",
+      "category": "factoid",
+      "expected_claim": "Gunicorn 文档将 (2 × CPU 核数) + 1 作为起点，之后应按实际负载调整。",
+      "ambiguity_and_change_reasons": "限定公式适用的进程管理器。CPU 数量公式不是 FastAPI/Uvicorn 的通用默认值。",
+      "original_question": "worker 数量建议设多少？",
+      "current_question": "Gunicorn 文档给出的 worker 数量初始估算是什么，之后如何调整？",
+      "original_reference_answer": "经验值是 (2 × CPU 核数) + 1，但需要根据实际负载测试调整。",
+      "current_reference_answer": "Gunicorn 把 (2 × CPU 核数) + 1 作为起点，根据应用负载测试调整。",
+      "original_relevant_docs": [
+        "08-deployment.md"
+      ],
+      "current_relevant_docs": [
+        "08-deployment.md"
+      ],
+      "evidence_ids": [
+        "q22.e1"
+      ],
+      "official_sources": [
+        "https://gunicorn.org/design/#how-many-workers",
+        "https://fastapi.tiangolo.com/deployment/server-workers/#multiple-workers"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q23",
+      "category": "synthesis",
+      "expected_claim": "部署架构中反向代理可终止 TLS，并按需处理静态资源与入口限速，将应用请求转发给 Uvicorn。",
+      "ambiguity_and_change_reasons": "反向代理是常见分工，原反问题暗示强制架构。保留 TLS、静态文件和流量管理的必要证据。",
+      "original_question": "为什么不让 Uvicorn 直接面向公网？",
+      "current_question": "在 Uvicorn 前配置反向代理，通常能承担哪些工作？",
+      "original_reference_answer": "应该在前面放 Nginx 等反向代理，负责 HTTPS 终止、静态文件、限速防火墙等，Uvicorn 只负责 ASGI 应用本身。",
+      "current_reference_answer": "Nginx、Traefik 或 Caddy 等代理可负责 HTTPS/TLS 终止，也可按需要提供静态文件和入口限速，再把应用请求转发给 Uvicorn。",
+      "original_relevant_docs": [
+        "08-deployment.md"
+      ],
+      "current_relevant_docs": [
+        "08-deployment.md"
+      ],
+      "evidence_ids": [
+        "q23.e1",
+        "q23.e2"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/deployment/https/",
+        "https://uvicorn.dev/deployment/#running-behind-nginx",
+        "https://nginx.org/en/docs/http/ngx_http_limit_req_module.html",
+        "https://nginx.org/en/docs/beginners_guide.html#static"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q24",
+      "category": "out_of_scope",
+      "expected_claim": "FastAPI 可以集成 GraphQL，但当前八篇本地语料未包含这一方案。",
+      "ambiguity_and_change_reasons": "外部官方资料仅用来区分‘语料外’和‘技术上不支持’，不得加入语料或要求回答。保持拒答题且检索分母为空。",
+      "original_question": "FastAPI 支持 GraphQL 吗？怎么用？",
+      "current_question": "FastAPI 支持 GraphQL 吗？怎么用？",
+      "original_reference_answer": "文档中未涉及，根据提供资料无法回答。",
+      "current_reference_answer": "文档中未涉及，根据提供资料无法回答。",
+      "original_relevant_docs": [],
+      "current_relevant_docs": [],
+      "evidence_ids": [],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/how-to/graphql/"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q25",
+      "category": "synthesis",
+      "expected_claim": "可在应用上注册鉴权依赖覆盖其路径操作；HTTP 中间件适合记录耗时、日志等跨路由处理。",
+      "ambiguity_and_change_reasons": "旧版声称依赖注入‘更推荐’但在依赖文档里没有应用级配置证据。补应用级机制，并说明覆盖范围是 app 的路径操作。",
+      "original_question": "依赖注入和中间件，哪个更适合做全局鉴权？",
+      "current_question": "FastAPI 中，如何对一个应用的路径操作统一鉴权，HTTP 中间件更适合承担什么工作？",
+      "original_reference_answer": "按本语料的建议，统一鉴权优先用依赖注入。中间件也可做前置校验，常用于记录请求耗时、日志和处理 CORS。",
+      "current_reference_answer": "可使用 FastAPI(dependencies=[Depends(verify_token)]) 注册应用级鉴权依赖，对该应用的路径操作生效。HTTP 中间件按请求执行，适合记录耗时、日志等跨路由处理。",
+      "original_relevant_docs": [
+        "04-dependencies.md",
+        "06-middleware.md"
+      ],
+      "current_relevant_docs": [
+        "04-dependencies.md",
+        "06-middleware.md"
+      ],
+      "evidence_ids": [
+        "q25.e1",
+        "q25.e2"
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/dependencies/global-dependencies/",
+        "https://fastapi.tiangolo.com/tutorial/dependencies/#what-is-dependency-injection",
+        "https://fastapi.tiangolo.com/tutorial/middleware/"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    }
+  ],
+  "evidence_checklist": [
+    {
+      "question_id": "q01",
+      "evidence_id": "q01.e1",
+      "source_document": "01-path-params.md",
+      "original_quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：",
+      "original_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数："
+        },
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):"
+        }
+      ],
+      "expected_claim": "使用花括号声明路径占位符，并以同名函数参数接收",
+      "ambiguity": "文字规则和最小代码示例都足以证明声明方式。两者都未单独证明完整校验行为，类型转换仅是解答补充。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数："
+        },
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params/#path-parameters-with-types"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q02",
+      "evidence_id": "q02.e1",
+      "source_document": "01-path-params.md",
+      "original_quote": "通过类型注解，FastAPI 会在运行时自动校验数据。如果传入的 `item_id` 不是 `int`，例如 `/items/foo`，客户端会收到 HTTP 422 错误，并返回详细的 JSON 错误信息：",
+      "original_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "通过类型注解，FastAPI 会在运行时自动校验数据。如果传入的 `item_id` 不是 `int`，例如 `/items/foo`，客户端会收到 HTTP 422 错误，并返回详细的 JSON 错误信息："
+        }
+      ],
+      "expected_claim": "路径类型无法转换时默认返回 HTTP 422 与含位置和类型的 JSON 校验详情",
+      "ambiguity": "旧引文把示例路径和参数名绑在一起，泛化规则和无关前缀不能区分。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params/#data-validation",
+        "https://github.com/fastapi/fastapi/blob/0.115.14/fastapi/exception_handlers.py#L17-L23"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q03",
+      "evidence_id": "q03.e1",
+      "source_document": "01-path-params.md",
+      "original_quote": "创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。",
+      "original_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。"
+        }
+      ],
+      "expected_claim": "具体路由先于会匹配它的参数路由，否则路径文字会被当作参数",
+      "ambiguity": "单段说明覆盖完整条件；不把该规则扩展至互不重叠的路由。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params/#order-matters"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q04",
+      "evidence_id": "q04.e1",
+      "source_document": "01-path-params.md",
+      "original_quote": "class ModelName(str, Enum):",
+      "original_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "class ModelName(str, Enum):"
+        }
+      ],
+      "expected_claim": "声明具有字符串值的枚举类型",
+      "ambiguity": "目前用代码声明作为证据，没有把使用枚举的注解误当作枚举定义的等价引文。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "class ModelName(str, Enum):"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params/#predefined-values",
+        "https://github.com/fastapi/fastapi/blob/0.115.14/docs/en/docs/tutorial/path-params.md#L121-L145"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q04",
+      "evidence_id": "q04.e2",
+      "source_document": "01-path-params.md",
+      "original_quote": "@app.get(\"/models/{model_name}\")\nasync def get_model(model_name: ModelName):",
+      "original_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "@app.get(\"/models/{model_name}\")\nasync def get_model(model_name: ModelName):"
+        }
+      ],
+      "expected_claim": "使用枚举作为路径参数注解，使路径输入受其值约束",
+      "ambiguity": "跨两行代码明确将该类型用在路径参数上。单独提及 Enum 或拒答异常都不能代替注解。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "@app.get(\"/models/{model_name}\")\nasync def get_model(model_name: ModelName):"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params/#predefined-values",
+        "https://github.com/fastapi/fastapi/blob/0.115.14/docs/en/docs/tutorial/path-params.md#L121-L145"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q04",
+      "evidence_id": "q04.e3",
+      "source_document": "01-path-params.md",
+      "original_quote": null,
+      "original_alternatives": [],
+      "expected_claim": "枚举之外的值会被拒绝",
+      "ambiguity": "原证据只覆盖声明和用法。允许值限制是题目明确要求，需独立证据。",
+      "suggested_change": "add_required_unit",
+      "current_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "不在枚举中的值会被拒绝。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params/#predefined-values",
+        "https://github.com/fastapi/fastapi/blob/0.115.14/docs/en/docs/tutorial/path-params.md#L121-L145"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q05",
+      "evidence_id": "q05.e1",
+      "source_document": "01-path-params.md",
+      "original_quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：",
+      "original_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数："
+        },
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):"
+        }
+      ],
+      "expected_claim": "路径参数位于 URL 路径模板，由同名参数接收",
+      "ambiguity": "原有文字规则和示例均支持位置及匹配规则。必填条件已补入原文，是否独立计分保留给人工。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数："
+        },
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#declare-metadata",
+        "https://fastapi.tiangolo.com/tutorial/query-params/",
+        "https://fastapi.tiangolo.com/tutorial/body/#request-body-path-query-parameters"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q05",
+      "evidence_id": "q05.e2",
+      "source_document": "02-query-params.md",
+      "original_quote": "查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+      "original_alternatives": [
+        {
+          "doc_id": "02-query-params.md",
+          "quote": "查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如："
+        }
+      ],
+      "expected_claim": "查询字符串来自问号后的键值对",
+      "ambiguity": "明确 URL 构成；不将参数来源自动推断和 URL 语法视为等价。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "02-query-params.md",
+          "quote": "查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如："
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#declare-metadata",
+        "https://fastapi.tiangolo.com/tutorial/query-params/",
+        "https://fastapi.tiangolo.com/tutorial/body/#request-body-path-query-parameters"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q05",
+      "evidence_id": "q05.e3",
+      "source_document": "02-query-params.md",
+      "original_quote": "由于查询参数不是路径中的固定部分，它们可以是可选的，也可以有默认值。上面例子中 `skip` 默认 0、`limit` 默认 10。",
+      "original_alternatives": [
+        {
+          "doc_id": "02-query-params.md",
+          "quote": "由于查询参数不是路径中的固定部分，它们可以是可选的，也可以有默认值。上面例子中 `skip` 默认 0、`limit` 默认 10。"
+        }
+      ],
+      "expected_claim": "查询参数可选，也可声明默认值",
+      "ambiguity": "现有两句引文含一般规则和一组默认值示例。第二句不是必要概念，保留原边界供人工确认。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "02-query-params.md",
+          "quote": "由于查询参数不是路径中的固定部分，它们可以是可选的，也可以有默认值。上面例子中 `skip` 默认 0、`limit` 默认 10。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#declare-metadata",
+        "https://fastapi.tiangolo.com/tutorial/query-params/",
+        "https://fastapi.tiangolo.com/tutorial/body/#request-body-path-query-parameters"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q05",
+      "evidence_id": "q05.e4",
+      "source_document": "01-path-params.md",
+      "original_quote": null,
+      "original_alternatives": [],
+      "expected_claim": "路径参数是 URL 路径中的必需部分，缺少则不能匹配该路由",
+      "ambiguity": "初始参考答案已包含必填，但旧的声明示例只隐含路径匹配条件，补显式规则。",
+      "suggested_change": "add_required_unit",
+      "current_alternatives": [
+        {
+          "doc_id": "01-path-params.md",
+          "quote": "路径参数必须出现在 URL 路径中，缺失时该路由不匹配。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#declare-metadata",
+        "https://fastapi.tiangolo.com/tutorial/query-params/",
+        "https://fastapi.tiangolo.com/tutorial/body/#request-body-path-query-parameters"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q06",
+      "evidence_id": "q06.e1",
+      "source_document": "02-query-params.md",
+      "original_quote": "将默认值设为 `None`，可以声明可选查询参数：",
+      "original_alternatives": [
+        {
+          "doc_id": "02-query-params.md",
+          "quote": "将默认值设为 `None`，可以声明可选查询参数："
+        },
+        {
+          "doc_id": "02-query-params.md",
+          "quote": "async def read_item(item_id: str, q: Union[str, None] = None):"
+        }
+      ],
+      "expected_claim": "用默认值 None 使普通查询参数可省略",
+      "ambiguity": "一个是规则，另一个是明确的可省略参数签名。不会只因为出现 Union 就判为命中。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "02-query-params.md",
+          "quote": "将默认值设为 `None`，可以声明可选查询参数："
+        },
+        {
+          "doc_id": "02-query-params.md",
+          "quote": "async def read_item(item_id: str, q: Union[str, None] = None):"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/query-params/#optional-parameters"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q07",
+      "evidence_id": "q07.e1",
+      "source_document": "02-query-params.md",
+      "original_quote": "`short` 可以接收 `1`、`true`、`on`、`yes` 等多种表示真值的写法，FastAPI 会自动转换为 Python 的 `bool`。",
+      "original_alternatives": [
+        {
+          "doc_id": "02-query-params.md",
+          "quote": "`short` 可以接收 `1`、`true`、`on`、`yes` 等多种表示真值的写法，FastAPI 会自动转换为 Python 的 `bool`。"
+        }
+      ],
+      "expected_claim": "对 bool 查询参数，short=1 是真值",
+      "ambiguity": "原文 True 的含义由‘表示真值’明确表达，代码中的 false 默认值不构成等价证据。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "02-query-params.md",
+          "quote": "`short` 可以接收 `1`、`true`、`on`、`yes` 等多种表示真值的写法，FastAPI 会自动转换为 Python 的 `bool`。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/query-params/#query-parameter-type-conversion"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q08",
+      "evidence_id": "q08.e1",
+      "source_document": "03-request-body.md",
+      "original_quote": "当客户端（例如浏览器）需要将数据发送给 API 时，会将数据放在\"请求体\"中。使用 Pydantic 模型声明请求体：",
+      "original_alternatives": [
+        {
+          "doc_id": "03-request-body.md",
+          "quote": "当客户端（例如浏览器）需要将数据发送给 API 时，会将数据放在\"请求体\"中。使用 Pydantic 模型声明请求体："
+        }
+      ],
+      "expected_claim": "Pydantic 模型可用于声明请求体",
+      "ambiguity": "现有原文区分用途及客户数据来源。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "03-request-body.md",
+          "quote": "当客户端（例如浏览器）需要将数据发送给 API 时，会将数据放在\"请求体\"中。使用 Pydantic 模型声明请求体："
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/body/#results",
+        "https://fastapi.tiangolo.com/tutorial/body/#automatic-docs"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q08",
+      "evidence_id": "q08.e2",
+      "source_document": "03-request-body.md",
+      "original_quote": "1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。\n4. 在函数中以 `item` 参数提供 Pydantic 模型实例。\n5. 生成 JSON Schema 定义，用于自动文档（Swagger UI、ReDoc）。",
+      "original_alternatives": [
+        {
+          "doc_id": "03-request-body.md",
+          "quote": "1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。\n4. 在函数中以 `item` 参数提供 Pydantic 模型实例。\n5. 生成 JSON Schema 定义，用于自动文档（Swagger UI、ReDoc）。"
+        }
+      ],
+      "expected_claim": "FastAPI 解析 JSON、转换和校验类型、生成错误并公开 JSON Schema",
+      "ambiguity": "多项行为集中在一条列表，引文过长或切片边界可能导致漏标，但拆分会改变权重，保持原口径待人工复核。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "03-request-body.md",
+          "quote": "1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。\n4. 在函数中以 `item` 参数提供 Pydantic 模型实例。\n5. 生成 JSON Schema 定义，用于自动文档（Swagger UI、ReDoc）。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/body/#results",
+        "https://fastapi.tiangolo.com/tutorial/body/#automatic-docs"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q09",
+      "evidence_id": "q09.e1",
+      "source_document": "03-request-body.md",
+      "original_quote": "@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,",
+      "original_alternatives": [
+        {
+          "doc_id": "03-request-body.md",
+          "quote": "@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,"
+        }
+      ],
+      "expected_claim": "默认参数来源的推断规则，包含路径、查询、请求体三种情况",
+      "ambiguity": "旧签名需要通过例子推断通用规则，也没有显式排除 Query/Body 覆盖。新引文直接说明同一组缺省规则。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "03-request-body.md",
+          "quote": "未显式指定来源时，路径模板中的同名参数来自路径，Pydantic 模型参数来自请求体，其他标量参数来自查询字符串。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/body/#request-body-path-query-parameters",
+        "https://fastapi.tiangolo.com/tutorial/query-param-models/",
+        "https://fastapi.tiangolo.com/tutorial/body-multiple-params/#singular-values-in-body"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q10",
+      "evidence_id": "q10.e1",
+      "source_document": "04-dependencies.md",
+      "original_quote": "commons: dict = Depends(common_parameters)",
+      "original_alternatives": [
+        {
+          "doc_id": "04-dependencies.md",
+          "quote": "commons: dict = Depends(common_parameters)"
+        }
+      ],
+      "expected_claim": "使用 Depends 将可调用依赖声明在 FastAPI 路径操作上",
+      "ambiguity": "该引文是有效的传统声明。仅出现 Depends 名字不足以证明用法。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "04-dependencies.md",
+          "quote": "commons: dict = Depends(common_parameters)"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/dependencies/#declare-the-dependency-in-the-dependant"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q11",
+      "evidence_id": "q11.e1",
+      "source_document": "04-dependencies.md",
+      "original_quote": "可调用对象不限于函数，类同样可以做依赖：",
+      "original_alternatives": [
+        {
+          "doc_id": "04-dependencies.md",
+          "quote": "可调用对象不限于函数，类同样可以做依赖："
+        }
+      ],
+      "expected_claim": "FastAPI 的依赖可以是类，因为类可调用",
+      "ambiguity": "文字说明充分。无需把函数依赖的实例当作备选。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "04-dependencies.md",
+          "quote": "可调用对象不限于函数，类同样可以做依赖："
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/#classes-as-dependencies"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q11",
+      "evidence_id": "q11.e2",
+      "source_document": "04-dependencies.md",
+      "original_quote": "class CommonQueryParams:\n    def __init__(self, q: str | None = None, skip: int = 0, limit: int = 100):",
+      "original_alternatives": [
+        {
+          "doc_id": "04-dependencies.md",
+          "quote": "class CommonQueryParams:\n    def __init__(self, q: str | None = None, skip: int = 0, limit: int = 100):"
+        }
+      ],
+      "expected_claim": "FastAPI 解析类的构造参数，并把实例作为依赖结果",
+      "ambiguity": "旧引文只有 Python 构造函数签名，没有任何框架处理动作；替换为可独立支撑结论的文字证据。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "04-dependencies.md",
+          "quote": "FastAPI 按路径操作函数的参数解析规则处理类的构造参数，并把构造出的实例作为依赖结果。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/#classes-as-dependencies"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q12",
+      "evidence_id": "q12.e1",
+      "source_document": "04-dependencies.md",
+      "original_quote": "并对同一请求中的相同依赖做缓存（默认开启）。",
+      "original_alternatives": [
+        {
+          "doc_id": "04-dependencies.md",
+          "quote": "并对同一请求中的相同依赖做缓存（默认开启）。"
+        }
+      ],
+      "expected_claim": "同一请求中的重复依赖默认可复用缓存",
+      "ambiguity": "原文包含默认限定。异常配置不应算默认行为证据。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "04-dependencies.md",
+          "quote": "并对同一请求中的相同依赖做缓存（默认开启）。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/#using-the-same-dependency-multiple-times"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q13",
+      "evidence_id": "q13.e1",
+      "source_document": "05-async-await.md",
+      "original_quote": "如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：",
+      "original_alternatives": [
+        {
+          "doc_id": "05-async-await.md",
+          "quote": "如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`："
+        }
+      ],
+      "expected_claim": "需要等待支持 await 的异步库时使用 async def",
+      "ambiguity": "句子同时包含使用条件和决策，保留。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "05-async-await.md",
+          "quote": "如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`："
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/async/#in-a-hurry",
+        "https://fastapi.tiangolo.com/async/#path-operation-functions",
+        "https://fastapi.tiangolo.com/async/#concurrency-parallelism-web-machine-learning",
+        "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.to_thread",
+        "https://docs.python.org/3.10/library/concurrent.futures.html#processpoolexecutor"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q13",
+      "evidence_id": "q13.e2",
+      "source_document": "05-async-await.md",
+      "original_quote": "如果你使用的库只支持同步阻塞调用（例如大多数 ORM、`requests`），就写普通 `def`：",
+      "original_alternatives": [
+        {
+          "doc_id": "05-async-await.md",
+          "quote": "如果你使用的库只支持同步阻塞调用（例如大多数 ORM、`requests`），就写普通 `def`："
+        }
+      ],
+      "expected_claim": "只需调用同步阻塞库时，路由可声明为普通 def",
+      "ambiguity": "移除‘大多数 ORM’的含混前提，保留阻塞库到普通 def 的建议。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "05-async-await.md",
+          "quote": "如果路由要调用只提供同步阻塞接口的库（例如 `requests`），可以写成普通 `def`："
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/async/#in-a-hurry",
+        "https://fastapi.tiangolo.com/async/#path-operation-functions",
+        "https://fastapi.tiangolo.com/async/#concurrency-parallelism-web-machine-learning",
+        "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.to_thread",
+        "https://docs.python.org/3.10/library/concurrent.futures.html#processpoolexecutor"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q13",
+      "evidence_id": "q13.e3",
+      "source_document": "05-async-await.md",
+      "original_quote": "FastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，避免阻塞事件循环。",
+      "original_alternatives": [
+        {
+          "doc_id": "05-async-await.md",
+          "quote": "FastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，避免阻塞事件循环。"
+        }
+      ],
+      "expected_claim": "FastAPI 在线程池调度普通 def 路径操作",
+      "ambiguity": "独立于选择同步接口的规则；不会把普通函数直接调用也当作线程池调度。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "05-async-await.md",
+          "quote": "FastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，避免阻塞事件循环。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/async/#in-a-hurry",
+        "https://fastapi.tiangolo.com/async/#path-operation-functions",
+        "https://fastapi.tiangolo.com/async/#concurrency-parallelism-web-machine-learning",
+        "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.to_thread",
+        "https://docs.python.org/3.10/library/concurrent.futures.html#processpoolexecutor"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q13",
+      "evidence_id": "q13.e4",
+      "source_document": "05-async-await.md",
+      "original_quote": "FastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。",
+      "original_alternatives": [
+        {
+          "doc_id": "05-async-await.md",
+          "quote": "FastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。"
+        }
+      ],
+      "expected_claim": "同一应用支持不同路径操作分别采用同步或异步声明",
+      "ambiguity": "直接修正旧知识点，官方复核仍成立。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "05-async-await.md",
+          "quote": "FastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/async/#in-a-hurry",
+        "https://fastapi.tiangolo.com/async/#path-operation-functions",
+        "https://fastapi.tiangolo.com/async/#concurrency-parallelism-web-machine-learning",
+        "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.to_thread",
+        "https://docs.python.org/3.10/library/concurrent.futures.html#processpoolexecutor"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q14",
+      "evidence_id": "q14.e1",
+      "source_document": "05-async-await.md",
+      "original_quote": "- 在 `async def` 路径操作中直接调用阻塞函数（比如 `time.sleep`、同步 `requests.get`）会阻塞当前 worker 的事件循环，影响其他请求。",
+      "original_alternatives": [
+        {
+          "doc_id": "05-async-await.md",
+          "quote": "- 在 `async def` 路径操作中直接调用阻塞函数（比如 `time.sleep`、同步 `requests.get`）会阻塞当前 worker 的事件循环，影响其他请求。"
+        }
+      ],
+      "expected_claim": "在 async 路由中直接调用同步阻塞 requests.get 会阻塞所在 worker 的事件循环",
+      "ambiguity": "当前引文限制到同一事件循环，不能推断其他进程被阻塞，保留。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "05-async-await.md",
+          "quote": "- 在 `async def` 路径操作中直接调用阻塞函数（比如 `time.sleep`、同步 `requests.get`）会阻塞当前 worker 的事件循环，影响其他请求。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/async/#path-operation-functions",
+        "https://fastapi.tiangolo.com/async/#other-utility-functions"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q15",
+      "evidence_id": "q15.e1",
+      "source_document": "06-middleware.md",
+      "original_quote": "每次添加中间件都会包裹已有的中间件栈，最后添加的中间件在最外层。请求最先经过最外层的中间件，响应最后经过它。",
+      "original_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "每次添加中间件都会包裹已有的中间件栈，最后添加的中间件在最外层。请求最先经过最外层的中间件，响应最后经过它。"
+        }
+      ],
+      "expected_claim": "后添加的中间件在外层，请求先运行，响应后运行",
+      "ambiguity": "现有引文完整覆盖两条方向，无需把部分流程替作等价证据。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "每次添加中间件都会包裹已有的中间件栈，最后添加的中间件在最外层。请求最先经过最外层的中间件，响应最后经过它。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/middleware/#multiple-middleware-execution-order"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q16",
+      "evidence_id": "q16.e1",
+      "source_document": "06-middleware.md",
+      "original_quote": "使用 `@app.middleware(\"http\")` 装饰器创建中间件：",
+      "original_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "使用 `@app.middleware(\"http\")` 装饰器创建中间件："
+        },
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "@app.middleware(\"http\")"
+        }
+      ],
+      "expected_claim": "用 @app.middleware(\"http\") 注册 HTTP 中间件",
+      "ambiguity": "文字和装饰器代码是相同机制的两个引文。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "使用 `@app.middleware(\"http\")` 装饰器创建中间件："
+        },
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "@app.middleware(\"http\")"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/middleware/#before-and-after-the-response"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q16",
+      "evidence_id": "q16.e2",
+      "source_document": "06-middleware.md",
+      "original_quote": "start_time = time.time()\n    response = await call_next(request)\n    process_time = time.time() - start_time\n    response.headers[\"X-Process-Time\"] = str(process_time)",
+      "original_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "start_time = time.time()\n    response = await call_next(request)\n    process_time = time.time() - start_time\n    response.headers[\"X-Process-Time\"] = str(process_time)"
+        }
+      ],
+      "expected_claim": "在 call_next 前后量耗时并写入响应的 X-Process-Time",
+      "ambiguity": "由 time.time 更新为用于测时的单调计数器，保留计时起止和写头操作。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "start_time = time.perf_counter()\n    response = await call_next(request)\n    process_time = time.perf_counter() - start_time\n    response.headers[\"X-Process-Time\"] = str(process_time)"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/middleware/#before-and-after-the-response"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q17",
+      "evidence_id": "q17.e1",
+      "source_document": "06-middleware.md",
+      "original_quote": "from fastapi.middleware.cors import CORSMiddleware",
+      "original_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "from fastapi.middleware.cors import CORSMiddleware"
+        }
+      ],
+      "expected_claim": "FastAPI 的 CORSMiddleware 可用于跨域处理",
+      "ambiguity": "导入语句标识了模块和类；注册配置由另一必要单元证明。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "from fastapi.middleware.cors import CORSMiddleware"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/cors/#use-corsmiddleware"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q17",
+      "evidence_id": "q17.e2",
+      "source_document": "06-middleware.md",
+      "original_quote": "app.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://example.com\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],",
+      "original_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "app.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://example.com\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],"
+        }
+      ],
+      "expected_claim": "将 CORSMiddleware 注册到应用，并显式配置允许的源、方法和头",
+      "ambiguity": "原示例用 credentials=True 和通配方法、头；新引文为实际显式取值配置，仍覆盖注册及允许列表。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "app.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://example.com\"],\n    allow_credentials=True,\n    allow_methods=[\"GET\", \"POST\"],\n    allow_headers=[\"Authorization\", \"Content-Type\"],"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/cors/#use-corsmiddleware"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q18",
+      "evidence_id": "q18.e1",
+      "source_document": "07-security-oauth2.md",
+      "original_quote": "1. 用户在前端输入用户名和密码。\n2. 前端将用户名密码 POST 到 `/token` 端点。\n3. 后端验证凭据，生成一个 JWT 访问令牌返回。",
+      "original_alternatives": [
+        {
+          "doc_id": "07-security-oauth2.md",
+          "quote": "1. 用户在前端输入用户名和密码。\n2. 前端将用户名密码 POST 到 `/token` 端点。\n3. 后端验证凭据，生成一个 JWT 访问令牌返回。"
+        }
+      ],
+      "expected_claim": "历史教学流程中提交用户名密码到示例 token 端点，换取访问令牌",
+      "ambiguity": "保留这段顺序。JWT 是示例实现，不能当作 OAuth 要求或面向生产的安全推荐。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "07-security-oauth2.md",
+          "quote": "1. 用户在前端输入用户名和密码。\n2. 前端将用户名密码 POST 到 `/token` 端点。\n3. 后端验证凭据，生成一个 JWT 访问令牌返回。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/security/first-steps/#how-it-looks",
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
+        "https://www.rfc-editor.org/rfc/rfc9700.html#section-2.4"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q18",
+      "evidence_id": "q18.e2",
+      "source_document": "07-security-oauth2.md",
+      "original_quote": "4. 前端保存令牌（通常在内存或安全 Cookie 中）。\n5. 后续每次请求在 `Authorization` 头中带上 `Bearer <token>`。",
+      "original_alternatives": [
+        {
+          "doc_id": "07-security-oauth2.md",
+          "quote": "4. 前端保存令牌（通常在内存或安全 Cookie 中）。\n5. 后续每次请求在 `Authorization` 头中带上 `Bearer <token>`。"
+        }
+      ],
+      "expected_claim": "后续访问在 Authorization 头中以 Bearer 发送访问令牌",
+      "ambiguity": "保留已标注的第 4、5 步，具体如何存令牌不是 OAuth 格式的必要条件，待人工判断联合引文边界。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "07-security-oauth2.md",
+          "quote": "4. 前端保存令牌（通常在内存或安全 Cookie 中）。\n5. 后续每次请求在 `Authorization` 头中带上 `Bearer <token>`。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/security/first-steps/#how-it-looks",
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
+        "https://www.rfc-editor.org/rfc/rfc9700.html#section-2.4"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q19",
+      "evidence_id": "q19.e1",
+      "source_document": "07-security-oauth2.md",
+      "original_quote": "应从环境变量读取，不能硬编码",
+      "original_alternatives": [
+        {
+          "doc_id": "07-security-oauth2.md",
+          "quote": "应从环境变量读取，不能硬编码"
+        }
+      ],
+      "expected_claim": "JWT 密钥从环境变量或部署机密配置读取并与源码分离",
+      "ambiguity": "原文通过注释表达，代码却硬写占位字符串。本次用可由部署环境注入的示例，引用相应文字原则。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "07-security-oauth2.md",
+          "quote": "签名密钥应从环境变量或部署环境的机密配置读取，不能硬编码"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#handle-jwt-tokens",
+        "https://fastapi.tiangolo.com/advanced/settings/"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q20",
+      "evidence_id": "q20.e1",
+      "source_document": "07-security-oauth2.md",
+      "original_quote": "**永远不要**明文存储密码。使用 `passlib` 加 bcrypt：",
+      "original_alternatives": [
+        {
+          "doc_id": "07-security-oauth2.md",
+          "quote": "**永远不要**明文存储密码。使用 `passlib` 加 bcrypt："
+        }
+      ],
+      "expected_claim": "密码只保存哈希，例子使用 pwdlib/Argon2",
+      "ambiguity": "参考答案与语料同步采用当前 FastAPI 示例；不把 bcrypt 污名化，旧版选择留档。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "07-security-oauth2.md",
+          "quote": "密码只保存哈希，不存明文。FastAPI 教程用 `pwdlib` 配合 Argon2："
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#install-pwdlib",
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#hash-and-verify-the-passwords"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q20",
+      "evidence_id": "q20.e2",
+      "source_document": "07-security-oauth2.md",
+      "original_quote": "pwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\nhashed = pwd_context.hash(\"plain-password\")\npwd_context.verify(\"plain-password\", hashed)",
+      "original_alternatives": [
+        {
+          "doc_id": "07-security-oauth2.md",
+          "quote": "pwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\nhashed = pwd_context.hash(\"plain-password\")\npwd_context.verify(\"plain-password\", hashed)"
+        }
+      ],
+      "expected_claim": "用推荐配置生成哈希，在登录时把提交的密码与保存哈希比较",
+      "ambiguity": "由等价的 pwdlib 示例取代旧代码，两个操作都还在证据中。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "07-security-oauth2.md",
+          "quote": "password_hash = PasswordHash.recommended()\nhashed = password_hash.hash(\"example-password\")\npassword_hash.verify(\"example-password\", hashed)"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#install-pwdlib",
+        "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#hash-and-verify-the-passwords"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q21",
+      "evidence_id": "q21.e1",
+      "source_document": "08-deployment.md",
+      "original_quote": "gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker",
+      "original_alternatives": [
+        {
+          "doc_id": "08-deployment.md",
+          "quote": "gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker"
+        }
+      ],
+      "expected_claim": "单机 Uvicorn 以 --workers 4 启动 main:app",
+      "ambiguity": "旧证据是已弃用的 worker 类与没有唯一答案的宽题。以官方支持的 Uvicorn 内建 worker 命令替代，范畴限定为单机。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "08-deployment.md",
+          "quote": "uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/deployment/server-workers/#multiple-workers",
+        "https://uvicorn.dev/deployment/#running-from-the-command-line",
+        "https://uvicorn.dev/deployment/#gunicorn",
+        "https://fastapi.tiangolo.com/deployment/docker/#base-docker-image"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q21",
+      "evidence_id": "q21.e2",
+      "source_document": "08-deployment.md",
+      "original_quote": "- 开发环境可以加 `--reload`，文件改动时自动重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。",
+      "original_alternatives": [
+        {
+          "doc_id": "08-deployment.md",
+          "quote": "- 开发环境可以加 `--reload`，文件改动时自动重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。"
+        }
+      ],
+      "expected_claim": "开发用途的 --reload 与 --workers 不可同时启用",
+      "ambiguity": "移除未量化的性能断言，保留开发限定，并补上官方互斥约束。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "08-deployment.md",
+          "quote": "`--reload` 用于开发时的文件变更重启，与 `--workers` 互斥。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/deployment/server-workers/#multiple-workers",
+        "https://uvicorn.dev/deployment/#running-from-the-command-line",
+        "https://uvicorn.dev/deployment/#gunicorn",
+        "https://fastapi.tiangolo.com/deployment/docker/#base-docker-image"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q22",
+      "evidence_id": "q22.e1",
+      "source_document": "08-deployment.md",
+      "original_quote": "worker 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。",
+      "original_alternatives": [
+        {
+          "doc_id": "08-deployment.md",
+          "quote": "worker 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。"
+        }
+      ],
+      "expected_claim": "Gunicorn 建议从 2 × CPU 核数 + 1 起步，再按负载压测调整",
+      "ambiguity": "公式原先未写适用范围，现明确与 Gunicorn 文档一致。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "08-deployment.md",
+          "quote": "Gunicorn 文档给出的 worker 数量起点是 `(2 × CPU 核数) + 1`，实际数量根据应用负载压测调整。"
+        }
+      ],
+      "official_sources": [
+        "https://gunicorn.org/design/#how-many-workers",
+        "https://fastapi.tiangolo.com/deployment/server-workers/#multiple-workers"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q23",
+      "evidence_id": "q23.e1",
+      "source_document": "08-deployment.md",
+      "original_quote": "不要让 Uvicorn 直接面向公网。前面应该放 Nginx / Traefik / Caddy 做：",
+      "original_alternatives": [
+        {
+          "doc_id": "08-deployment.md",
+          "quote": "不要让 Uvicorn 直接面向公网。前面应该放 Nginx / Traefik / Caddy 做："
+        }
+      ],
+      "expected_claim": "反向代理在入口接受连接并将应用请求转发至 Uvicorn",
+      "ambiguity": "原先把常见架构描述为强制要求。新引文明确架构分工，不夸大前置代理必要性。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "08-deployment.md",
+          "quote": "生产环境常在 Uvicorn 前配置 Nginx、Traefik 或 Caddy 等反向代理。代理负责接收外部连接并把应用请求转发给 Uvicorn"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/deployment/https/",
+        "https://uvicorn.dev/deployment/#running-behind-nginx",
+        "https://nginx.org/en/docs/http/ngx_http_limit_req_module.html",
+        "https://nginx.org/en/docs/beginners_guide.html#static"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q23",
+      "evidence_id": "q23.e2",
+      "source_document": "08-deployment.md",
+      "original_quote": "- HTTPS 终止（TLS 证书放在反代上）。\n- 静态文件托管。\n- 限速、防火墙。",
+      "original_alternatives": [
+        {
+          "doc_id": "08-deployment.md",
+          "quote": "- HTTPS 终止（TLS 证书放在反代上）。\n- 静态文件托管。\n- 限速、防火墙。"
+        }
+      ],
+      "expected_claim": "反向代理可负责 TLS、静态内容及入口限速",
+      "ambiguity": "绑定在同一连续列表，去掉宽泛的‘防火墙’表述，保留三个原本想测试的入口职责。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "08-deployment.md",
+          "quote": "- HTTPS 终止（TLS 证书放在反代上）。\n- 静态文件托管。\n- 入口限速。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/deployment/https/",
+        "https://uvicorn.dev/deployment/#running-behind-nginx",
+        "https://nginx.org/en/docs/http/ngx_http_limit_req_module.html",
+        "https://nginx.org/en/docs/beginners_guide.html#static"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q25",
+      "evidence_id": "q25.e1",
+      "source_document": "06-middleware.md",
+      "original_quote": "- 统一鉴权前置校验（更推荐使用依赖注入）。",
+      "original_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "- 统一鉴权前置校验（更推荐使用依赖注入）。"
+        }
+      ],
+      "expected_claim": "将鉴权依赖注册为应用级依赖，使其作用到该应用的路径操作",
+      "ambiguity": "旧引文只能证明个人偏好，没有任何应用级配置或覆盖范围，改为 FastAPI 官方机制。",
+      "suggested_change": "replace_quote",
+      "current_alternatives": [
+        {
+          "doc_id": "04-dependencies.md",
+          "quote": "应用级鉴权可以通过 `FastAPI(dependencies=[Depends(verify_token)])` 配置，对该应用的路径操作生效。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/dependencies/global-dependencies/",
+        "https://fastapi.tiangolo.com/tutorial/dependencies/#what-is-dependency-injection",
+        "https://fastapi.tiangolo.com/tutorial/middleware/"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    },
+    {
+      "question_id": "q25",
+      "evidence_id": "q25.e2",
+      "source_document": "06-middleware.md",
+      "original_quote": "- 记录请求耗时、写入日志。\n- 处理 CORS（跨域资源共享），但更推荐使用 `CORSMiddleware`。",
+      "original_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "- 记录请求耗时、写入日志。\n- 处理 CORS（跨域资源共享），但更推荐使用 `CORSMiddleware`。"
+        }
+      ],
+      "expected_claim": "HTTP 中间件用于请求耗时、日志、跨域等跨路由处理",
+      "ambiguity": "保留同一套中间件职责例子。证据不是把所有请求的鉴权都交给中间件的设计建议。",
+      "suggested_change": "keep_original",
+      "current_alternatives": [
+        {
+          "doc_id": "06-middleware.md",
+          "quote": "- 记录请求耗时、写入日志。\n- 处理 CORS（跨域资源共享），但更推荐使用 `CORSMiddleware`。"
+        }
+      ],
+      "official_sources": [
+        "https://fastapi.tiangolo.com/tutorial/dependencies/global-dependencies/",
+        "https://fastapi.tiangolo.com/tutorial/dependencies/#what-is-dependency-injection",
+        "https://fastapi.tiangolo.com/tutorial/middleware/"
+      ],
+      "source_checked_date": "2026-11-23",
+      "human_confirmation_status": "pending_review"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 安全：OAuth2 与 JWT
 
-FastAPI 提供了多种安全工具，最常用的是 OAuth2 password flow + JWT 令牌。
+这里用历史上的 OAuth2 password flow 和 JWT Bearer 令牌说明一次请求中的角色和步骤。OAuth 2.0 安全最佳实践（RFC 9700）规定不应使用这一密码授权方式。
 
 ## 基本流程
 
@@ -28,11 +28,14 @@ async def read_users_me(token: str = Depends(oauth2_scheme)):
 
 ## JWT 编码与解码
 
-使用 `python-jose` 或 `pyjwt` 来生成/验证 JWT：
+可以用 `PyJWT` 生成和验证 JWT。签名密钥应从环境变量或部署环境的机密配置读取，不能硬编码：
 
 ```python
-from jose import jwt
-SECRET_KEY = "..."  # 应从环境变量读取，不能硬编码
+import os
+
+import jwt
+
+SECRET_KEY = os.environ["JWT_SECRET_KEY"]
 ALGORITHM = "HS256"
 
 encoded = jwt.encode({"sub": "alice"}, SECRET_KEY, algorithm=ALGORITHM)
@@ -41,13 +44,13 @@ decoded = jwt.decode(encoded, SECRET_KEY, algorithms=[ALGORITHM])
 
 ## 密码哈希
 
-**永远不要**明文存储密码。使用 `passlib` 加 bcrypt：
+密码只保存哈希，不存明文。FastAPI 教程用 `pwdlib` 配合 Argon2：
 
 ```python
-from passlib.context import CryptContext
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-hashed = pwd_context.hash("plain-password")
-pwd_context.verify("plain-password", hashed)
+from pwdlib import PasswordHash
+password_hash = PasswordHash.recommended()
+hashed = password_hash.hash("example-password")
+password_hash.verify("example-password", hashed)
 ```
 
 ## 过期时间

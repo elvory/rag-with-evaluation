@@ -152,7 +152,18 @@ def _validate_corpus(rows: list[dict], docs: dict[str, bytes]) -> None:
                     raise ValueError(f"{unit_id} 的引文在 {source} 中不存在或为空 {quote!r}")
 
 
-def _run_metadata(settings, chroma_dir: Path, docs: dict[str, bytes]) -> dict:
+def _read_corpus(docs_dir: Path) -> dict[str, bytes]:
+    return {path.name: path.read_bytes() for path in sorted(docs_dir.glob("*.md"))}
+
+
+def capture_run_metadata(eval_file: Path) -> dict:
+    """Capture the inputs and implementation used to compare separate runs."""
+    from src.config import settings
+
+    return _run_metadata(settings, eval_file, _read_corpus(settings.docs_dir))
+
+
+def _run_metadata(settings, eval_file: Path, docs: dict[str, bytes]) -> dict:
     root = settings.project_root
     sources = sorted([*root.glob("src/**/*.py"), *root.glob("scripts/*.py"), *root.glob("requirements*.txt")])
     source_hashes = {path.relative_to(root).as_posix(): _sha256(path.read_bytes()) for path in sources}
@@ -166,7 +177,7 @@ def _run_metadata(settings, chroma_dir: Path, docs: dict[str, bytes]) -> dict:
             "source_files": source_hashes,
         },
         "inputs": {
-            "dataset": {"name": settings.eval_file.name, "sha256": _sha256(settings.eval_file.read_bytes())},
+            "dataset": {"name": eval_file.name, "sha256": _sha256(eval_file.read_bytes())},
             "corpus": corpus_hashes,
             "corpus_sha256": _sha256(json.dumps(corpus_hashes, sort_keys=True).encode("utf-8")),
         },
@@ -178,7 +189,11 @@ def _run_metadata(settings, chroma_dir: Path, docs: dict[str, bytes]) -> dict:
                 "torch", "numpy", "openai", "pydantic-settings",
             )},
         },
-        "index_dir": str(chroma_dir),
+        "embedding_configuration": {
+            "model_id": settings.embed_model, "revision": settings.embed_revision,
+            "device": settings.embed_device, "local_files_only": settings.embed_local_files_only,
+            "distance": "cosine", "query_instruction": "none", "normalized": True,
+        },
         "metric_definitions": {
             "doc_rank": "Use top-k raw chunks for rank and unique document IDs for set-based metrics.",
             "doc_precision": "Relevant unique retrieved documents divided by unique retrieved documents.",
@@ -212,6 +227,8 @@ def _score_question(item: dict, chunks: list | None) -> dict:
         "candidate_answer": None,
         "category": item.get("category", ""),
         "difficulty": item.get("difficulty", ""),
+        "question_type": item.get("question_type"),
+        "review_status": item.get("review_status"),
         "relevant_docs": relevant_docs,
         "relevant_evidence": relevant_evidence,
         "evidence_status": item.get("evidence_status", "unlabeled"),
@@ -278,6 +295,8 @@ def run_experiment(
     use_judge: bool = False,
     *,
     mode: Literal["retrieval", "generation"] = "retrieval",
+    eval_file: Path | None = None,
+    reports_dir: Path | None = None,
 ) -> ExperimentReport:
     from src.config import settings
     from src.ingest import get_model_metadata, ingest
@@ -288,13 +307,16 @@ def run_experiment(
 
     started_at = datetime.now(timezone.utc)
     start = time.perf_counter()
-    golden = load_golden(settings.eval_file)
+    eval_file = eval_file if eval_file is not None else settings.eval_file
+    reports_dir = reports_dir if reports_dir is not None else settings.reports_dir
+    golden = load_golden(eval_file)
     run_id = f"{started_at:%Y%m%dT%H%M%SZ}-{uuid4().hex[:12]}"
-    run_dir = settings.reports_dir / run_id
+    run_dir = reports_dir / run_id
     chroma_dir = settings.eval_indexes_dir / run_id
-    docs = {path.name: path.read_bytes() for path in sorted(settings.docs_dir.glob("*.md"))}
+    docs = _read_corpus(settings.docs_dir)
     _validate_corpus(golden, docs)
-    metadata = _run_metadata(settings, chroma_dir, docs)
+    metadata = _run_metadata(settings, eval_file, docs)
+    metadata["index_dir"] = str(chroma_dir)
     run_dir.mkdir(parents=True, exist_ok=False)
     chroma_dir.mkdir(parents=True, exist_ok=False)
 
@@ -303,7 +325,7 @@ def run_experiment(
         metadata["embedding"] = get_model_metadata()
     except Exception as exc:
         path = run_dir / "error.json"
-        _write_json(path, {
+        write_report_json(path, {
             "schema_version": 1, "run_id": run_id, "config": asdict(cfg), "mode": mode,
             "timestamp": started_at.isoformat(timespec="seconds"),
             "stage": "ingest", "error_type": type(exc).__name__, "metadata": metadata,
@@ -377,17 +399,18 @@ def run_experiment(
     )
 
 
-def save_report(report: ExperimentReport) -> Path:
+def save_report(report: ExperimentReport, *, reports_dir: Path | None = None) -> Path:
     from src.config import settings
 
-    path = settings.reports_dir / report.run_id / "report.json"
-    _write_json(path, asdict(report))
+    reports_dir = reports_dir if reports_dir is not None else settings.reports_dir
+    path = reports_dir / report.run_id / "report.json"
+    write_report_json(path, asdict(report))
     with (path.parent / "summary.md").open("x", encoding="utf-8") as file:
         file.write(_summary_markdown(report))
     return path
 
 
-def _write_json(path: Path, data: dict) -> None:
+def write_report_json(path: Path, data: dict) -> None:
     payload = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)
     with path.open("x", encoding="utf-8") as file:
         file.write(payload + "\n")

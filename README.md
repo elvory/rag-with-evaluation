@@ -34,7 +34,7 @@ python scripts/3_eval.py --mode retrieval
 
 可用 `--chunk-size`、`--overlap`、`--top-k` 和 `--name` 调整评估。对比时保留原始报告并使用同一语料、题集、Embedding 和 K。若只比较切片大小，在同样的 overlap 下改一个变量。直接报告实测结果及样本范围。
 
-## 第一期基线实测
+## 第一期历史基线
 
 在 `300/50/4` 配置下，8 篇语料生成 33 个片段。24 道可答题参与检索汇总，另有 1 道语料外题。
 
@@ -43,11 +43,31 @@ python scripts/3_eval.py --mode retrieval
 | 文档 | 0.958 | 0.938 | 0.958 |
 | 证据 | 0.854 | 0.753 | 0.875 |
 
-同一配置的两次运行得到相同的逐题片段排序、相似分数和汇总指标。证据级指标仍基于待复核标注。两次均只运行检索。逐题证据和完整分母见[基线报告](outputs/PHASE1_BASELINE_REPORT.md)。
+这组指标来自一期语料和标注，后续重建复核得到相同的汇总指标。第二期更新了语料与金标，切片配置之间的差值使用第二期重新运行的 300 字符基线计算。[一期基线重建记录](outputs/PHASE1_BASELINE_REPORT.md)
+
+## 第二期开发集切片实验
+
+在仓库根目录运行开发集对比。脚本依次建立 200、300、400 三组独立索引，固定 overlap 为 50、K 为 4，并固定语料、题集、指标实现和 BGE 模型。300 字符组作为同批基线。
+
+```powershell
+python scripts/4_chunk_experiments.py --split development
+```
+
+产物写入 `outputs/phase2/chunk-size/<suite_id>/`。各组 `report.json` 保留原始 Top 4，`comparison.json` 记录相对 300 字符的逐题差值，`retrieval_diagnostics.json` 补充指定失败案例在各索引中的全量排名。按重新取得的全量排序定位证据时，先检查其 Top 4 前缀是否与主评估一致。
+
+上下文字符数和 token 数都使用按原始排名拼接的检索片段。token 数由固定的 BGE tokenizer 统计，不含特殊 token、问题或 Prompt 模板。候选依次按开发集证据 Recall@4 降序、证据 MRR@4 降序、平均上下文 token 数升序选择。
+
+| Chunk size | 片段数 | 证据 Recall@4 | 证据 MRR@4 | 证据 Hit Rate@4 | 平均上下文 BGE tokens |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 200 | 54 | 0.7604 | 0.7326 | 0.8333 | 423.08 |
+| 300 | 34 | 0.9201 | 0.7708 | 1.0000 | 604.00 |
+| 400 | 28 | 0.8854 | 0.7535 | 0.9167 | 725.44 |
+
+本次三组的文档 Recall@4 均为 1.0000，证据覆盖仍有差异。按预定规则，300 字符是当前开发集候选。证据分数基于 24 道可答题及待人工确认的标注。留出集仍待审核与冻结。[第二期实验报告](outputs/PHASE2_EXPERIMENT_REPORT.md)
 
 ## 金标与指标
 
-[`data/eval/golden_qa.jsonl`](data/eval/golden_qa.jsonl) 包含 25 道 FastAPI 文档题，其中 24 道可答题和 1 道语料外题。可答题共标有 39 个必要证据单元。语料与参考答案同步修正了 q13 的阻塞 I/O 表述和 q15 的中间件执行顺序。[FastAPI 异步文档](https://fastapi.tiangolo.com/async/) · [FastAPI 中间件文档](https://fastapi.tiangolo.com/tutorial/middleware/#multiple-middleware-execution-order)
+[`data/eval/golden_qa.jsonl`](data/eval/golden_qa.jsonl) 是第二期开发集，保留 q01–q25，其中 24 道可答题和 1 道语料外题。可答题共标有 41 个必要证据单元。实验前结合官方资料更新语料、答案和证据，变更及人工确认状态见[证据复核记录](data/eval/evidence_review.json)。
 
 - `relevant_docs` 使用 Markdown 文件名。
 - `relevant_evidence` 中的每个单元包含稳定的 `id` 和至少一条 `alternatives`。每条备选证据含 `doc_id` 和原文 `quote`。经空白归一化后，指定文档的任一返回片段完整包含一段备选引文，即记该证据单元命中。重复片段不会重复计入已覆盖单元。跨片段的引文不拼接匹配。
@@ -62,6 +82,12 @@ python scripts/3_eval.py --mode retrieval
 两层指标都从同一份 Top K 片段出发，未命中计 0。同源片段仍占各自的排名位置。报告还给出文档 Precision，其分母为返回片段对应的唯一文件数。汇总在有相应标注且检索成功的可答题上按题取均值。各阶段错误单独计数，排除在受影响指标的分母之外。运行中出现逐题错误时，CLI 写出报告后以非零退出。
 
 文档命中表示找到了相应来源。证据命中进一步检查当前上下文是否包含标注引文，依赖引文长度与切片边界，也可能漏掉给出同等信息的未标注片段。
+
+## 留出集状态
+
+[`data/eval/holdout_draft.jsonl`](data/eval/holdout_draft.jsonl) 是单独的 10 题草稿，含 8 道可答题和 2 道同域但语料未覆盖的问题。每题均待人工审核，当前尚未冻结或运行。开发集实验只读取开发集。
+
+正式留出评估需要 `data/eval/holdout_frozen.jsonl` 和 `data/eval/holdout_frozen.lock.json`。入口核验逐题人工批准状态、题集与语料哈希、指标实现、Embedding 模型与版本，以及在开发集上预选的一组切片配置。完成这些条件后，`python scripts/3_eval.py --split holdout` 才能按锁定配置执行纯检索。
 
 ## 可选生成与评审
 
@@ -95,7 +121,7 @@ python -m streamlit run app.py
 | `data/docs/`、`data/eval/` | 8 篇 Markdown 语料与评估题集 |
 | `src/ingest.py`、`src/retriever.py` | 文档读取、切片、Embedding、索引和检索 |
 | `src/rag.py`、`src/llm.py` | Prompt 构建与可选生成 |
-| `src/eval/`、`scripts/3_eval.py` | 指标、运行编排、报告与可选评审 |
+| `src/eval/`、`scripts/3_eval.py`、`scripts/4_chunk_experiments.py` | 指标、单次评估、开发集切片实验与可选评审 |
 | `app.py`、`scripts/1_ingest.py`、`scripts/2_query.py` | Streamlit 演示、演示入库与终端问答 |
 | `tests/` | 评估相关测试 |
 

@@ -49,6 +49,12 @@ async def read_items(commons: CommonQueryParams = Depends()):
     ...
 ```
 
+FastAPI 按路径操作函数的参数解析规则处理类的构造参数，并把构造出的实例作为依赖结果。
+
 ## 子依赖
 
 依赖可以依赖其它依赖，FastAPI 会自动按顺序解析整个依赖图，并对同一请求中的相同依赖做缓存（默认开启）。
+
+## 应用级依赖
+
+应用级鉴权可以通过 `FastAPI(dependencies=[Depends(verify_token)])` 配置，对该应用的路径操作生效。

@@ -1,6 +1,6 @@
 # 部署
 
-FastAPI 应用本身是一个 ASGI 应用，需要一个 ASGI 服务器来运行。生产环境最常用的是 **Uvicorn**（基于 uvloop + httptools）。
+FastAPI 应用需要 ASGI 服务器来运行，Uvicorn 是其中一种选择。
 
 ## 直接运行 Uvicorn
 
@@ -10,7 +10,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 
 - `main` 是文件名 `main.py`。
 - `app` 是文件中创建的 FastAPI 实例。
-- 开发环境可以加 `--reload`，文件改动时自动重启；**生产环境一定不要加** `--reload`，性能极差且不稳定。
+- `--reload` 用于开发时的文件变更重启，与 `--workers` 互斥。
 
 ## 多 worker
 
@@ -20,17 +20,13 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4
 ```
 
-或者用 Gunicorn 启动 Uvicorn worker（推荐生产）：
+Uvicorn 也支持用 Gunicorn 管理 worker。旧的 `uvicorn.workers` 模块已弃用，使用 Gunicorn 时可选独立的 `uvicorn-worker` 包。
 
-```bash
-gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker
-```
-
-worker 数量经验值：`(2 × CPU 核数) + 1`，但要根据负载实测。
+Gunicorn 文档给出的 worker 数量起点是 `(2 × CPU 核数) + 1`，实际数量根据应用负载压测调整。
 
 ## Docker 部署
 
-官方提供了基础镜像 `tiangolo/uvicorn-gunicorn-fastapi`，但更推荐自己写 Dockerfile，掌控更精细：
+旧的 `tiangolo/uvicorn-gunicorn-fastapi` 基础镜像已弃用。可以从 Python 官方镜像编写 Dockerfile：
 
 ```dockerfile
 FROM python:3.11-slim
@@ -43,11 +39,11 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ## HTTPS 与反向代理
 
-不要让 Uvicorn 直接面向公网。前面应该放 Nginx / Traefik / Caddy 做：
+生产环境常在 Uvicorn 前配置 Nginx、Traefik 或 Caddy 等反向代理。代理负责接收外部连接并把应用请求转发给 Uvicorn，也可按需要承担以下工作：
 
 - HTTPS 终止（TLS 证书放在反代上）。
 - 静态文件托管。
-- 限速、防火墙。
+- 入口限速。
 
 ## 健康检查
 

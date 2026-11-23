@@ -12,11 +12,11 @@ async def read_item(item_id: int):
     return {"item_id": item_id}
 ```
 
-路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。
+路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。
 
 ## 类型转换与校验
 
-通过类型注解，FastAPI 会在运行时自动校验数据。如果传入的 `item_id` 不是 `int`，例如 `/items/foo`，客户端会收到 HTTP 422 错误，并返回详细的 JSON 错误信息：
+FastAPI 按类型注解校验路径参数。默认情况下，路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。例如 `/items/foo` 无法将 `item_id` 转换为 `int`：
 
 ```json
 {

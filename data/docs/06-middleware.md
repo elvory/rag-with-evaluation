@@ -14,9 +14,9 @@ app = FastAPI()
 
 @app.middleware("http")
 async def add_process_time_header(request: Request, call_next):
-    start_time = time.time()
+    start_time = time.perf_counter()
     response = await call_next(request)
-    process_time = time.time() - start_time
+    process_time = time.perf_counter() - start_time
     response.headers["X-Process-Time"] = str(process_time)
     return response
 ```
@@ -31,7 +31,7 @@ async def add_process_time_header(request: Request, call_next):
 - 记录请求耗时、写入日志。
 - 处理 CORS（跨域资源共享），但更推荐使用 `CORSMiddleware`。
 - 添加全局响应头。
-- 统一鉴权前置校验（更推荐使用依赖注入）。
+- 对 HTTP 请求做通用前置处理。路由层的鉴权依赖可以按应用或路由配置。
 
 ## CORS 中间件
 
@@ -42,8 +42,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=["https://example.com"],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 ```
 

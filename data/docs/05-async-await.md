@@ -15,7 +15,7 @@ async def read_items():
 
 ## 什么时候用普通 `def`
 
-如果你使用的库只支持同步阻塞调用（例如大多数 ORM、`requests`），就写普通 `def`：
+如果路由要调用只提供同步阻塞接口的库（例如 `requests`），可以写成普通 `def`：
 
 ```python
 @app.get("/items/")
@@ -29,7 +29,7 @@ FastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，�
 ## 不要混淆
 
 - 在 `async def` 路径操作中直接调用阻塞函数（比如 `time.sleep`、同步 `requests.get`）会阻塞当前 worker 的事件循环，影响其他请求。
-- 阻塞 CPU 密集计算应该放在线程池或进程池，不应直接出现在路径操作函数中。
+- 避免在 `async def` 路由的事件循环里直接执行耗时的 CPU 计算。在有 GIL 的 CPython 中，纯 Python CPU 密集工作可交给进程池或独立进程。线程池适合阻塞 I/O，也可用于会释放 GIL 的扩展函数。
 
 ## 简单规则
 
