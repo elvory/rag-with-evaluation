@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from src.eval.metrics import evaluate_evidence
 
 
@@ -65,10 +67,11 @@ def test_out_of_scope_evidence_metrics_are_undefined():
     }
 
 
-def test_golden_evidence_points_to_exact_corpus_quotes():
+@pytest.mark.parametrize("filename", ["golden_qa.jsonl", "holdout_draft.jsonl"])
+def test_current_evidence_points_to_exact_corpus_quotes(filename):
     data_dir = Path(__file__).resolve().parents[1] / "data"
     docs = {path.name: path.read_text(encoding="utf-8") for path in (data_dir / "docs").glob("*.md")}
-    lines = (data_dir / "eval" / "golden_qa.jsonl").read_text(encoding="utf-8").splitlines()
+    lines = (data_dir / "eval" / filename).read_text(encoding="utf-8").splitlines()
     evidence_ids = set()
     for line in lines:
         row = json.loads(line)
@@ -79,6 +82,7 @@ def test_golden_evidence_points_to_exact_corpus_quotes():
             evidence_ids.add(unit["id"])
             assert unit["alternatives"], unit["id"]
             for alternative in unit["alternatives"]:
+                assert alternative["doc_id"] in row["relevant_docs"], unit["id"]
                 assert alternative["doc_id"] in docs, unit["id"]
                 assert alternative["quote"].strip(), unit["id"]
                 assert alternative["quote"] in docs[alternative["doc_id"]], unit["id"]

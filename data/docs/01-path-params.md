@@ -32,7 +32,7 @@ FastAPI 按类型注解校验路径参数。默认情况下，路径参数无法
 
 ## 顺序很重要
 
-创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id="me"` 上。
+如果 `/users/me` 和 `/users/{user_id}` 都处理 `GET`，且参数路由能匹配 `me`，应先声明 `/users/me`。否则，先声明的 `/users/{user_id}` 会匹配到 `user_id="me"`。
 
 ## 预定义值（Enum）
 

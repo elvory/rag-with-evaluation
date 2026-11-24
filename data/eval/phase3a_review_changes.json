@@ -1,0 +1,1219 @@
+{
+  "schema_version": 1,
+  "base_commit": "851124ec5ef3f5c7c68917bb5676fa11b064d151",
+  "digest_format": "SHA-256 over UTF-8 LF-normalized bytes",
+  "human_approved_question_ids": [
+    "q01",
+    "q02"
+  ],
+  "human_scope_decision_ids": [
+    "q05",
+    "q08",
+    "h04",
+    "h07"
+  ],
+  "review_note": "q01、q02 按此前逐题决定记录。q05、q08、h04、h07 记录方案层面的人工裁决。批量修订授权和 AI 技术交叉核对不等同于逐项人工确认；其余适用证据仍保留 pending_review。全部留出题仍为待复核草稿。",
+  "datasets": {
+    "development": {
+      "path": "data/eval/golden_qa.jsonl",
+      "before_sha256": "4526811b750523932c0b9850375a71f4262ad216926fc26d537e5810a65df962",
+      "after_sha256": "f1ea7dd28519798829a34136e84d3b49af0342af7b7540bcf27106159faf2e86"
+    },
+    "holdout_draft": {
+      "path": "data/eval/holdout_draft.jsonl",
+      "before_sha256": "0b3f842218bc374a147faae8098e6508becb1e857b7bdb74cf1f52e1bf43e588",
+      "after_sha256": "8c1f94821d5cbcad1c55719e545aa8382a89df388f091aebf3764fc761fda135"
+    }
+  },
+  "changes": {
+    "development": [
+      {
+        "id": "q01",
+        "review_basis": "human_approved",
+        "reason": "按人工方案 A 保留两条原始替代引文。核心答案限定路径参数声明与同名绑定，类型转换及校验放入补充说明。",
+        "before": {
+          "id": "q01",
+          "question": "FastAPI 中如何声明一个路径参数？",
+          "reference_answer": "在路径中用大括号包裹参数名，例如 /items/{item_id}，并在函数签名中以同名参数接收，配合类型注解 FastAPI 会自动做类型转换和校验。",
+          "relevant_docs": [
+            "01-path-params.md"
+          ],
+          "category": "factoid",
+          "difficulty": "easy",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q01.e1",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数："
+                },
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q01",
+          "question": "FastAPI 中如何声明一个路径参数？",
+          "reference_answer": "在路由路径中用大括号声明参数名，例如 `/items/{item_id}`，并在路径操作函数的签名中声明同名参数。",
+          "relevant_docs": [
+            "01-path-params.md"
+          ],
+          "category": "factoid",
+          "difficulty": "easy",
+          "evidence_status": "human_approved",
+          "relevant_evidence": [
+            {
+              "id": "q01.e1",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数："
+                },
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):"
+                }
+              ]
+            }
+          ],
+          "supplementary_answer": "配合类型注解，FastAPI 会自动转换和校验路径参数。"
+        }
+      },
+      {
+        "id": "q02",
+        "review_basis": "human_approved",
+        "reason": "按人工方案 A 将同一句紧邻的“默认情况下”纳入原始引文，限定 HTTP 422 及 JSON 错误格式的适用范围。",
+        "before": {
+          "id": "q02",
+          "question": "如果路径参数类型不匹配会怎么样？",
+          "reference_answer": "默认情况下，路径参数无法转换为声明的类型时，FastAPI 会返回 HTTP 422。在响应 JSON 的 detail 中能看到错误位置和类型。",
+          "relevant_docs": [
+            "01-path-params.md"
+          ],
+          "category": "factoid",
+          "difficulty": "easy",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q02.e1",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q02",
+          "question": "如果路径参数类型不匹配会怎么样？",
+          "reference_answer": "默认情况下，路径参数无法转换为声明的类型时，FastAPI 会返回 HTTP 422。在响应 JSON 的 detail 中能看到错误位置和类型。",
+          "relevant_docs": [
+            "01-path-params.md"
+          ],
+          "category": "factoid",
+          "difficulty": "easy",
+          "evidence_status": "human_approved",
+          "relevant_evidence": [
+            {
+              "id": "q02.e1",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "默认情况下，路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "q03",
+        "review_basis": "ai_technical_review",
+        "reason": "按暂采方案 A 明确 GET 请求和参数路由能匹配 me 的前提，同时修订语料以给出可直接定位的完整证据。",
+        "before": {
+          "id": "q03",
+          "question": "/users/me 和 /users/{user_id} 的顺序有讲究吗？",
+          "reference_answer": "有。固定路径必须放在带参数路径之前，否则 /users/me 会被匹配到 user_id=\"me\" 的动态路由上。",
+          "relevant_docs": [
+            "01-path-params.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q03.e1",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q03",
+          "question": "/users/me 和 /users/{user_id} 的顺序有讲究吗？",
+          "reference_answer": "有。以两条路由都处理 `GET`，且参数路由能匹配 `me` 为例，应先声明 `/users/me`。否则，先声明的 `/users/{user_id}` 会匹配到 `user_id=\"me\"`。",
+          "relevant_docs": [
+            "01-path-params.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q03.e1",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "如果 `/users/me` 和 `/users/{user_id}` 都处理 `GET`，且参数路由能匹配 `me`，应先声明 `/users/me`。否则，先声明的 `/users/{user_id}` 会匹配到 `user_id=\"me\"`。"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "q04",
+        "review_basis": "ai_technical_review",
+        "reason": "q04.e1 扩为完整的字符串枚举定义与三项成员，使枚举类型和预定义值均有依据。仍保留分别支持使用及非法值拒绝的证据单元。",
+        "before": {
+          "id": "q04",
+          "question": "如何限制路径参数只能取某几个固定值？",
+          "reference_answer": "使用继承自 str 的 Enum 类作为类型注解，FastAPI 会拒绝枚举外的值。",
+          "relevant_docs": [
+            "01-path-params.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q04.e1",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "class ModelName(str, Enum):"
+                }
+              ]
+            },
+            {
+              "id": "q04.e2",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "@app.get(\"/models/{model_name}\")\nasync def get_model(model_name: ModelName):"
+                }
+              ]
+            },
+            {
+              "id": "q04.e3",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "不在枚举中的值会被拒绝。"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q04",
+          "question": "如何限制路径参数只能取某几个固定值？",
+          "reference_answer": "使用继承自 str 的 Enum 类作为类型注解，FastAPI 会拒绝枚举外的值。",
+          "relevant_docs": [
+            "01-path-params.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q04.e1",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "class ModelName(str, Enum):\n    alexnet = \"alexnet\"\n    resnet = \"resnet\"\n    lenet = \"lenet\""
+                }
+              ]
+            },
+            {
+              "id": "q04.e2",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "@app.get(\"/models/{model_name}\")\nasync def get_model(model_name: ModelName):"
+                }
+              ]
+            },
+            {
+              "id": "q04.e3",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "不在枚举中的值会被拒绝。"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "q05",
+        "review_basis": "human_scope_decision",
+        "reason": "普通标量参数默认从查询读取作为补充说明，不新增必评单元。q05.e3 收窄为显式参数标记及 Body 嵌入规则相关正文，移除重复示例。",
+        "before": {
+          "id": "q05",
+          "question": "查询参数和路径参数有什么区别？",
+          "reference_answer": "路径参数是 URL 路径模板中的必需部分。查询参数来自问号后的键值对，可设默认值或设为可选。未显式指定参数来源时，不在路径里的普通标量参数通常是查询参数。",
+          "relevant_docs": [
+            "01-path-params.md",
+            "02-query-params.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "medium",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q05.e1",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数："
+                },
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):"
+                }
+              ]
+            },
+            {
+              "id": "q05.e2",
+              "alternatives": [
+                {
+                  "doc_id": "02-query-params.md",
+                  "quote": "查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如："
+                }
+              ]
+            },
+            {
+              "id": "q05.e3",
+              "alternatives": [
+                {
+                  "doc_id": "02-query-params.md",
+                  "quote": "由于查询参数不是路径中的固定部分，它们可以是可选的，也可以有默认值。上面例子中 `skip` 默认 0、`limit` 默认 10。"
+                }
+              ]
+            },
+            {
+              "id": "q05.e4",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "路径参数必须出现在 URL 路径中，缺失时该路由不匹配。"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q05",
+          "question": "查询参数和路径参数有什么区别？",
+          "reference_answer": "路径参数是 URL 路径模板中的必需部分。查询参数来自问号后的键值对，可设默认值或设为可选。",
+          "relevant_docs": [
+            "01-path-params.md",
+            "02-query-params.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "medium",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q05.e1",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数："
+                },
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):"
+                }
+              ]
+            },
+            {
+              "id": "q05.e2",
+              "alternatives": [
+                {
+                  "doc_id": "02-query-params.md",
+                  "quote": "查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如："
+                }
+              ]
+            },
+            {
+              "id": "q05.e3",
+              "alternatives": [
+                {
+                  "doc_id": "02-query-params.md",
+                  "quote": "由于查询参数不是路径中的固定部分，它们可以是可选的，也可以有默认值。"
+                }
+              ]
+            },
+            {
+              "id": "q05.e4",
+              "alternatives": [
+                {
+                  "doc_id": "01-path-params.md",
+                  "quote": "路径参数必须出现在 URL 路径中，缺失时该路由不匹配。"
+                }
+              ]
+            }
+          ],
+          "supplementary_answer": "未显式指定参数来源时，不在路径里的普通标量参数通常是查询参数。"
+        }
+      },
+      {
+        "id": "q08",
+        "review_basis": "human_scope_decision",
+        "reason": "保留两个必评证据单元。q08.e2 仅覆盖读取 JSON、转换类型和校验，JSON Schema 及自动文档移至补充说明。",
+        "before": {
+          "id": "q08",
+          "question": "Pydantic 模型在 FastAPI 中有什么作用？",
+          "reference_answer": "用于声明请求体的结构和类型，FastAPI 会基于它自动完成 JSON 解析、类型转换、数据校验、错误响应生成、以及 OpenAPI/JSON Schema 文档。",
+          "relevant_docs": [
+            "03-request-body.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "medium",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q08.e1",
+              "alternatives": [
+                {
+                  "doc_id": "03-request-body.md",
+                  "quote": "当客户端（例如浏览器）需要将数据发送给 API 时，会将数据放在\"请求体\"中。使用 Pydantic 模型声明请求体："
+                }
+              ]
+            },
+            {
+              "id": "q08.e2",
+              "alternatives": [
+                {
+                  "doc_id": "03-request-body.md",
+                  "quote": "1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。\n4. 在函数中以 `item` 参数提供 Pydantic 模型实例。\n5. 生成 JSON Schema 定义，用于自动文档（Swagger UI、ReDoc）。"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q08",
+          "question": "Pydantic 模型在 FastAPI 中有什么作用？",
+          "reference_answer": "Pydantic 模型用于声明请求体的结构和类型。FastAPI 读取 JSON，按需转换类型并校验数据，数据不合法时会返回错误详情。",
+          "relevant_docs": [
+            "03-request-body.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "medium",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q08.e1",
+              "alternatives": [
+                {
+                  "doc_id": "03-request-body.md",
+                  "quote": "当客户端（例如浏览器）需要将数据发送给 API 时，会将数据放在\"请求体\"中。使用 Pydantic 模型声明请求体："
+                }
+              ]
+            },
+            {
+              "id": "q08.e2",
+              "alternatives": [
+                {
+                  "doc_id": "03-request-body.md",
+                  "quote": "1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。"
+                }
+              ]
+            }
+          ],
+          "supplementary_answer": "FastAPI 会为模型生成 JSON Schema 定义，供 Swagger UI、ReDoc 等自动文档使用。"
+        }
+      },
+      {
+        "id": "q10",
+        "review_basis": "ai_technical_review",
+        "reason": "标准答案改用 Depends(common_parameters) 的具体用法，说明依赖的执行方式及结果注入，与修正后的语料一致。",
+        "before": {
+          "id": "q10",
+          "question": "依赖注入用什么装饰器或函数实现？",
+          "reference_answer": "通过 fastapi.Depends，把依赖函数作为参数传给路径操作函数的参数默认值，例如 commons: dict = Depends(common_parameters)。",
+          "relevant_docs": [
+            "04-dependencies.md"
+          ],
+          "category": "factoid",
+          "difficulty": "easy",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q10.e1",
+              "alternatives": [
+                {
+                  "doc_id": "04-dependencies.md",
+                  "quote": "commons: dict = Depends(common_parameters)"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q10",
+          "question": "依赖注入用什么装饰器或函数实现？",
+          "reference_answer": "使用 `fastapi.Depends`。将可调用的依赖传给 `Depends`，再用它声明路径操作函数的参数，例如 `commons: dict = Depends(common_parameters)`。",
+          "relevant_docs": [
+            "04-dependencies.md"
+          ],
+          "category": "factoid",
+          "difficulty": "easy",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q10.e1",
+              "alternatives": [
+                {
+                  "doc_id": "04-dependencies.md",
+                  "quote": "commons: dict = Depends(common_parameters)"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "q13",
+        "review_basis": "ai_technical_review",
+        "reason": "核心答案保留适用于支持 await 的操作这一结论。与普通 def 比较的阻塞 I/O 说明列为补充，避免和 q14 的独立结论混入。",
+        "before": {
+          "id": "q13",
+          "question": "什么时候应该用 async def 而不是 def？",
+          "reference_answer": "路径操作需要等待支持 await 的异步库时用 async def。使用只有同步阻塞接口的库时，可用普通 def，FastAPI 会在线程池运行这种路径操作。同一应用可以混用两种路由写法。避免直接在 async def 中执行阻塞调用。",
+          "relevant_docs": [
+            "05-async-await.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "hard",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q13.e1",
+              "alternatives": [
+                {
+                  "doc_id": "05-async-await.md",
+                  "quote": "如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`："
+                }
+              ]
+            },
+            {
+              "id": "q13.e2",
+              "alternatives": [
+                {
+                  "doc_id": "05-async-await.md",
+                  "quote": "如果路由要调用只提供同步阻塞接口的库（例如 `requests`），可以写成普通 `def`："
+                }
+              ]
+            },
+            {
+              "id": "q13.e3",
+              "alternatives": [
+                {
+                  "doc_id": "05-async-await.md",
+                  "quote": "FastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，避免阻塞事件循环。"
+                }
+              ]
+            },
+            {
+              "id": "q13.e4",
+              "alternatives": [
+                {
+                  "doc_id": "05-async-await.md",
+                  "quote": "FastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q13",
+          "question": "什么时候应该用 async def 而不是 def？",
+          "reference_answer": "路径操作需要等待支持 await 的异步库时用 async def。使用只有同步阻塞接口的库时，可用普通 def，FastAPI 会在线程池运行这种路径操作。同一应用可以混用两种路由写法。",
+          "relevant_docs": [
+            "05-async-await.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "hard",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q13.e1",
+              "alternatives": [
+                {
+                  "doc_id": "05-async-await.md",
+                  "quote": "如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`："
+                }
+              ]
+            },
+            {
+              "id": "q13.e2",
+              "alternatives": [
+                {
+                  "doc_id": "05-async-await.md",
+                  "quote": "如果路由要调用只提供同步阻塞接口的库（例如 `requests`），可以写成普通 `def`："
+                }
+              ]
+            },
+            {
+              "id": "q13.e3",
+              "alternatives": [
+                {
+                  "doc_id": "05-async-await.md",
+                  "quote": "FastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，避免阻塞事件循环。"
+                }
+              ]
+            },
+            {
+              "id": "q13.e4",
+              "alternatives": [
+                {
+                  "doc_id": "05-async-await.md",
+                  "quote": "FastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。"
+                }
+              ]
+            }
+          ],
+          "supplementary_answer": "避免直接在 async def 中执行阻塞调用。"
+        }
+      },
+      {
+        "id": "q16",
+        "review_basis": "ai_technical_review",
+        "reason": "将 q16.e2 末行的 return response 一并锚定，覆盖标准答案要求的响应返回结论。",
+        "before": {
+          "id": "q16",
+          "question": "如何用 FastAPI 中间件给响应添加 X-Process-Time 头？",
+          "reference_answer": "注册 @app.middleware(\"http\")，用 time.perf_counter() 在 await call_next(request) 前后计时，将耗时写入 response.headers[\"X-Process-Time\"] 后返回响应。",
+          "relevant_docs": [
+            "06-middleware.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q16.e1",
+              "alternatives": [
+                {
+                  "doc_id": "06-middleware.md",
+                  "quote": "使用 `@app.middleware(\"http\")` 装饰器创建中间件："
+                },
+                {
+                  "doc_id": "06-middleware.md",
+                  "quote": "@app.middleware(\"http\")"
+                }
+              ]
+            },
+            {
+              "id": "q16.e2",
+              "alternatives": [
+                {
+                  "doc_id": "06-middleware.md",
+                  "quote": "start_time = time.perf_counter()\n    response = await call_next(request)\n    process_time = time.perf_counter() - start_time\n    response.headers[\"X-Process-Time\"] = str(process_time)"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q16",
+          "question": "如何用 FastAPI 中间件给响应添加 X-Process-Time 头？",
+          "reference_answer": "注册 @app.middleware(\"http\")，用 time.perf_counter() 在 await call_next(request) 前后计时，将耗时写入 response.headers[\"X-Process-Time\"] 后返回响应。",
+          "relevant_docs": [
+            "06-middleware.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q16.e1",
+              "alternatives": [
+                {
+                  "doc_id": "06-middleware.md",
+                  "quote": "使用 `@app.middleware(\"http\")` 装饰器创建中间件："
+                },
+                {
+                  "doc_id": "06-middleware.md",
+                  "quote": "@app.middleware(\"http\")"
+                }
+              ]
+            },
+            {
+              "id": "q16.e2",
+              "alternatives": [
+                {
+                  "doc_id": "06-middleware.md",
+                  "quote": "start_time = time.perf_counter()\n    response = await call_next(request)\n    process_time = time.perf_counter() - start_time\n    response.headers[\"X-Process-Time\"] = str(process_time)\n    return response"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "q19",
+        "review_basis": "ai_technical_review",
+        "reason": "保留应用导入路径和代理参数的核心结论，环境变量示例放入补充说明。",
+        "before": {
+          "id": "q19",
+          "question": "JWT 的 SECRET_KEY 应该放哪里？",
+          "reference_answer": "应从环境变量或部署环境的机密配置读取。示例读取 JWT_SECRET_KEY，避免把密钥写进源码。",
+          "relevant_docs": [
+            "07-security-oauth2.md"
+          ],
+          "category": "factoid",
+          "difficulty": "easy",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q19.e1",
+              "alternatives": [
+                {
+                  "doc_id": "07-security-oauth2.md",
+                  "quote": "签名密钥应从环境变量或部署环境的机密配置读取，不能硬编码"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q19",
+          "question": "JWT 的 SECRET_KEY 应该放哪里？",
+          "reference_answer": "应从环境变量或部署环境的机密配置读取，避免把密钥写进源码。",
+          "relevant_docs": [
+            "07-security-oauth2.md"
+          ],
+          "category": "factoid",
+          "difficulty": "easy",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q19.e1",
+              "alternatives": [
+                {
+                  "doc_id": "07-security-oauth2.md",
+                  "quote": "签名密钥应从环境变量或部署环境的机密配置读取，不能硬编码"
+                }
+              ]
+            }
+          ],
+          "supplementary_answer": "语料中的示例读取环境变量 `JWT_SECRET_KEY`。"
+        }
+      },
+      {
+        "id": "q25",
+        "review_basis": "ai_technical_review",
+        "reason": "q25.e2 收窄到耗时计算及日志记录。标准答案聚焦题目要求的操作，移除这两段证据未覆盖的逐请求旁述。",
+        "before": {
+          "id": "q25",
+          "question": "FastAPI 中，如何对一个应用的路径操作统一鉴权，HTTP 中间件更适合承担什么工作？",
+          "reference_answer": "可使用 FastAPI(dependencies=[Depends(verify_token)]) 注册应用级鉴权依赖，对该应用的路径操作生效。HTTP 中间件按请求执行，适合记录耗时、日志等跨路由处理。",
+          "relevant_docs": [
+            "04-dependencies.md",
+            "06-middleware.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "hard",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q25.e1",
+              "alternatives": [
+                {
+                  "doc_id": "04-dependencies.md",
+                  "quote": "应用级鉴权可以通过 `FastAPI(dependencies=[Depends(verify_token)])` 配置，对该应用的路径操作生效。"
+                }
+              ]
+            },
+            {
+              "id": "q25.e2",
+              "alternatives": [
+                {
+                  "doc_id": "06-middleware.md",
+                  "quote": "- 记录请求耗时、写入日志。\n- 处理 CORS（跨域资源共享），但更推荐使用 `CORSMiddleware`。"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "id": "q25",
+          "question": "FastAPI 中，如何对一个应用的路径操作统一鉴权，HTTP 中间件更适合承担什么工作？",
+          "reference_answer": "可使用 FastAPI(dependencies=[Depends(verify_token)]) 注册应用级鉴权依赖，对该应用的路径操作生效。HTTP 中间件适合记录耗时、日志等跨路由处理。",
+          "relevant_docs": [
+            "04-dependencies.md",
+            "06-middleware.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "hard",
+          "evidence_status": "pending_review",
+          "relevant_evidence": [
+            {
+              "id": "q25.e1",
+              "alternatives": [
+                {
+                  "doc_id": "04-dependencies.md",
+                  "quote": "应用级鉴权可以通过 `FastAPI(dependencies=[Depends(verify_token)])` 配置，对该应用的路径操作生效。"
+                }
+              ]
+            },
+            {
+              "id": "q25.e2",
+              "alternatives": [
+                {
+                  "doc_id": "06-middleware.md",
+                  "quote": "- 记录请求耗时、写入日志。"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "holdout_draft": [
+      {
+        "id": "h02",
+        "review_basis": "ai_technical_review",
+        "reason": "标准答案保留可由代码直接支持的声明，整体嵌入效果列为补充说明。",
+        "before": {
+          "id": "h02",
+          "question": "提交订单时，JSON 的 items 应是一个列表，每项都按已经写好的 Pydantic 模型 OrderItem 校验。订单模型里该怎样注解 items？",
+          "reference_answer": "写 `items: list[OrderItem]`。这表示列表中每一项都用 `OrderItem` 模型解析和校验。",
+          "relevant_docs": [
+            "03-request-body.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "relevant_evidence": [
+            {
+              "id": "h02.e1",
+              "alternatives": [
+                {
+                  "doc_id": "03-request-body.md",
+                  "quote": "images: list[Image] | None = None"
+                }
+              ]
+            }
+          ],
+          "evidence_status": "pending_review",
+          "review_status": "pending_review",
+          "question_type": "paraphrase",
+          "verification_sources": [
+            "https://fastapi.tiangolo.com/tutorial/body-nested-models/#attributes-with-lists-of-submodels"
+          ],
+          "review_note": "语料以 Image 列表举例。此题将同样的类型标注迁移到订单模型，题目未要求默认值。"
+        },
+        "after": {
+          "id": "h02",
+          "question": "提交订单时，JSON 的 items 应是一个列表，每项都按已经写好的 Pydantic 模型 OrderItem 校验。订单模型里该怎样注解 items？",
+          "reference_answer": "写 `items: list[OrderItem]`。",
+          "relevant_docs": [
+            "03-request-body.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "relevant_evidence": [
+            {
+              "id": "h02.e1",
+              "alternatives": [
+                {
+                  "doc_id": "03-request-body.md",
+                  "quote": "images: list[Image] | None = None"
+                }
+              ]
+            }
+          ],
+          "evidence_status": "pending_review",
+          "review_status": "pending_review",
+          "question_type": "paraphrase",
+          "verification_sources": [
+            "https://fastapi.tiangolo.com/tutorial/body-nested-models/#attributes-with-lists-of-submodels"
+          ],
+          "review_note": "语料以 Image 列表举例。此题将同样的类型标注迁移到订单模型，题目未要求默认值。",
+          "supplementary_answer": "这表示列表中每一项都用 `OrderItem` 模型解析和校验。"
+        }
+      },
+      {
+        "id": "h04",
+        "review_basis": "human_scope_decision",
+        "reason": "按人工裁决将问题改为具体类依赖写法的简写题，核心答案只要求省去 Depends 内重复的类名。原示例直接支持改写后的答案。",
+        "before": {
+          "id": "h04",
+          "question": "看到参数 `cfg: CommonQueryParams = Depends()`，同事以为 `Depends()` 里漏填了依赖。FastAPI 在这个写法里从哪里得知该实例化哪个类？",
+          "reference_answer": "FastAPI 在这个简写中从 `cfg` 的类型注解 `CommonQueryParams` 获取依赖类，并实例化它。这个用法等价于在 `Depends` 中显式传入该类。",
+          "relevant_docs": [
+            "04-dependencies.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "relevant_evidence": [
+            {
+              "id": "h04.e1",
+              "alternatives": [
+                {
+                  "doc_id": "04-dependencies.md",
+                  "quote": "async def read_items(commons: CommonQueryParams = Depends()):"
+                }
+              ]
+            }
+          ],
+          "evidence_status": "pending_review",
+          "review_status": "pending_review",
+          "question_type": "confusable",
+          "verification_sources": [
+            "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/#shortcut"
+          ],
+          "review_note": "确认 `Depends()` 的空参数类依赖简写。题目关注类型注解的推断行为。"
+        },
+        "after": {
+          "id": "h04",
+          "question": "已有参数 `cfg: CommonQueryParams = Depends(CommonQueryParams)`。按语料中的类依赖示例，去掉 `Depends` 括号里重复的类名后，这个参数声明怎么写？",
+          "reference_answer": "写成 `cfg: CommonQueryParams = Depends()`。",
+          "relevant_docs": [
+            "04-dependencies.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "relevant_evidence": [
+            {
+              "id": "h04.e1",
+              "alternatives": [
+                {
+                  "doc_id": "04-dependencies.md",
+                  "quote": "async def read_items(commons: CommonQueryParams = Depends()):"
+                }
+              ]
+            }
+          ],
+          "evidence_status": "pending_review",
+          "review_status": "pending_review",
+          "question_type": "confusable",
+          "verification_sources": [
+            "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/#shortcut"
+          ],
+          "review_note": "本题评估类依赖简写的参数声明。局部变量名可不同，类的类型注解须保留。"
+        }
+      },
+      {
+        "id": "h05",
+        "review_basis": "ai_technical_review",
+        "reason": "h05.e2 纳入过期说明标题，确保 exp 明确对应令牌过期，HS256 证据保持独立。",
+        "before": {
+          "id": "h05",
+          "question": "知识库的 JWT 签名例子用了哪种算法？如果还要让令牌到期，应设置哪个 JWT 声明？",
+          "reference_answer": "语料中的示例配置采用 `HS256`，过期时间通过 `exp` 声明设置。",
+          "relevant_docs": [
+            "07-security-oauth2.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "medium",
+          "relevant_evidence": [
+            {
+              "id": "h05.e1",
+              "alternatives": [
+                {
+                  "doc_id": "07-security-oauth2.md",
+                  "quote": "ALGORITHM = \"HS256\""
+                }
+              ]
+            },
+            {
+              "id": "h05.e2",
+              "alternatives": [
+                {
+                  "doc_id": "07-security-oauth2.md",
+                  "quote": "JWT 应该设置 `exp` 字段"
+                }
+              ]
+            }
+          ],
+          "evidence_status": "pending_review",
+          "review_status": "pending_review",
+          "question_type": "multipart",
+          "verification_sources": [
+            "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+          ],
+          "review_note": "HS256 是此例选择。题目没有要求判定唯一算法、密钥生成方式或固定有效期。"
+        },
+        "after": {
+          "id": "h05",
+          "question": "知识库的 JWT 签名例子用了哪种算法？如果还要让令牌到期，应设置哪个 JWT 声明？",
+          "reference_answer": "语料中的示例配置采用 `HS256`，过期时间通过 `exp` 声明设置。",
+          "relevant_docs": [
+            "07-security-oauth2.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "medium",
+          "relevant_evidence": [
+            {
+              "id": "h05.e1",
+              "alternatives": [
+                {
+                  "doc_id": "07-security-oauth2.md",
+                  "quote": "ALGORITHM = \"HS256\""
+                }
+              ]
+            },
+            {
+              "id": "h05.e2",
+              "alternatives": [
+                {
+                  "doc_id": "07-security-oauth2.md",
+                  "quote": "## 过期时间\n\nJWT 应该设置 `exp` 字段"
+                }
+              ]
+            }
+          ],
+          "evidence_status": "pending_review",
+          "review_status": "pending_review",
+          "question_type": "multipart",
+          "verification_sources": [
+            "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+          ],
+          "review_note": "HS256 是此例选择。题目没有要求判定唯一算法、密钥生成方式或固定有效期。"
+        }
+      },
+      {
+        "id": "h07",
+        "review_basis": "human_scope_decision",
+        "reason": "按人工裁决在冻结前换成 Dockerfile 的三步操作顺序，避开与开发集重叠的考点。保留旧题及 h07.e1、h07.e2，使用 h07.e3 标注新题。",
+        "before": {
+          "id": "h07",
+          "question": "读到文档里的跨域配置，有人说它允许所有网页来源。示例实际列了哪个浏览器来源？是否允许那个来源在跨域请求中携带凭据？",
+          "reference_answer": "示例只在 `allow_origins` 中列出 `https://example.com`，并以 `allow_credentials=True` 允许凭据。",
+          "relevant_docs": [
+            "06-middleware.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "medium",
+          "relevant_evidence": [
+            {
+              "id": "h07.e1",
+              "alternatives": [
+                {
+                  "doc_id": "06-middleware.md",
+                  "quote": "allow_origins=[\"https://example.com\"],"
+                }
+              ]
+            },
+            {
+              "id": "h07.e2",
+              "alternatives": [
+                {
+                  "doc_id": "06-middleware.md",
+                  "quote": "allow_credentials=True,"
+                }
+              ]
+            }
+          ],
+          "evidence_status": "pending_review",
+          "review_status": "pending_review",
+          "question_type": "confusable",
+          "verification_sources": [
+            "https://fastapi.tiangolo.com/tutorial/cors/#use-corsmiddleware"
+          ],
+          "review_note": "围绕示例的 Origin 白名单和凭据选项核对，避免把方法或请求头列表当作来源列表。"
+        },
+        "after": {
+          "id": "h07",
+          "question": "在语料的 Dockerfile 示例中，复制依赖表、安装依赖和复制整个项目，依次使用哪三条指令？",
+          "reference_answer": "先执行 `COPY requirements.txt .`，然后执行 `RUN pip install --no-cache-dir -r requirements.txt`，最后执行 `COPY . .`。",
+          "relevant_docs": [
+            "08-deployment.md"
+          ],
+          "category": "factoid",
+          "difficulty": "medium",
+          "relevant_evidence": [
+            {
+              "id": "h07.e3",
+              "alternatives": [
+                {
+                  "doc_id": "08-deployment.md",
+                  "quote": "COPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . ."
+                }
+              ]
+            }
+          ],
+          "evidence_status": "pending_review",
+          "review_status": "pending_review",
+          "question_type": "factoid",
+          "verification_sources": [
+            "https://fastapi.tiangolo.com/deployment/docker/#dockerfile",
+            "https://docs.docker.com/build/cache/optimize/#order-your-layers"
+          ],
+          "review_note": "以本地 Dockerfile 的三条连续指令为准。官方资料用于核对构建步骤的顺序。"
+        }
+      },
+      {
+        "id": "h08",
+        "review_basis": "ai_technical_review",
+        "reason": "标准答案集中在代码直接支持的两种类型签名，将类型校验说明降为补充。",
+        "before": {
+          "id": "h08",
+          "question": "商品搜索的 POST 路由接收一个 Pydantic Item 对象作为 JSON 条件，并复用已有的 common_parameters 分页逻辑。请各写一个签名参数，把 JSON 模型和分页字典区分开。",
+          "reference_answer": "可在同一个签名中使用 `item: Item` 和 `commons: dict = Depends(common_parameters)`。FastAPI 从请求体解析 `item`，并将依赖函数返回的分页字典注入 `commons`。",
+          "relevant_docs": [
+            "03-request-body.md",
+            "04-dependencies.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "hard",
+          "relevant_evidence": [
+            {
+              "id": "h08.e1",
+              "alternatives": [
+                {
+                  "doc_id": "03-request-body.md",
+                  "quote": "async def create_item(item: Item):"
+                }
+              ]
+            },
+            {
+              "id": "h08.e2",
+              "alternatives": [
+                {
+                  "doc_id": "04-dependencies.md",
+                  "quote": "async def read_items(commons: dict = Depends(common_parameters)):"
+                }
+              ]
+            }
+          ],
+          "evidence_status": "pending_review",
+          "review_status": "pending_review",
+          "question_type": "multipart",
+          "verification_sources": [
+            "https://fastapi.tiangolo.com/tutorial/body/",
+            "https://fastapi.tiangolo.com/tutorial/dependencies/#first-steps"
+          ],
+          "review_note": "跨文档组合两个独立签名模式。可接受变量名变化，但需要说明两种参数的来源。"
+        },
+        "after": {
+          "id": "h08",
+          "question": "商品搜索的 POST 路由接收一个 Pydantic Item 对象作为 JSON 条件，并复用已有的 common_parameters 分页逻辑。请各写一个签名参数，把 JSON 模型和分页字典区分开。",
+          "reference_answer": "可在同一个签名中使用 `item: Item` 和 `commons: dict = Depends(common_parameters)`。",
+          "relevant_docs": [
+            "03-request-body.md",
+            "04-dependencies.md"
+          ],
+          "category": "synthesis",
+          "difficulty": "hard",
+          "relevant_evidence": [
+            {
+              "id": "h08.e1",
+              "alternatives": [
+                {
+                  "doc_id": "03-request-body.md",
+                  "quote": "async def create_item(item: Item):"
+                }
+              ]
+            },
+            {
+              "id": "h08.e2",
+              "alternatives": [
+                {
+                  "doc_id": "04-dependencies.md",
+                  "quote": "async def read_items(commons: dict = Depends(common_parameters)):"
+                }
+              ]
+            }
+          ],
+          "evidence_status": "pending_review",
+          "review_status": "pending_review",
+          "question_type": "multipart",
+          "verification_sources": [
+            "https://fastapi.tiangolo.com/tutorial/body/",
+            "https://fastapi.tiangolo.com/tutorial/dependencies/#first-steps"
+          ],
+          "review_note": "跨文档组合两个独立签名模式。可接受变量名变化。参数来源的解释作为补充。",
+          "supplementary_answer": "FastAPI 从请求体解析 `item`，并将依赖函数返回的分页字典注入 `commons`。"
+        }
+      }
+    ],
+    "corpus": [
+      {
+        "path": "data/docs/01-path-params.md",
+        "before_sha256": "50aa0140867f90b2dffc10203e3f1b47470c9feb161abebc969a46c2664bbb27",
+        "after_sha256": "001bb3339dae3897af064beeda98f56d0725848527c334faed3d574139c19887",
+        "edits": [
+          {
+            "before_lines": [
+              35,
+              35
+            ],
+            "after_lines": [
+              35,
+              35
+            ],
+            "before": "创建路径操作时，固定路径必须放在带参数路径之前。例如 `/users/me` 必须声明在 `/users/{user_id}` 之前，否则 `/users/me` 会被匹配到 `user_id=\"me\"` 上。",
+            "after": "如果 `/users/me` 和 `/users/{user_id}` 都处理 `GET`，且参数路由能匹配 `me`，应先声明 `/users/me`。否则，先声明的 `/users/{user_id}` 会匹配到 `user_id=\"me\"`。",
+            "reason": "为 q03 的规则补充相同 HTTP 方法和路径匹配范围两个前提，保留与证据一致的可检索引文。",
+            "official_source": "https://fastapi.tiangolo.com/tutorial/path-params/#order-matters"
+          }
+        ]
+      },
+      {
+        "path": "data/docs/04-dependencies.md",
+        "before_sha256": "7e38e130c52cc0673bc6abed479ea415378e23839f4ae07bc09cd83c78137d13",
+        "after_sha256": "1f3b5a1d7104277028054209622cd03f333efdad89b9392fc158de9342fd7760",
+        "edits": [
+          {
+            "before_lines": [
+              7,
+              7
+            ],
+            "after_lines": [
+              7,
+              7
+            ],
+            "before": "依赖就是一个函数，可以接收和\"路径操作函数\"一样的参数：",
+            "after": "依赖可以是可调用对象，函数是一种常见形式。依赖函数可以像路径操作函数一样声明参数：",
+            "reason": "避免把依赖项限定为函数，类及其他可调用对象也可作为依赖。",
+            "official_source": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/"
+          },
+          {
+            "before_lines": [
+              30,
+              30
+            ],
+            "after_lines": [
+              30,
+              30
+            ],
+            "before": "`Depends` 只接收一个参数：依赖项（应该是一个可调用对象）。FastAPI 会在调用路径操作时：",
+            "after": "常见写法是把可调用的依赖项传给 `Depends`，例如 `Depends(common_parameters)`。`Depends` 也支持 `use_cache` 等关键字选项。FastAPI 会在调用路径操作时：",
+            "reason": "避免把依赖提供者误写成 Depends 唯一的参数。该接口还支持 use_cache 等关键字选项。",
+            "official_source": "https://fastapi.tiangolo.com/reference/dependencies/"
+          }
+        ]
+      }
+    ]
+  }
+}

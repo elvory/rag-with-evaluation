@@ -4,7 +4,7 @@ FastAPI 有一个强大且直观的"依赖注入"系统。它的设计极其简�
 
 ## 创建依赖
 
-依赖就是一个函数，可以接收和"路径操作函数"一样的参数：
+依赖可以是可调用对象，函数是一种常见形式。依赖函数可以像路径操作函数一样声明参数：
 
 ```python
 from fastapi import Depends, FastAPI
@@ -27,7 +27,7 @@ async def read_users(commons: dict = Depends(common_parameters)):
 
 ## 使用 `Depends`
 
-`Depends` 只接收一个参数：依赖项（应该是一个可调用对象）。FastAPI 会在调用路径操作时：
+常见写法是把可调用的依赖项传给 `Depends`，例如 `Depends(common_parameters)`。`Depends` 也支持 `use_cache` 等关键字选项。FastAPI 会在调用路径操作时：
 
 1. 用正确的参数调用依赖函数。
 2. 获取函数返回的结果。

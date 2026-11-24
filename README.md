@@ -63,15 +63,15 @@ python scripts/4_chunk_experiments.py --split development
 | 300 | 34 | 0.9201 | 0.7708 | 1.0000 | 604.00 |
 | 400 | 28 | 0.8854 | 0.7535 | 0.9167 | 725.44 |
 
-本次三组的文档 Recall@4 均为 1.0000，证据覆盖仍有差异。按预定规则，300 字符是当前开发集候选。证据分数基于 24 道可答题及待人工确认的标注。留出集仍待审核与冻结。[第二期实验报告](outputs/PHASE2_EXPERIMENT_REPORT.md)
+本次三组的文档 Recall@4 均为 1.0000，证据覆盖仍有差异。按预定规则，300 字符是当时选出的候选。表中分数对应第二期的 24 道可答题及当时的语料和标注版本。第三期 A 修订后的数据尚未重新计算检索指标。[第二期实验报告](outputs/PHASE2_EXPERIMENT_REPORT.md)
 
 ## 金标与指标
 
-[`data/eval/golden_qa.jsonl`](data/eval/golden_qa.jsonl) 是第二期开发集，保留 q01–q25，其中 24 道可答题和 1 道语料外题。可答题共标有 41 个必要证据单元。实验前结合官方资料更新语料、答案和证据，变更及人工确认状态见[证据复核记录](data/eval/evidence_review.json)。
+[开发集](data/eval/golden_qa.jsonl) 保留 q01–q25，其中 24 道可答题、1 道语料外题，共 41 个必要证据单元。第三期 A 的人工决定、批量技术审查和修改前后内容见[变更记录](data/eval/phase3a_review_changes.json)。[第二期复核记录](data/eval/evidence_review.json) 对应历史实验快照。
 
 - `relevant_docs` 使用 Markdown 文件名。
 - `relevant_evidence` 中的每个单元包含稳定的 `id` 和至少一条 `alternatives`。每条备选证据含 `doc_id` 和原文 `quote`。经空白归一化后，指定文档的任一返回片段完整包含一段备选引文，即记该证据单元命中。重复片段不会重复计入已覆盖单元。跨片段的引文不拼接匹配。
-- 可答题的定位标注为 `pending_review`，当前证据级分数用于诊断。语料外题标为 `not_applicable`，检索指标记为 `null` 并报告单独计数。
+- `reference_answer` 写入评估所需的核心答案。`supplementary_answer` 保留背景和解释，供审阅者查阅。q01、q02 有明确的逐题人工决定，其余可答题保留 `pending_review`。语料外题标为 `not_applicable`，检索指标记为 `null` 并单独计数。
 
 | 指标 | 文档级 | 证据级 |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ python scripts/4_chunk_experiments.py --split development
 
 ## 留出集状态
 
-[`data/eval/holdout_draft.jsonl`](data/eval/holdout_draft.jsonl) 是单独的 10 题草稿，含 8 道可答题和 2 道同域但语料未覆盖的问题。每题均待人工审核，当前尚未冻结或运行。开发集实验只读取开发集。
+[`data/eval/holdout_draft.jsonl`](data/eval/holdout_draft.jsonl) 是单独的 10 题草稿，含 8 道可答题、11 个证据单元和 2 道同域但语料未覆盖的问题。h04 改考类依赖简写，h07 改考 Dockerfile 顺序。每题当前仍为 `pending_review`，草案尚未冻结或评测。开发集实验只读取开发集。
 
 正式留出评估需要 `data/eval/holdout_frozen.jsonl` 和 `data/eval/holdout_frozen.lock.json`。入口核验逐题人工批准状态、题集与语料哈希、指标实现、Embedding 模型与版本，以及在开发集上预选的一组切片配置。完成这些条件后，`python scripts/3_eval.py --split holdout` 才能按锁定配置执行纯检索。
 
