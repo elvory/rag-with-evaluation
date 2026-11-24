@@ -136,6 +136,40 @@ def test_document_mrr_counts_duplicate_raw_chunk_positions(offline_run, monkeypa
     assert report.precision_mean == 1 / 2
 
 
+def test_context_sizes_use_all_raw_ranked_chunks_with_exact_tokenizer_options(offline_run, monkeypatch):
+    from src.eval import runner
+
+    def retrieve(question, *, top_k, chroma_dir):
+        if question == "Another topic?":
+            return []
+        return [
+            SimpleNamespace(chunk_id="a", doc_id="target.md", text="甲", score=0.9),
+            SimpleNamespace(chunk_id="b", doc_id="target.md", text="AB", score=0.8),
+            SimpleNamespace(chunk_id="c", doc_id="other.md", text="丙丁", score=0.7),
+        ]
+
+    def tokenize(texts, **kwargs):
+        assert texts == ["甲\n\nAB\n\n丙丁", ""]
+        assert kwargs == {"add_special_tokens": False, "padding": False,
+                          "truncation": False, "verbose": False}
+        return {"input_ids": [[1, 2, 3, 4, 5], []]}
+
+    monkeypatch.setattr(sys.modules["src.retriever"], "retrieve", retrieve)
+    monkeypatch.setattr(sys.modules["src.ingest"], "get_embedder",
+                        lambda: SimpleNamespace(tokenizer=tokenize), raising=False)
+    report = runner.run_experiment(
+        runner.ExperimentConfig("context", 300, 50, 4), include_context_sizes=True,
+    )
+    path = runner.save_report(report)
+    data = json.loads(path.read_text(encoding="utf-8"), parse_constant=lambda value: pytest.fail(value))
+    assert [row["retrieved_context"] for row in data["per_question"]] == [
+        {"chars": 9, "bge_tokens": 5}, {"chars": 0, "bge_tokens": 0},
+    ]
+    assert data["retrieved_context"]["chars"]["mean"] == 4.5
+    assert data["retrieved_context"]["bge_tokens"]["mean"] == 2.5
+    assert data["metric_sample_counts"] == {"document": 1, "evidence": 1, "judge": 0}
+
+
 def test_invalid_evidence_quote_fails_before_index_build(offline_run):
     from src.eval import runner
 

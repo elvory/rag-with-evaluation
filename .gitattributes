@@ -1,0 +1,7 @@
+# Keep the frozen evaluation's byte fingerprints stable across checkouts.
+/data/docs/*.md text eol=lf
+/data/eval/*.json text eol=lf
+/data/eval/*.jsonl text eol=lf
+/requirements*.txt text eol=lf
+/scripts/*.py text eol=lf
+/src/**/*.py text eol=lf

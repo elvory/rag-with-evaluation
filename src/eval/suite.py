@@ -2,18 +2,18 @@
 
 from __future__ import annotations
 
-import math
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
-from statistics import fmean, median
 from uuid import uuid4
 
 from src.eval.datasets import CHUNK_SIZES, EvaluationDataset, select_dataset
 from src.eval.metrics import evaluate_evidence
 from src.eval.runner import (
+    CONTEXT_DEFINITION,
     ExperimentConfig,
     ExperimentReport,
+    attach_context_sizes,
     capture_run_metadata,
     run_experiment,
     save_report,
@@ -29,11 +29,6 @@ DIAGNOSTIC_QIDS = ("q02", "q04", "q17", "q25")
 SELECTION_RULE = (
     "Rank development configurations by evidence Recall@4 descending, then evidence MRR@4 "
     "descending, then mean BGE context tokens ascending. If still tied, report the tie."
-)
-CONTEXT_DEFINITION = (
-    "Join retrieved chunk texts in raw rank order with two newlines. "
-    "Character count is Python len. Tokens use the pinned BGE tokenizer "
-    "without special tokens, padding or truncation. Prompt headers and query are excluded."
 )
 
 
@@ -70,7 +65,7 @@ def validate_run(
         raise RuntimeError("评估配置、运行模式或实际嵌入模型与对比协议不一致")
     questions = tuple((row["qid"], row["question"], row["category"]) for row in report.per_question)
     if questions != dataset.questions:
-        raise RuntimeError("逐题问题、顺序或类别与开发集不一致")
+        raise RuntimeError("逐题问题、顺序或类别与评估集不一致")
     if (
         report.has_errors
         or report.status_counts["retrieval"]["ok"] != len(questions)
@@ -82,30 +77,6 @@ def validate_run(
         or any(len(row["retrieved_chunks"]) != TOP_K for row in report.per_question)
     ):
         raise RuntimeError("检索、评估样本数或 Top-4 结果不完整，取消对比")
-
-
-def _attach_context_sizes(report: ExperimentReport, tokenizer) -> dict:
-    texts = ["\n\n".join(chunk["text"] for chunk in row["retrieved_chunks"])
-             for row in report.per_question]
-    token_ids = tokenizer(
-        texts, add_special_tokens=False, padding=False, truncation=False, verbose=False,
-    )["input_ids"]
-
-    for row, text, ids in zip(report.per_question, texts, token_ids):
-        row["retrieved_context"] = {"chars": len(text), "bge_tokens": len(ids)}
-    return {
-        key: _describe([row["retrieved_context"][key] for row in report.per_question])
-        for key in ("chars", "bge_tokens")
-    }
-
-
-def _describe(values: list[int]) -> dict:
-    sorted_values = sorted(values)
-    return {
-        "mean": fmean(values), "median": median(values),
-        "p95_nearest_rank": sorted_values[math.ceil(0.95 * len(values)) - 1],
-        "max": sorted_values[-1],
-    }
 
 
 def _full_rank_diagnostics(report: ExperimentReport, retrieve) -> list[dict]:
@@ -256,7 +227,7 @@ def run_suite() -> Path:
             _verify_unchanged(fingerprint, comparison_fingerprint(capture_run_metadata(dataset.path)))
             report = run_experiment(config, mode="retrieval", eval_file=dataset.path, reports_dir=directory)
             validate_run(report, config, dataset, fingerprint, embedding)
-            contexts = _attach_context_sizes(report, tokenizer)
+            contexts = attach_context_sizes(report, tokenizer)
             path = save_report(report, reports_dir=directory)
             diagnostics[str(size)] = _full_rank_diagnostics(report, retrieve)
             _verify_unchanged(fingerprint, comparison_fingerprint(capture_run_metadata(dataset.path)))

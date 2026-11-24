@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "reviewer": "项目负责人",
+  "approved_at": "2026-11-24",
+  "timezone": "Asia/Shanghai",
+  "source_commit": "c7e2b9fe65d631c2ca894b89184696fa5175b5c4",
+  "draft_sha256": "8c1f94821d5cbcad1c55719e545aa8382a89df388f091aebf3764fc761fda135",
+  "decision": "确认表中 h01–h10 的题面、答案、11 个证据单元及两道语料外判定，授权执行 Phase 3B",
+  "approved_ids": [
+    "h01",
+    "h02",
+    "h03",
+    "h04",
+    "h05",
+    "h06",
+    "h07",
+    "h08",
+    "h09",
+    "h10"
+  ],
+  "evidence_ids": [
+    "h01.e1",
+    "h02.e1",
+    "h03.e1",
+    "h03.e2",
+    "h04.e1",
+    "h05.e1",
+    "h05.e2",
+    "h06.e1",
+    "h07.e3",
+    "h08.e1",
+    "h08.e2"
+  ],
+  "out_of_scope_ids": [
+    "h09",
+    "h10"
+  ]
+}
