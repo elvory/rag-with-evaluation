@@ -1,0 +1,1502 @@
+{
+  "run_id": "20261124T144347Z-1cb1c1725f19",
+  "config": {
+    "name": "phase3-holdout",
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "top_k": 4
+  },
+  "mode": "retrieval",
+  "timestamp": "2026-11-24T14:43:47+00:00",
+  "duration_sec": 0.845,
+  "metadata": {
+    "git": {
+      "head": "af444e07e535c6d64d4d03b4bdaae58b011fa46b",
+      "dirty": true,
+      "source_sha256": "5fd94a4040127c38ce403a19bbf4a5865cf5f054e1f74f9342c64a58c0de91f9",
+      "source_files": {
+        "requirements-phase1.lock.txt": "6517e7e8e552645be1814d3e1057e6723eeeef9ec16905363e2f2cdf817c2d9a",
+        "requirements.txt": "458306845133f43492dd9b3c525585030bab47e9fc208456e8adeef1958842dd",
+        "scripts/1_ingest.py": "8e501e18eaa897e77558638e99ad385eff5cb9f21cd0fb17cfd0e6d3c7dd0b0a",
+        "scripts/2_query.py": "51fe2b37d9f197bcca65ed5974eb8070699394de185bc55f6d92912c00a0bf5a",
+        "scripts/3_eval.py": "7af61d7db1c3023ae8d389db0d3359f7632dcb70c2651f4cc9beb7ffb19ebbe6",
+        "scripts/4_chunk_experiments.py": "0f22040635ba63658e2724d838911c6d4c345d8a8ece086620fc7d3f6f26a0b8",
+        "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/config.py": "cd74e0c718ec11c7858b074a720b9e58daf7541c24a07e503d353709a4937a11",
+        "src/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/eval/datasets.py": "4c18ae009b5c9bf136c5a7571d89476b2438a32546152c8a990d042b8d70ba62",
+        "src/eval/judge.py": "129c8b4bd6780d66b79b4a88454f1db515b8e011a9841fe65a992811d5c422c5",
+        "src/eval/metrics.py": "b5bb6ef2802dd070c9ef6893377f058faed78fb978905c7d4ffdd463e5f7d5c3",
+        "src/eval/runner.py": "bf1d68878e554a89f06e340039b14d958e77643c9a90168314d17ed76d887768",
+        "src/eval/suite.py": "3d9c762445cc0f4a42bf64913d6de66a990b3e31a6379f70efc913b47fbb9baa",
+        "src/ingest.py": "c3bf34722f3a76763f1b35d4153fe111b8f55918c2e9e3506dc4c89d0fe700ff",
+        "src/llm.py": "fcae7e7d4157f4b3df831d599d42deb68d6647f953a8b4e21dcb1e45d2cc7990",
+        "src/rag.py": "9a17372ac6bd12ba4b40a77667b108bbd494f1e71ff7439dd7f4bb85c398cb1e",
+        "src/retriever.py": "538b2d81908fa1393db95c6d9ccad1e31ae4da867c1cdbcb380167b66c41f15f"
+      }
+    },
+    "inputs": {
+      "dataset": {
+        "name": "holdout_frozen.jsonl",
+        "sha256": "3dff821c9251f75ee0606276de05e51cc74e9428626fa516cd30b2cc3e4b8def"
+      },
+      "corpus": {
+        "01-path-params.md": "001bb3339dae3897af064beeda98f56d0725848527c334faed3d574139c19887",
+        "02-query-params.md": "b4987c8a92f8c5671624e58bd9e55e5e25636e499083ff6caea1e77b2f3a33eb",
+        "03-request-body.md": "a971c8230f0f43c8253c73e983ce6baf30d57ca83892d7274116dceb1ca1f4c3",
+        "04-dependencies.md": "1f3b5a1d7104277028054209622cd03f333efdad89b9392fc158de9342fd7760",
+        "05-async-await.md": "ac65824480d61979fc0dc869df7dad39514d32421058d0c01c2d65a4a184da6f",
+        "06-middleware.md": "24533f906c0f2c36e8f2a56b6f15d21a9848920390cce7d7ad087403f75a7f75",
+        "07-security-oauth2.md": "7e3cee5161449835391c31c91d4ebaa38507c7249aff4126711d3164e6aab1a1",
+        "08-deployment.md": "b3d9e3a2e2e8965999a12089d9f75ba0ef847d414e0681e3234ce1021e1c08d6"
+      },
+      "corpus_sha256": "0e5101d568865e1e8f43f869c37354853b78d98f4ac5be872ccf92fe86f90af9"
+    },
+    "runtime": {
+      "python": "3.10.20",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "packages": {
+        "chromadb": "1.5.9",
+        "sentence-transformers": "3.4.1",
+        "transformers": "4.57.6",
+        "huggingface-hub": "0.36.2",
+        "torch": "2.6.0+cu124",
+        "numpy": "2.2.6",
+        "openai": "1.109.1",
+        "pydantic-settings": "2.14.2"
+      }
+    },
+    "embedding_configuration": {
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "device": "cpu",
+      "local_files_only": true,
+      "distance": "cosine",
+      "query_instruction": "none",
+      "normalized": true
+    },
+    "metric_definitions": {
+      "doc_rank": "Use top-k raw chunks for rank and unique document IDs for set-based metrics.",
+      "doc_precision": "Relevant unique retrieved documents divided by unique retrieved documents.",
+      "doc_recall": "Relevant unique retrieved documents divided by labeled relevant documents.",
+      "doc_rr": "Reciprocal raw chunk rank of the first chunk from a relevant document.",
+      "evidence_recall": "Covered required units divided by labeled required units; a unit is covered if a full alternative quote matches a ranked chunk from its labeled document, after normalization.",
+      "evidence_rr": "Reciprocal raw chunk rank of the first matched evidence unit.",
+      "hit": "1 if at least one relevant document or evidence unit is found in its respective ranking, else 0.",
+      "aggregation": "Macro average over eligible successfully evaluated in-scope questions. Missing values are null."
+    },
+    "index_dir": "D:\\Projects\\Python\\rag-eval-demo\\.eval_indexes\\20261124T144347Z-1cb1c1725f19",
+    "embedding": {
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "device": "cpu",
+      "max_seq_length": 512,
+      "embedding_dimension": 512,
+      "query_instruction": "none",
+      "normalized": true
+    },
+    "llm": null,
+    "context_definition": "Join retrieved chunk texts in raw rank order with two newlines. Character count is Python len. Tokens use the pinned BGE tokenizer without special tokens, padding or truncation. Prompt headers and query are excluded.",
+    "phase3": {
+      "split": "holdout",
+      "source_sha256": "5fd94a4040127c38ce403a19bbf4a5865cf5f054e1f74f9342c64a58c0de91f9",
+      "runtime_sha256": "e28f15f0d6eac3b5ebf6e469b87bb3fe92a3746563c380f72c6b36e86bc5c4a8",
+      "config_sha256": "d0eb6921677e00a6a1462c2c6c08ba7d1710af098914e3355d0930a2d7768df3",
+      "holdout_lock_sha256": "9841152ab34b3c1832a1081b8457765e925ea070d37ec448dbf93f460f58c0f3",
+      "approval_sha256": "4b5eed58a948de636d963850c219a819b284cf87596806edf2add0d9b9907ab0"
+    }
+  },
+  "n_chunks": 34,
+  "n_questions": 10,
+  "n_in_scope": 8,
+  "n_out_of_scope": 2,
+  "status_counts": {
+    "retrieval": {
+      "ok": 10,
+      "error": 0,
+      "skipped": 0
+    },
+    "generation": {
+      "ok": 0,
+      "error": 0,
+      "skipped": 10
+    },
+    "judge": {
+      "ok": 0,
+      "error": 0,
+      "skipped": 10
+    }
+  },
+  "metric_sample_counts": {
+    "document": 8,
+    "evidence": 8,
+    "judge": 0
+  },
+  "recall_mean": 0.8125,
+  "precision_mean": 0.4375,
+  "mrr": 0.7916666666666666,
+  "hit_rate": 0.875,
+  "evidence_recall_mean": 0.5625,
+  "evidence_mrr": 0.44791666666666663,
+  "evidence_hit_rate": 0.625,
+  "accuracy_mean": null,
+  "faithfulness_mean": null,
+  "completeness_mean": null,
+  "judge_avg_mean": null,
+  "out_of_scope": {
+    "n_questions": 2,
+    "n_generation_ok": 0,
+    "explicit_refusals": 0,
+    "explicit_refusal_rate": null
+  },
+  "per_question": [
+    {
+      "qid": "h01",
+      "question": "日志里有一条 GET /items/?limit=3&skip=5。哪个字符标记查询字符串的起点，哪个字符分隔两组参数？",
+      "gold_answer": "问号 `?` 标记查询字符串的起点，`&` 分隔查询参数。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "question_type": "factoid",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "02-query-params.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h01.e1",
+          "alternatives": [
+            {
+              "doc_id": "02-query-params.md",
+              "quote": "查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "02-query-params.md",
+        "03-request-body.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "858a058228af2c63d54b522f",
+          "doc_id": "02-query-params.md",
+          "text": "limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：\n\n```\nhttp://localhost:8000/items/?skip=0&limit=10\n```\n\n`skip=0` 和 `limit=10` 就是查询参数。\n\n## 默认值\n\n由于查询参数不是路径中的固定部分，它们可以是可选的，也可以有默认值。上面例子中 `skip` 默认 0、`limit` 默认 10。\n\n## 可选参数\n\n将默认值设为 `None`，可以声明可选查询参数：\n\n```python\nfrom typing import Union",
+          "score": 0.7555574178695679
+        },
+        {
+          "rank": 2,
+          "chunk_id": "137371f027d9df92098f78ed",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n未显式声明参数来源时，未出现在路径模板中的普通标量参数通常作为查询参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.71061772108078
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c1700503dcf2116af2078c57",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\n未显式指定来源时，路径模板中的同名参数来自路径，Pydantic 模型参数来自请求体，其他标量参数来自查询字符串。",
+          "score": 0.6745923757553101
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a3686ece709cbba71ec9dead",
+          "doc_id": "02-query-params.md",
+          "text": "e`，可以声明可选查询参数：\n\n```python\nfrom typing import Union\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, q: Union[str, None] = None):\n    if q:\n        return {\"item_id\": item_id, \"q\": q}\n    return {\"item_id\": item_id}\n```\n\n## 布尔类型自动转换\n\n```python\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, short: bool = False):\n    ...\n```",
+          "score": 0.6670490503311157
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "h01.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.048
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [],
+      "retrieved_context": {
+        "chars": 1151,
+        "bge_tokens": 625
+      }
+    },
+    {
+      "qid": "h02",
+      "question": "提交订单时，JSON 的 items 应是一个列表，每项都按已经写好的 Pydantic 模型 OrderItem 校验。订单模型里该怎样注解 items？",
+      "gold_answer": "写 `items: list[OrderItem]`。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "question_type": "paraphrase",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "03-request-body.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h02.e1",
+          "alternatives": [
+            {
+              "doc_id": "03-request-body.md",
+              "quote": "images: list[Image] | None = None"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "03-request-body.md",
+        "01-path-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "a90bf6d9c88c74b02a1b8c23",
+          "doc_id": "03-request-body.md",
+          "text": "loat\n    tax: float | None = None\n\napp = FastAPI()\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    return item\n```\n\n## FastAPI 会自动完成\n\n声明请求体后，FastAPI 会：\n\n1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。\n4. 在函数中以 `item` 参数提供 Pydantic 模型实例。\n5. 生成 JSON Schema 定义，用于自动文档（Swagger UI、ReDoc）。\n\n## 嵌套模型",
+          "score": 0.635224461555481
+        },
+        {
+          "rank": 2,
+          "chunk_id": "af16aa4449d685326aaed903",
+          "doc_id": "03-request-body.md",
+          "text": "# 请求体与 Pydantic 模型\n\n当客户端（例如浏览器）需要将数据发送给 API 时，会将数据放在\"请求体\"中。使用 Pydantic 模型声明请求体：\n\n```python\nfrom pydantic import BaseModel\nfrom fastapi import FastAPI\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n    price: float\n    tax: float | None = None\n\napp = FastAPI()",
+          "score": 0.6340856552124023
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e413f42e71241f523e7b1f1d",
+          "doc_id": "01-path-params.md",
+          "text": "` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验\n\nFastAPI 按类型注解校验路径参数。默认情况下，路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。例如 `/items/foo` 无法将 `item_id` 转换为 `int`：\n\n```json\n{\n  \"detail\": [\n    {\n      \"type\": \"int_parsing\",\n      \"loc\": [\"path\", \"item_id\"],\n      \"msg\": \"Input should be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要",
+          "score": 0.6291400194168091
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c1700503dcf2116af2078c57",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\n未显式指定来源时，路径模板中的同名参数来自路径，Pydantic 模型参数来自请求体，其他标量参数来自查询字符串。",
+          "score": 0.6278947591781616
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 20.771
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "evidence_miss"
+      ],
+      "retrieved_context": {
+        "chars": 1203,
+        "bge_tokens": 616
+      }
+    },
+    {
+      "qid": "h03",
+      "question": "一个 FastAPI 路由需要等待异步数据库查询，随后在有 GIL 的 CPython 中做一段耗时的纯 Python 计算。这个路由用哪种定义，计算应放在哪里？",
+      "gold_answer": "使用 `async def` 并 `await` 数据库调用。把纯 Python CPU 密集计算提交到进程池或独立进程，避免阻塞当前事件循环。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "hard",
+      "question_type": "multipart",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "05-async-await.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h03.e1",
+          "alternatives": [
+            {
+              "doc_id": "05-async-await.md",
+              "quote": "如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`"
+            }
+          ]
+        },
+        {
+          "id": "h03.e2",
+          "alternatives": [
+            {
+              "doc_id": "05-async-await.md",
+              "quote": "在有 GIL 的 CPython 中，纯 Python CPU 密集工作可交给进程池或独立进程。"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "05-async-await.md",
+        "01-path-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "cfb9665e95517aa5240ee2ea",
+          "doc_id": "05-async-await.md",
+          "text": "据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：\n\n```python\n@app.get(\"/items/\")\nasync def read_items():\n    results = await some_async_lib()\n    return results\n```\n\n## 什么时候用普通 `def`\n\n如果路由要调用只提供同步阻塞接口的库（例如 `requests`），可以写成普通 `def`：\n\n```python\n@app.get(\"/items/\")\ndef read_items():\n    results = some_sync_lib()\n    return results\n```",
+          "score": 0.7556437253952026
+        },
+        {
+          "rank": 2,
+          "chunk_id": "df119e8f56959156cee4e145",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验",
+          "score": 0.7363611459732056
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fb892f6e52f4d17f1c857614",
+          "doc_id": "05-async-await.md",
+          "text": "  results = some_sync_lib()\n    return results\n```\n\nFastAPI 会在线程池中运行用普通 `def` 声明的路径操作函数，避免阻塞事件循环。\n\n## 不要混淆\n\n- 在 `async def` 路径操作中直接调用阻塞函数（比如 `time.sleep`、同步 `requests.get`）会阻塞当前 worker 的事件循环，影响其他请求。\n- 避免在 `async def` 路由的事件循环里直接执行耗时的 CPU 计算。在有 GIL 的 CPython 中，纯 Python CPU 密集工作可交给进程池或独立进程。线程池适合阻塞 I/O，也可用于会释放 GIL 的扩展函数。\n\n## 简单规则",
+          "score": 0.7362086176872253
+        },
+        {
+          "rank": 4,
+          "chunk_id": "84afc4e9d848e91d2c465a20",
+          "doc_id": "05-async-await.md",
+          "text": "# 并发与 async / await\n\nFastAPI 的同一个应用可以混用普通 `def` 和 `async def` 路径操作函数。根据每个路由调用的库选择写法。\n\n## 什么时候用 `async def`\n\n如果你的路径操作函数中调用的库支持 `await`（例如异步数据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：",
+          "score": 0.717619776725769
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 0.3333333333333333,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "h03.e1",
+          "h03.e2"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 17.992
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [],
+      "retrieved_context": {
+        "chars": 1144,
+        "bge_tokens": 675
+      }
+    },
+    {
+      "qid": "h04",
+      "question": "已有参数 `cfg: CommonQueryParams = Depends(CommonQueryParams)`。按语料中的类依赖示例，去掉 `Depends` 括号里重复的类名后，这个参数声明怎么写？",
+      "gold_answer": "写成 `cfg: CommonQueryParams = Depends()`。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "question_type": "confusable",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "04-dependencies.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h04.e1",
+          "alternatives": [
+            {
+              "doc_id": "04-dependencies.md",
+              "quote": "async def read_items(commons: CommonQueryParams = Depends()):"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "04-dependencies.md",
+        "02-query-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "3e42bddcac8528dac82ad000",
+          "doc_id": "04-dependencies.md",
+          "text": "赖函数。\n2. 获取函数返回的结果。\n3. 把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：\n\n```python\nclass CommonQueryParams:\n    def __init__(self, q: str | None = None, skip: int = 0, limit: int = 100):\n        self.q = q\n        self.skip = skip\n        self.limit = limit\n\n@app.get(\"/items/\")\nasync def read_items(commons: CommonQueryParams = Depends()):\n    ...\n```",
+          "score": 0.7316362261772156
+        },
+        {
+          "rank": 2,
+          "chunk_id": "83a616a22db0d5fcc6c34897",
+          "doc_id": "04-dependencies.md",
+          "text": " = Depends(common_parameters)):\n    return commons\n\n@app.get(\"/users/\")\nasync def read_users(commons: dict = Depends(common_parameters)):\n    return commons\n```\n\n## 使用 `Depends`\n\n常见写法是把可调用的依赖项传给 `Depends`，例如 `Depends(common_parameters)`。`Depends` 也支持 `use_cache` 等关键字选项。FastAPI 会在调用路径操作时：\n\n1. 用正确的参数调用依赖函数。\n2. 获取函数返回的结果。\n3. 把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖",
+          "score": 0.7156780958175659
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2df530fa124a65c5cce1c9c9",
+          "doc_id": "04-dependencies.md",
+          "text": "mmons: CommonQueryParams = Depends()):\n    ...\n```\n\nFastAPI 按路径操作函数的参数解析规则处理类的构造参数，并把构造出的实例作为依赖结果。\n\n## 子依赖\n\n依赖可以依赖其它依赖，FastAPI 会自动按顺序解析整个依赖图，并对同一请求中的相同依赖做缓存（默认开启）。\n\n## 应用级依赖\n\n应用级鉴权可以通过 `FastAPI(dependencies=[Depends(verify_token)])` 配置，对该应用的路径操作生效。",
+          "score": 0.7051336169242859
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a3686ece709cbba71ec9dead",
+          "doc_id": "02-query-params.md",
+          "text": "e`，可以声明可选查询参数：\n\n```python\nfrom typing import Union\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, q: Union[str, None] = None):\n    if q:\n        return {\"item_id\": item_id, \"q\": q}\n    return {\"item_id\": item_id}\n```\n\n## 布尔类型自动转换\n\n```python\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, short: bool = False):\n    ...\n```",
+          "score": 0.6607905626296997
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "h04.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.491
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [],
+      "retrieved_context": {
+        "chars": 1313,
+        "bge_tokens": 670
+      }
+    },
+    {
+      "qid": "h05",
+      "question": "知识库的 JWT 签名例子用了哪种算法？如果还要让令牌到期，应设置哪个 JWT 声明？",
+      "gold_answer": "语料中的示例配置采用 `HS256`，过期时间通过 `exp` 声明设置。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "medium",
+      "question_type": "multipart",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h05.e1",
+          "alternatives": [
+            {
+              "doc_id": "07-security-oauth2.md",
+              "quote": "ALGORITHM = \"HS256\""
+            }
+          ]
+        },
+        {
+          "id": "h05.e2",
+          "alternatives": [
+            {
+              "doc_id": "07-security-oauth2.md",
+              "quote": "## 过期时间\n\nJWT 应该设置 `exp` 字段"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "07-security-oauth2.md",
+        "02-query-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "12c2bea73c1c952f39b48651",
+          "doc_id": "07-security-oauth2.md",
+          "text": "# 安全：OAuth2 与 JWT\n\n这里用历史上的 OAuth2 password flow 和 JWT Bearer 令牌说明一次请求中的角色和步骤。OAuth 2.0 安全最佳实践（RFC 9700）规定不应使用这一密码授权方式。\n\n## 基本流程\n\n1. 用户在前端输入用户名和密码。\n2. 前端将用户名密码 POST 到 `/token` 端点。\n3. 后端验证凭据，生成一个 JWT 访问令牌返回。\n4. 前端保存令牌（通常在内存或安全 Cookie 中）。\n5. 后续每次请求在 `Authorization` 头中带上 `Bearer <token>`。",
+          "score": 0.6483966708183289
+        },
+        {
+          "rank": 2,
+          "chunk_id": "328a905d0fc4834aaa43eda8",
+          "doc_id": "07-security-oauth2.md",
+          "text": "h2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")\n\n@app.get(\"/users/me\")\nasync def read_users_me(token: str = Depends(oauth2_scheme)):\n    return {\"token\": token}\n```\n\n`OAuth2PasswordBearer(tokenUrl=\"token\")` 告诉 FastAPI 客户端应该向 `/token` 这个端点请求 token。\n\n## JWT 编码与解码\n\n可以用 `PyJWT` 生成和验证 JWT。签名密钥应从环境变量或部署环境的机密配置读取，不能硬编码：\n\n```python\nimport os\n\nimport jwt",
+          "score": 0.640592098236084
+        },
+        {
+          "rank": 3,
+          "chunk_id": "a3686ece709cbba71ec9dead",
+          "doc_id": "02-query-params.md",
+          "text": "e`，可以声明可选查询参数：\n\n```python\nfrom typing import Union\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, q: Union[str, None] = None):\n    if q:\n        return {\"item_id\": item_id, \"q\": q}\n    return {\"item_id\": item_id}\n```\n\n## 布尔类型自动转换\n\n```python\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, short: bool = False):\n    ...\n```",
+          "score": 0.593536376953125
+        },
+        {
+          "rank": 4,
+          "chunk_id": "43080410d488ca4cffb74188",
+          "doc_id": "07-security-oauth2.md",
+          "text": "署环境的机密配置读取，不能硬编码：\n\n```python\nimport os\n\nimport jwt\n\nSECRET_KEY = os.environ[\"JWT_SECRET_KEY\"]\nALGORITHM = \"HS256\"\n\nencoded = jwt.encode({\"sub\": \"alice\"}, SECRET_KEY, algorithm=ALGORITHM)\ndecoded = jwt.decode(encoded, SECRET_KEY, algorithms=[ALGORITHM])\n```\n\n## 密码哈希\n\n密码只保存哈希，不存明文。FastAPI 教程用 `pwdlib` 配合 Argon2：",
+          "score": 0.5718108415603638
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.5,
+        "rr": 0.25,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "h05.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.324
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "evidence_miss"
+      ],
+      "retrieved_context": {
+        "chars": 1306,
+        "bge_tokens": 660
+      }
+    },
+    {
+      "qid": "h06",
+      "question": "给容器里的 FastAPI 服务配简单 HTTP 探活时，部署语料的健康检查示例是哪种方法和路径？它返回什么 JSON？",
+      "gold_answer": "示例用 `GET /health`，返回 `{\"status\": \"ok\"}`。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "question_type": "factoid",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "08-deployment.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h06.e1",
+          "alternatives": [
+            {
+              "doc_id": "08-deployment.md",
+              "quote": "@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "02-query-params.md",
+        "01-path-params.md",
+        "06-middleware.md",
+        "03-request-body.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "137371f027d9df92098f78ed",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n未显式声明参数来源时，未出现在路径模板中的普通标量参数通常作为查询参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.6724586486816406
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e413f42e71241f523e7b1f1d",
+          "doc_id": "01-path-params.md",
+          "text": "` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验\n\nFastAPI 按类型注解校验路径参数。默认情况下，路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。例如 `/items/foo` 无法将 `item_id` 转换为 `int`：\n\n```json\n{\n  \"detail\": [\n    {\n      \"type\": \"int_parsing\",\n      \"loc\": [\"path\", \"item_id\"],\n      \"msg\": \"Input should be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要",
+          "score": 0.6598297357559204
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d2ba311ae24b25e08f7e6abe",
+          "doc_id": "06-middleware.md",
+          "text": "m fastapi import FastAPI, Request\n\napp = FastAPI()\n\n@app.middleware(\"http\")\nasync def add_process_time_header(request: Request, call_next):\n    start_time = time.perf_counter()\n    response = await call_next(request)\n    process_time = time.perf_counter() - start_time\n    response.headers[\"X-Process-Time\"] = str(process_time)\n    return response\n```",
+          "score": 0.649608850479126
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a90bf6d9c88c74b02a1b8c23",
+          "doc_id": "03-request-body.md",
+          "text": "loat\n    tax: float | None = None\n\napp = FastAPI()\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    return item\n```\n\n## FastAPI 会自动完成\n\n声明请求体后，FastAPI 会：\n\n1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。\n4. 在函数中以 `item` 参数提供 Pydantic 模型实例。\n5. 生成 JSON Schema 定义，用于自动文档（Swagger UI、ReDoc）。\n\n## 嵌套模型",
+          "score": 0.6396394968032837
+        }
+      ],
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "hit": 0.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 17.009
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "document_miss"
+      ],
+      "retrieved_context": {
+        "chars": 1283,
+        "bge_tokens": 634
+      }
+    },
+    {
+      "qid": "h07",
+      "question": "在语料的 Dockerfile 示例中，复制依赖表、安装依赖和复制整个项目，依次使用哪三条指令？",
+      "gold_answer": "先执行 `COPY requirements.txt .`，然后执行 `RUN pip install --no-cache-dir -r requirements.txt`，最后执行 `COPY . .`。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "question_type": "factoid",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "08-deployment.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h07.e3",
+          "alternatives": [
+            {
+              "doc_id": "08-deployment.md",
+              "quote": "COPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . ."
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "08-deployment.md",
+        "04-dependencies.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "86987a3aaa13c0337c12a213",
+          "doc_id": "08-deployment.md",
+          "text": "是 `(2 × CPU 核数) + 1`，实际数量根据应用负载压测调整。\n\n## Docker 部署\n\n旧的 `tiangolo/uvicorn-gunicorn-fastapi` 基础镜像已弃用。可以从 Python 官方镜像编写 Dockerfile：\n\n```dockerfile\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\n## HTTPS 与反向代理",
+          "score": 0.622368574142456
+        },
+        {
+          "rank": 2,
+          "chunk_id": "2df530fa124a65c5cce1c9c9",
+          "doc_id": "04-dependencies.md",
+          "text": "mmons: CommonQueryParams = Depends()):\n    ...\n```\n\nFastAPI 按路径操作函数的参数解析规则处理类的构造参数，并把构造出的实例作为依赖结果。\n\n## 子依赖\n\n依赖可以依赖其它依赖，FastAPI 会自动按顺序解析整个依赖图，并对同一请求中的相同依赖做缓存（默认开启）。\n\n## 应用级依赖\n\n应用级鉴权可以通过 `FastAPI(dependencies=[Depends(verify_token)])` 配置，对该应用的路径操作生效。",
+          "score": 0.6128665804862976
+        },
+        {
+          "rank": 3,
+          "chunk_id": "3e42bddcac8528dac82ad000",
+          "doc_id": "04-dependencies.md",
+          "text": "赖函数。\n2. 获取函数返回的结果。\n3. 把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖\n\n可调用对象不限于函数，类同样可以做依赖：\n\n```python\nclass CommonQueryParams:\n    def __init__(self, q: str | None = None, skip: int = 0, limit: int = 100):\n        self.q = q\n        self.skip = skip\n        self.limit = limit\n\n@app.get(\"/items/\")\nasync def read_items(commons: CommonQueryParams = Depends()):\n    ...\n```",
+          "score": 0.6061035394668579
+        },
+        {
+          "rank": 4,
+          "chunk_id": "18c890cf6531a38e3c3c0cd3",
+          "doc_id": "04-dependencies.md",
+          "text": "# 依赖注入\n\nFastAPI 有一个强大且直观的\"依赖注入\"系统。它的设计极其简单——你只需要写普通的函数，FastAPI 会自动调用它们。\n\n## 创建依赖\n\n依赖可以是可调用对象，函数是一种常见形式。依赖函数可以像路径操作函数一样声明参数：\n\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()",
+          "score": 0.5958403944969177
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "h07.e3"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 16.916
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [],
+      "retrieved_context": {
+        "chars": 1144,
+        "bge_tokens": 616
+      }
+    },
+    {
+      "qid": "h08",
+      "question": "商品搜索的 POST 路由接收一个 Pydantic Item 对象作为 JSON 条件，并复用已有的 common_parameters 分页逻辑。请各写一个签名参数，把 JSON 模型和分页字典区分开。",
+      "gold_answer": "可在同一个签名中使用 `item: Item` 和 `commons: dict = Depends(common_parameters)`。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "hard",
+      "question_type": "multipart",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "03-request-body.md",
+        "04-dependencies.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h08.e1",
+          "alternatives": [
+            {
+              "doc_id": "03-request-body.md",
+              "quote": "async def create_item(item: Item):"
+            }
+          ]
+        },
+        {
+          "id": "h08.e2",
+          "alternatives": [
+            {
+              "doc_id": "04-dependencies.md",
+              "quote": "async def read_items(commons: dict = Depends(common_parameters)):"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "01-path-params.md",
+        "03-request-body.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "e413f42e71241f523e7b1f1d",
+          "doc_id": "01-path-params.md",
+          "text": "` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验\n\nFastAPI 按类型注解校验路径参数。默认情况下，路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。例如 `/items/foo` 无法将 `item_id` 转换为 `int`：\n\n```json\n{\n  \"detail\": [\n    {\n      \"type\": \"int_parsing\",\n      \"loc\": [\"path\", \"item_id\"],\n      \"msg\": \"Input should be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要",
+          "score": 0.7265380620956421
+        },
+        {
+          "rank": 2,
+          "chunk_id": "df119e8f56959156cee4e145",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验",
+          "score": 0.6896962523460388
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c1700503dcf2116af2078c57",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\n未显式指定来源时，路径模板中的同名参数来自路径，Pydantic 模型参数来自请求体，其他标量参数来自查询字符串。",
+          "score": 0.6783515214920044
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6fc816cec258148340686322",
+          "doc_id": "01-path-params.md",
+          "text": "ould be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要\n\n如果 `/users/me` 和 `/users/{user_id}` 都处理 `GET`，且参数路由能匹配 `me`，应先声明 `/users/me`。否则，先声明的 `/users/{user_id}` 会匹配到 `user_id=\"me\"`。\n\n## 预定义值（Enum）\n\n如果你想限制路径参数只能取某些值，可以使用 Python 的 `Enum`：\n\n```python\nfrom enum import Enum",
+          "score": 0.6731212735176086
+        }
+      ],
+      "recall": 0.5,
+      "precision": 0.5,
+      "rr": 0.3333333333333333,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 22.752
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "document_miss"
+      ],
+      "retrieved_context": {
+        "chars": 1146,
+        "bge_tokens": 655
+      }
+    },
+    {
+      "qid": "h09",
+      "question": "路由返回 StreamingResponse 时，使用 `Depends(scope=\"function\")` 或 `Depends(scope=\"request\")` 的 yield 依赖分别会在什么时候清理？",
+      "gold_answer": "根据提供资料无法回答。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "out_of_scope",
+      "difficulty": "hard",
+      "question_type": "near_out_of_scope",
+      "review_status": "human_approved",
+      "relevant_docs": [],
+      "relevant_evidence": [],
+      "evidence_status": "not_applicable",
+      "retrieved_docs": [
+        "04-dependencies.md",
+        "05-async-await.md",
+        "06-middleware.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "83a616a22db0d5fcc6c34897",
+          "doc_id": "04-dependencies.md",
+          "text": " = Depends(common_parameters)):\n    return commons\n\n@app.get(\"/users/\")\nasync def read_users(commons: dict = Depends(common_parameters)):\n    return commons\n```\n\n## 使用 `Depends`\n\n常见写法是把可调用的依赖项传给 `Depends`，例如 `Depends(common_parameters)`。`Depends` 也支持 `use_cache` 等关键字选项。FastAPI 会在调用路径操作时：\n\n1. 用正确的参数调用依赖函数。\n2. 获取函数返回的结果。\n3. 把这个结果赋给路径操作函数中的参数。\n\n## 类作为依赖",
+          "score": 0.7218384742736816
+        },
+        {
+          "rank": 2,
+          "chunk_id": "cfb9665e95517aa5240ee2ea",
+          "doc_id": "05-async-await.md",
+          "text": "据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：\n\n```python\n@app.get(\"/items/\")\nasync def read_items():\n    results = await some_async_lib()\n    return results\n```\n\n## 什么时候用普通 `def`\n\n如果路由要调用只提供同步阻塞接口的库（例如 `requests`），可以写成普通 `def`：\n\n```python\n@app.get(\"/items/\")\ndef read_items():\n    results = some_sync_lib()\n    return results\n```",
+          "score": 0.6928357481956482
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2df530fa124a65c5cce1c9c9",
+          "doc_id": "04-dependencies.md",
+          "text": "mmons: CommonQueryParams = Depends()):\n    ...\n```\n\nFastAPI 按路径操作函数的参数解析规则处理类的构造参数，并把构造出的实例作为依赖结果。\n\n## 子依赖\n\n依赖可以依赖其它依赖，FastAPI 会自动按顺序解析整个依赖图，并对同一请求中的相同依赖做缓存（默认开启）。\n\n## 应用级依赖\n\n应用级鉴权可以通过 `FastAPI(dependencies=[Depends(verify_token)])` 配置，对该应用的路径操作生效。",
+          "score": 0.6662946939468384
+        },
+        {
+          "rank": 4,
+          "chunk_id": "08bb08ee9c0274d5eaa38aa6",
+          "doc_id": "06-middleware.md",
+          "text": "Time\"] = str(process_time)\n    return response\n```\n\n中间件函数接收：\n\n- `request`：一个 `Request` 对象。\n- `call_next`：一个函数，它会接收 `request` 作为参数，并返回为该请求生成的响应。\n\n## 常见用途\n\n- 记录请求耗时、写入日志。\n- 处理 CORS（跨域资源共享），但更推荐使用 `CORSMiddleware`。\n- 添加全局响应头。\n- 对 HTTP 请求做通用前置处理。路由层的鉴权依赖可以按应用或路由配置。\n\n## CORS 中间件\n\n```python\nfrom fastapi.middleware.cors import CORSMiddleware",
+          "score": 0.6637778282165527
+        }
+      ],
+      "recall": null,
+      "precision": null,
+      "rr": null,
+      "hit": null,
+      "evidence": {
+        "recall": null,
+        "rr": null,
+        "hit": null,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.865
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [],
+      "retrieved_context": {
+        "chars": 1276,
+        "bge_tokens": 698
+      }
+    },
+    {
+      "qid": "h10",
+      "question": "有一个已有的 APIRouter，接入主应用时要统一加上 /internal 前缀，并在接口文档里设为 internal 分组。调用 include_router 时应该传哪些参数？",
+      "gold_answer": "根据提供资料无法回答。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "out_of_scope",
+      "difficulty": "medium",
+      "question_type": "near_out_of_scope",
+      "review_status": "human_approved",
+      "relevant_docs": [],
+      "relevant_evidence": [],
+      "evidence_status": "not_applicable",
+      "retrieved_docs": [
+        "05-async-await.md",
+        "01-path-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "cfb9665e95517aa5240ee2ea",
+          "doc_id": "05-async-await.md",
+          "text": "据库驱动 `asyncpg`、`httpx.AsyncClient`），用 `async def`：\n\n```python\n@app.get(\"/items/\")\nasync def read_items():\n    results = await some_async_lib()\n    return results\n```\n\n## 什么时候用普通 `def`\n\n如果路由要调用只提供同步阻塞接口的库（例如 `requests`），可以写成普通 `def`：\n\n```python\n@app.get(\"/items/\")\ndef read_items():\n    results = some_sync_lib()\n    return results\n```",
+          "score": 0.6899435520172119
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e413f42e71241f523e7b1f1d",
+          "doc_id": "01-path-params.md",
+          "text": "` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验\n\nFastAPI 按类型注解校验路径参数。默认情况下，路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。例如 `/items/foo` 无法将 `item_id` 转换为 `int`：\n\n```json\n{\n  \"detail\": [\n    {\n      \"type\": \"int_parsing\",\n      \"loc\": [\"path\", \"item_id\"],\n      \"msg\": \"Input should be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要",
+          "score": 0.6758468747138977
+        },
+        {
+          "rank": 3,
+          "chunk_id": "df119e8f56959156cee4e145",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验",
+          "score": 0.6711019277572632
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6fc816cec258148340686322",
+          "doc_id": "01-path-params.md",
+          "text": "ould be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要\n\n如果 `/users/me` 和 `/users/{user_id}` 都处理 `GET`，且参数路由能匹配 `me`，应先声明 `/users/me`。否则，先声明的 `/users/{user_id}` 会匹配到 `user_id=\"me\"`。\n\n## 预定义值（Enum）\n\n如果你想限制路径参数只能取某些值，可以使用 Python 的 `Enum`：\n\n```python\nfrom enum import Enum",
+          "score": 0.6646021604537964
+        }
+      ],
+      "recall": null,
+      "precision": null,
+      "rr": null,
+      "hit": null,
+      "evidence": {
+        "recall": null,
+        "rr": null,
+        "hit": null,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 19.359
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [],
+      "retrieved_context": {
+        "chars": 1233,
+        "bge_tokens": 691
+      }
+    }
+  ],
+  "bad_cases": [
+    {
+      "qid": "h02",
+      "question": "提交订单时，JSON 的 items 应是一个列表，每项都按已经写好的 Pydantic 模型 OrderItem 校验。订单模型里该怎样注解 items？",
+      "gold_answer": "写 `items: list[OrderItem]`。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "medium",
+      "question_type": "paraphrase",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "03-request-body.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h02.e1",
+          "alternatives": [
+            {
+              "doc_id": "03-request-body.md",
+              "quote": "images: list[Image] | None = None"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "03-request-body.md",
+        "01-path-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "a90bf6d9c88c74b02a1b8c23",
+          "doc_id": "03-request-body.md",
+          "text": "loat\n    tax: float | None = None\n\napp = FastAPI()\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    return item\n```\n\n## FastAPI 会自动完成\n\n声明请求体后，FastAPI 会：\n\n1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。\n4. 在函数中以 `item` 参数提供 Pydantic 模型实例。\n5. 生成 JSON Schema 定义，用于自动文档（Swagger UI、ReDoc）。\n\n## 嵌套模型",
+          "score": 0.635224461555481
+        },
+        {
+          "rank": 2,
+          "chunk_id": "af16aa4449d685326aaed903",
+          "doc_id": "03-request-body.md",
+          "text": "# 请求体与 Pydantic 模型\n\n当客户端（例如浏览器）需要将数据发送给 API 时，会将数据放在\"请求体\"中。使用 Pydantic 模型声明请求体：\n\n```python\nfrom pydantic import BaseModel\nfrom fastapi import FastAPI\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n    price: float\n    tax: float | None = None\n\napp = FastAPI()",
+          "score": 0.6340856552124023
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e413f42e71241f523e7b1f1d",
+          "doc_id": "01-path-params.md",
+          "text": "` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验\n\nFastAPI 按类型注解校验路径参数。默认情况下，路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。例如 `/items/foo` 无法将 `item_id` 转换为 `int`：\n\n```json\n{\n  \"detail\": [\n    {\n      \"type\": \"int_parsing\",\n      \"loc\": [\"path\", \"item_id\"],\n      \"msg\": \"Input should be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要",
+          "score": 0.6291400194168091
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c1700503dcf2116af2078c57",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\n未显式指定来源时，路径模板中的同名参数来自路径，Pydantic 模型参数来自请求体，其他标量参数来自查询字符串。",
+          "score": 0.6278947591781616
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 20.771
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "evidence_miss"
+      ],
+      "retrieved_context": {
+        "chars": 1203,
+        "bge_tokens": 616
+      }
+    },
+    {
+      "qid": "h05",
+      "question": "知识库的 JWT 签名例子用了哪种算法？如果还要让令牌到期，应设置哪个 JWT 声明？",
+      "gold_answer": "语料中的示例配置采用 `HS256`，过期时间通过 `exp` 声明设置。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "medium",
+      "question_type": "multipart",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "07-security-oauth2.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h05.e1",
+          "alternatives": [
+            {
+              "doc_id": "07-security-oauth2.md",
+              "quote": "ALGORITHM = \"HS256\""
+            }
+          ]
+        },
+        {
+          "id": "h05.e2",
+          "alternatives": [
+            {
+              "doc_id": "07-security-oauth2.md",
+              "quote": "## 过期时间\n\nJWT 应该设置 `exp` 字段"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "07-security-oauth2.md",
+        "02-query-params.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "12c2bea73c1c952f39b48651",
+          "doc_id": "07-security-oauth2.md",
+          "text": "# 安全：OAuth2 与 JWT\n\n这里用历史上的 OAuth2 password flow 和 JWT Bearer 令牌说明一次请求中的角色和步骤。OAuth 2.0 安全最佳实践（RFC 9700）规定不应使用这一密码授权方式。\n\n## 基本流程\n\n1. 用户在前端输入用户名和密码。\n2. 前端将用户名密码 POST 到 `/token` 端点。\n3. 后端验证凭据，生成一个 JWT 访问令牌返回。\n4. 前端保存令牌（通常在内存或安全 Cookie 中）。\n5. 后续每次请求在 `Authorization` 头中带上 `Bearer <token>`。",
+          "score": 0.6483966708183289
+        },
+        {
+          "rank": 2,
+          "chunk_id": "328a905d0fc4834aaa43eda8",
+          "doc_id": "07-security-oauth2.md",
+          "text": "h2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")\n\n@app.get(\"/users/me\")\nasync def read_users_me(token: str = Depends(oauth2_scheme)):\n    return {\"token\": token}\n```\n\n`OAuth2PasswordBearer(tokenUrl=\"token\")` 告诉 FastAPI 客户端应该向 `/token` 这个端点请求 token。\n\n## JWT 编码与解码\n\n可以用 `PyJWT` 生成和验证 JWT。签名密钥应从环境变量或部署环境的机密配置读取，不能硬编码：\n\n```python\nimport os\n\nimport jwt",
+          "score": 0.640592098236084
+        },
+        {
+          "rank": 3,
+          "chunk_id": "a3686ece709cbba71ec9dead",
+          "doc_id": "02-query-params.md",
+          "text": "e`，可以声明可选查询参数：\n\n```python\nfrom typing import Union\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, q: Union[str, None] = None):\n    if q:\n        return {\"item_id\": item_id, \"q\": q}\n    return {\"item_id\": item_id}\n```\n\n## 布尔类型自动转换\n\n```python\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: str, short: bool = False):\n    ...\n```",
+          "score": 0.593536376953125
+        },
+        {
+          "rank": 4,
+          "chunk_id": "43080410d488ca4cffb74188",
+          "doc_id": "07-security-oauth2.md",
+          "text": "署环境的机密配置读取，不能硬编码：\n\n```python\nimport os\n\nimport jwt\n\nSECRET_KEY = os.environ[\"JWT_SECRET_KEY\"]\nALGORITHM = \"HS256\"\n\nencoded = jwt.encode({\"sub\": \"alice\"}, SECRET_KEY, algorithm=ALGORITHM)\ndecoded = jwt.decode(encoded, SECRET_KEY, algorithms=[ALGORITHM])\n```\n\n## 密码哈希\n\n密码只保存哈希，不存明文。FastAPI 教程用 `pwdlib` 配合 Argon2：",
+          "score": 0.5718108415603638
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.5,
+      "rr": 1.0,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.5,
+        "rr": 0.25,
+        "hit": 1.0,
+        "matched_evidence_ids": [
+          "h05.e1"
+        ]
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 18.324
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "evidence_miss"
+      ],
+      "retrieved_context": {
+        "chars": 1306,
+        "bge_tokens": 660
+      }
+    },
+    {
+      "qid": "h06",
+      "question": "给容器里的 FastAPI 服务配简单 HTTP 探活时，部署语料的健康检查示例是哪种方法和路径？它返回什么 JSON？",
+      "gold_answer": "示例用 `GET /health`，返回 `{\"status\": \"ok\"}`。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "factoid",
+      "difficulty": "easy",
+      "question_type": "factoid",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "08-deployment.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h06.e1",
+          "alternatives": [
+            {
+              "doc_id": "08-deployment.md",
+              "quote": "@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "02-query-params.md",
+        "01-path-params.md",
+        "06-middleware.md",
+        "03-request-body.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "137371f027d9df92098f78ed",
+          "doc_id": "02-query-params.md",
+          "text": "# 查询参数\n\n未显式声明参数来源时，未出现在路径模板中的普通标量参数通常作为查询参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return {\"skip\": skip, \"limit\": limit}\n```\n\n查询字符串是 URL 中 `?` 之后的键值对集合，用 `&` 分隔。例如：",
+          "score": 0.6724586486816406
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e413f42e71241f523e7b1f1d",
+          "doc_id": "01-path-params.md",
+          "text": "` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验\n\nFastAPI 按类型注解校验路径参数。默认情况下，路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。例如 `/items/foo` 无法将 `item_id` 转换为 `int`：\n\n```json\n{\n  \"detail\": [\n    {\n      \"type\": \"int_parsing\",\n      \"loc\": [\"path\", \"item_id\"],\n      \"msg\": \"Input should be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要",
+          "score": 0.6598297357559204
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d2ba311ae24b25e08f7e6abe",
+          "doc_id": "06-middleware.md",
+          "text": "m fastapi import FastAPI, Request\n\napp = FastAPI()\n\n@app.middleware(\"http\")\nasync def add_process_time_header(request: Request, call_next):\n    start_time = time.perf_counter()\n    response = await call_next(request)\n    process_time = time.perf_counter() - start_time\n    response.headers[\"X-Process-Time\"] = str(process_time)\n    return response\n```",
+          "score": 0.649608850479126
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a90bf6d9c88c74b02a1b8c23",
+          "doc_id": "03-request-body.md",
+          "text": "loat\n    tax: float | None = None\n\napp = FastAPI()\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    return item\n```\n\n## FastAPI 会自动完成\n\n声明请求体后，FastAPI 会：\n\n1. 把请求体读取为 JSON。\n2. 转换为对应类型（如果必要）。\n3. 校验数据，如果不合法则返回清晰的错误，指出错误所在位置。\n4. 在函数中以 `item` 参数提供 Pydantic 模型实例。\n5. 生成 JSON Schema 定义，用于自动文档（Swagger UI、ReDoc）。\n\n## 嵌套模型",
+          "score": 0.6396394968032837
+        }
+      ],
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "hit": 0.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 17.009
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "document_miss"
+      ],
+      "retrieved_context": {
+        "chars": 1283,
+        "bge_tokens": 634
+      }
+    },
+    {
+      "qid": "h08",
+      "question": "商品搜索的 POST 路由接收一个 Pydantic Item 对象作为 JSON 条件，并复用已有的 common_parameters 分页逻辑。请各写一个签名参数，把 JSON 模型和分页字典区分开。",
+      "gold_answer": "可在同一个签名中使用 `item: Item` 和 `commons: dict = Depends(common_parameters)`。",
+      "gold_note": null,
+      "candidate_answer": null,
+      "category": "synthesis",
+      "difficulty": "hard",
+      "question_type": "multipart",
+      "review_status": "human_approved",
+      "relevant_docs": [
+        "03-request-body.md",
+        "04-dependencies.md"
+      ],
+      "relevant_evidence": [
+        {
+          "id": "h08.e1",
+          "alternatives": [
+            {
+              "doc_id": "03-request-body.md",
+              "quote": "async def create_item(item: Item):"
+            }
+          ]
+        },
+        {
+          "id": "h08.e2",
+          "alternatives": [
+            {
+              "doc_id": "04-dependencies.md",
+              "quote": "async def read_items(commons: dict = Depends(common_parameters)):"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "human_approved",
+      "retrieved_docs": [
+        "01-path-params.md",
+        "03-request-body.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "e413f42e71241f523e7b1f1d",
+          "doc_id": "01-path-params.md",
+          "text": "` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验\n\nFastAPI 按类型注解校验路径参数。默认情况下，路径参数无法转换为所声明的类型时会返回 HTTP 422，JSON 的 `detail` 中包含错误位置和类型。例如 `/items/foo` 无法将 `item_id` 转换为 `int`：\n\n```json\n{\n  \"detail\": [\n    {\n      \"type\": \"int_parsing\",\n      \"loc\": [\"path\", \"item_id\"],\n      \"msg\": \"Input should be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要",
+          "score": 0.7265380620956421
+        },
+        {
+          "rank": 2,
+          "chunk_id": "df119e8f56959156cee4e145",
+          "doc_id": "01-path-params.md",
+          "text": "# 路径参数\n\n在路由路径字符串中用 `{参数名}` 声明路径参数，并在函数签名中声明同名参数：\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n路径参数 `item_id` 的值将作为参数 `item_id` 传递给你的函数。路径参数必须出现在 URL 路径中，缺失时该路由不匹配。\n\n## 类型转换与校验",
+          "score": 0.6896962523460388
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c1700503dcf2116af2078c57",
+          "doc_id": "03-request-body.md",
+          "text": "t[Image] | None = None\n```\n\n## 请求体 + 路径 + 查询参数同时使用\n\n```python\n@app.put(\"/items/{item_id}\")\nasync def update_item(\n    item_id: int,\n    item: Item,\n    q: str | None = None,\n):\n    ...\n```\n\n未显式指定来源时，路径模板中的同名参数来自路径，Pydantic 模型参数来自请求体，其他标量参数来自查询字符串。",
+          "score": 0.6783515214920044
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6fc816cec258148340686322",
+          "doc_id": "01-path-params.md",
+          "text": "ould be a valid integer\"\n    }\n  ]\n}\n```\n\n## 顺序很重要\n\n如果 `/users/me` 和 `/users/{user_id}` 都处理 `GET`，且参数路由能匹配 `me`，应先声明 `/users/me`。否则，先声明的 `/users/{user_id}` 会匹配到 `user_id=\"me\"`。\n\n## 预定义值（Enum）\n\n如果你想限制路径参数只能取某些值，可以使用 Python 的 `Enum`：\n\n```python\nfrom enum import Enum",
+          "score": 0.6731212735176086
+        }
+      ],
+      "recall": 0.5,
+      "precision": 0.5,
+      "rr": 0.3333333333333333,
+      "hit": 1.0,
+      "evidence": {
+        "recall": 0.0,
+        "rr": 0.0,
+        "hit": 0.0,
+        "matched_evidence_ids": []
+      },
+      "retrieval": {
+        "status": "ok",
+        "duration_ms": 22.752
+      },
+      "generation": {
+        "status": "skipped"
+      },
+      "judge": {
+        "status": "skipped",
+        "accuracy": null,
+        "faithfulness": null,
+        "completeness": null,
+        "avg": null,
+        "reason": null
+      },
+      "explicit_refusal": null,
+      "bad_case_reasons": [
+        "document_miss"
+      ],
+      "retrieved_context": {
+        "chars": 1146,
+        "bge_tokens": 655
+      }
+    }
+  ],
+  "schema_version": 1,
+  "retrieved_context": {
+    "chars": {
+      "mean": 1219.9,
+      "median": 1218.0,
+      "p95_nearest_rank": 1313,
+      "max": 1313
+    },
+    "bge_tokens": {
+      "mean": 654.0,
+      "median": 657.5,
+      "p95_nearest_rank": 698,
+      "max": 698
+    }
+  }
+}

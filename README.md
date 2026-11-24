@@ -63,7 +63,7 @@ python scripts/4_chunk_experiments.py --split development
 | 300 | 34 | 0.9201 | 0.7708 | 1.0000 | 604.00 |
 | 400 | 28 | 0.8854 | 0.7535 | 0.9167 | 725.44 |
 
-本次三组的文档 Recall@4 均为 1.0000，证据覆盖仍有差异。按预定规则，300 字符是当时选出的候选。表中分数对应第二期的 24 道可答题及当时的语料和标注版本。第三期 A 修订后的数据尚未重新计算检索指标。[第二期实验报告](outputs/PHASE2_EXPERIMENT_REPORT.md)
+本次三组的文档 Recall@4 均为 1.0000，证据覆盖仍有差异。按预定规则，300 字符是当时选出的候选。表中分数对应第二期的 24 道可答题及当时的语料和标注版本。[第二期实验报告](outputs/PHASE2_EXPERIMENT_REPORT.md)
 
 ## 金标与指标
 
@@ -83,11 +83,32 @@ python scripts/4_chunk_experiments.py --split development
 
 文档命中表示找到了相应来源。证据命中进一步检查当前上下文是否包含标注引文，依赖引文长度与切片边界，也可能漏掉给出同等信息的未标注片段。
 
-## 留出集状态
+## 最终检索验证
 
-[`data/eval/holdout_draft.jsonl`](data/eval/holdout_draft.jsonl) 是单独的 10 题草稿，含 8 道可答题、11 个证据单元和 2 道同域但语料未覆盖的问题。h04 改考类依赖简写，h07 改考 Dockerfile 顺序。每题当前仍为 `pending_review`，草案尚未冻结或评测。开发集实验只读取开发集。
+项目负责人确认了留出集的 10 道题、11 个证据单元和 2 道语料外判定。正式评估复用同一版本的八篇语料和固定的 `300/50/4` 配置，依次重跑开发集和执行一次正式留出集检索。两次运行各自建立 Chroma 索引。保存了[获批草稿](data/eval/holdout_draft.jsonl)、[人工批准记录](data/eval/holdout_approval.json)、[冻结题集](data/eval/holdout_frozen.jsonl)和[冻结清单](data/eval/holdout_frozen.lock.json)。
 
-正式留出评估需要 `data/eval/holdout_frozen.jsonl` 和 `data/eval/holdout_frozen.lock.json`。入口核验逐题人工批准状态、题集与语料哈希、指标实现、Embedding 模型与版本，以及在开发集上预选的一组切片配置。完成这些条件后，`python scripts/3_eval.py --split holdout` 才能按锁定配置执行纯检索。
+| 题集 | 可答 / 总题数 | 证据 Recall@4 | 证据 MRR@4 | 证据 Hit@4 | 文档 Recall@4 | 平均上下文 BGE tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 修订后开发集 | 24 / 25 | 0.8854 | 0.7188 | 0.9167 | 0.9583 | 605.64 |
+| 冻结留出集 | 8 / 10 | 0.5625 | 0.4479 | 0.6250 | 0.8125 | 654.00 |
+
+检索指标仅汇总可答题。上下文长度对所有成功检索的题取平均，包含语料外题的返回片段。留出集 h02 命中了请求体文档，Top-4 中缺少目标签名。h05 只召回 JWT 算法证据，缺少过期声明。h06 的部署文档未进入 Top-4，h08 的两项证据均未覆盖。留出集样本量有限，结果仅描述这批 FastAPI 题的检索表现。语料外题仅保留检索诊断，生成质量和拒答准确率未验证。[最终实验报告及逐题记录](outputs/FINAL_PROJECT_REPORT.md)
+
+已缓存固定版本 BGE 时，在仓库根目录执行以下命令。正式入口校验题集、人工批准记录、语料、指标、执行代码、运行环境和检索配置的指纹。运行环境须与锁文件一致。不同运行环境可先使用上面的普通检索入口核对项目行为。
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+$env:EMBED_LOCAL_FILES_ONLY = 'true'
+$env:EMBED_DEVICE = 'cpu'
+$env:EMBED_MODEL = 'BAAI/bge-small-zh-v1.5'
+$env:EMBED_REVISION = '7999e1d3359715c523056ef9478215996d62a620'
+$env:DEEPSEEK_API_KEY = ''
+.\.venv\Scripts\python.exe scripts/3_eval.py --split development --final --mode retrieval --name phase3-development
+.\.venv\Scripts\python.exe scripts/3_eval.py --split holdout --mode retrieval --name phase3-holdout
+```
+
+逐题 JSON 和 Markdown 摘要分别写入 `outputs/phase3/development/<run_id>/` 和 `outputs/phase3/holdout/<run_id>/`。每条记录保留原始 Top-4 的排名、来源、文本、证据匹配情况及上下文长度。
 
 ## 可选生成与评审
 

@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "mode": "retrieval",
+  "approved_config": {
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "top_k": 4
+  },
+  "approved_ids": [
+    "h01",
+    "h02",
+    "h03",
+    "h04",
+    "h05",
+    "h06",
+    "h07",
+    "h08",
+    "h09",
+    "h10"
+  ],
+  "draft_sha256": "8c1f94821d5cbcad1c55719e545aa8382a89df388f091aebf3764fc761fda135",
+  "approval_sha256": "4b5eed58a948de636d963850c219a819b284cf87596806edf2add0d9b9907ab0",
+  "dataset_sha256": "3dff821c9251f75ee0606276de05e51cc74e9428626fa516cd30b2cc3e4b8def",
+  "development_dataset_sha256": "f1ea7dd28519798829a34136e84d3b49af0342af7b7540bcf27106159faf2e86",
+  "corpus_sha256": "0e5101d568865e1e8f43f869c37354853b78d98f4ac5be872ccf92fe86f90af9",
+  "corpus_files": {
+    "01-path-params.md": "001bb3339dae3897af064beeda98f56d0725848527c334faed3d574139c19887",
+    "02-query-params.md": "b4987c8a92f8c5671624e58bd9e55e5e25636e499083ff6caea1e77b2f3a33eb",
+    "03-request-body.md": "a971c8230f0f43c8253c73e983ce6baf30d57ca83892d7274116dceb1ca1f4c3",
+    "04-dependencies.md": "1f3b5a1d7104277028054209622cd03f333efdad89b9392fc158de9342fd7760",
+    "05-async-await.md": "ac65824480d61979fc0dc869df7dad39514d32421058d0c01c2d65a4a184da6f",
+    "06-middleware.md": "24533f906c0f2c36e8f2a56b6f15d21a9848920390cce7d7ad087403f75a7f75",
+    "07-security-oauth2.md": "7e3cee5161449835391c31c91d4ebaa38507c7249aff4126711d3164e6aab1a1",
+    "08-deployment.md": "b3d9e3a2e2e8965999a12089d9f75ba0ef847d414e0681e3234ce1021e1c08d6"
+  },
+  "metrics_sha256": "b5bb6ef2802dd070c9ef6893377f058faed78fb978905c7d4ffdd463e5f7d5c3",
+  "source_commit": "af444e07e535c6d64d4d03b4bdaae58b011fa46b",
+  "runtime": {
+    "python": "3.10.20",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "packages": {
+      "chromadb": "1.5.9",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "huggingface-hub": "0.36.2",
+      "torch": "2.6.0+cu124",
+      "numpy": "2.2.6",
+      "openai": "1.109.1",
+      "pydantic-settings": "2.14.2"
+    }
+  },
+  "embedding": {
+    "model_id": "BAAI/bge-small-zh-v1.5",
+    "revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "distance": "cosine"
+  },
+  "embedding_configuration": {
+    "model_id": "BAAI/bge-small-zh-v1.5",
+    "revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "device": "cpu",
+    "local_files_only": true,
+    "distance": "cosine",
+    "query_instruction": "none",
+    "normalized": true
+  },
+  "embedding_runtime": {
+    "embedding_dimension": 512,
+    "max_seq_length": 512
+  },
+  "source_sha256": "5fd94a4040127c38ce403a19bbf4a5865cf5f054e1f74f9342c64a58c0de91f9",
+  "runtime_sha256": "e28f15f0d6eac3b5ebf6e469b87bb3fe92a3746563c380f72c6b36e86bc5c4a8",
+  "config_sha256": "d0eb6921677e00a6a1462c2c6c08ba7d1710af098914e3355d0930a2d7768df3"
+}
